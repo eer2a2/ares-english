@@ -3818,6 +3818,49 @@ function lhSpeaking32(){
   '<button class="pill" onclick="navigate(\'languagehubunit3\',null,0); requestAnimationFrame(()=>lhJump(\'lh-31-writing\'))">Amal’ın seyahat e-postasını aç</button>');
 }
 
+function lhOverslept34(){
+ const lines = [
+  ['Ticket officer','The next train’s in about three minutes from platform two.'],
+  ['Anna','I’m sorry. Did you say three minutes?'],
+  ['Ticket officer','Yes, three minutes!'],
+  ['Anna','OK, thanks. Oh, and where’s platform two?'],
+  ['Ticket officer','Go past the coffee shop, then turn right.'],
+  ['Anna','OK. So I need to go past the coffee shop and then … turn left? Is that right?'],
+  ['Ticket officer','No, you need to turn right after the coffee shop.']
+ ];
+ const phrases = [
+  ['Here, let me help you.','Dur, sana yardım edeyim.'],
+  ['Don’t worry.','Endişelenme.'],
+  ['Follow me.','Beni takip et.'],
+  ['Don’t forget this.','Bunu unutma.'],
+  ['You don’t want to miss your train.','Trenini kaçırmak istemezsin.'],
+  ['Have a good trip.','İyi yolculuklar.']
+ ];
+ return lhExerciseBlock('Comprehension · Gaby overslept','Partnerinle konuş. Are you usually early or late? Tell me about a time you were late.',
+  '<img src="./assets/overslept-scenes.jpg" alt="Alarm saati ve istasyondan a–f etiketli altı sahne" loading="lazy" style="max-width:100%;height:auto">'+
+  '<p>Gaby’nin sabahını anlatmak için a–f görsellerini sırala. Partnerine hangi ipucuna baktığını söyle. “What do you think happened next?” diye sor.</p>'+
+  lhPersonal('34-picture-order','Tahmin ettiğiniz sıra ve kısa hikâyeniz')+
+  '<p class="hint">Kitaptaki video ile karşılaştır. Görevli ne buluyor? Sonrasında ne olabilir?</p>')+
+ lhExerciseBlock('Useful phrases · Altı ifade','İfadeyi dinle ve istasyonda hangi durumda kullanılacağını partnerinle konuş.',
+  phrases.map(([en,tr])=>'<p>'+spk(en)+' <b>'+esc(en)+'</b> · '+esc(tr)+'</p>').join(''))+
+ lhExerciseBlock('Pronunciation · Track 3.8','Kitaptaki Anna diyaloğu. Tarayıcı seslendirmesiyle dinle. “THREE minutes”, “platform TWO” ve “turn RIGHT” bilgilerine vurgu yap.',
+  lines.map(([role,line])=>'<p>'+spk(line)+' <b>'+role+'</b> '+esc(line)+'</p>').join('')+
+  lhMC('34anna-time','How soon is the train?',['In two minutes','In three minutes','In ten minutes'],'In three minutes')+
+  lhMC('34anna-right','Which way after the coffee shop?',['Turn left','Go downstairs','Turn right'],'Turn right'));
+}
+
+function lhStationRole34(){
+ return lhExerciseBlock('Eşli çalışma · Yolcu ve gişe görevlisi','Bir varış noktası seçin. A yolcu, B gişe görevlisi. Sonra rolleri değiştirin.',
+  '<a href="./assets/overslept-station.jpg" target="_blank" rel="noopener"><img src="./assets/overslept-station.jpg" alt="Kitaptaki tren kalkış panosu ve istasyon krokisi. Büyütmek için aç." loading="lazy" style="max-width:100%;height:auto"></a>'+
+  '<ol><li>A bilet ister ve kalkış saati, aktarma ve peron numarasını sorar. B panoya bakıp bilgi verir. Panoda olmayan bilgileri canlandırma için belirleyebilirsiniz.</li>'+
+  '<li>A “Sorry, did you say platform …?” diyerek peronu doğrular ve nasıl gideceğini sorar.</li>'+
+  '<li>B krokiden yön tarif eder. A tarifi kendi sözleriyle tekrar eder ve “Is that right?” diye sorar. B gerekirse düzeltir.</li>'+
+  '<li>Rolleri değiştirip başka bir tren seçin.</li></ol>'+
+  '<details><summary>Kitaptaki St Albans diyaloğu · Bilgi isteme kalıpları</summary><p>Could I have a ticket to St Albans? · Would you like a single or a return? · A single, please. · Do I have to change trains? · What time’s the next train? · What time does the train arrive in St Albans?</p><p class="hint">Kitaptaki A–B çalışması beş yanıtı videoyla karşılaştırmayı istiyor. Video izlerken aktarma, süre, peron ve varış bilgilerini kontrol et.</p></details>'+
+  lhPersonal('34-station-dialogue','Rol çalışmanızın kısa diyaloğu')+
+  '<button class="pill" onclick="navigate(\'languagehubunit3\',null,0); requestAnimationFrame(()=>lhJump(\'lh-31-writing\'))">Seyahat e-postası · s. 160</button>');
+}
+
 function viewLanguageHubUnit3(){
  const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick='lhSpeak(${JSON.stringify(en)})'>🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
  const speakBtns=(lesson)=>`<div class="row" style="margin-top:14px"><button class="pill primary" onclick="lhFriendSpeak('${lesson}')">🗣️ Arkadaşlarla Pratik</button><button class="pill" onclick="lhTheresa('${lesson}')">👩‍🏫 Theresa ile Kontrol</button></div>`;
@@ -3880,10 +3923,11 @@ function viewLanguageHubUnit3(){
  ${lhSectionHead('lh-34-grammar','💬','FUNCTIONAL LANGUAGE — Ask & check','Bilgi iste → cevabı dinle → kritik bilgiyi tekrar ederek doğrula.')}
  <div class="card" style="background:var(--paper-dark)"><b>3-step survival pattern</b><ol style="line-height:1.8"><li><b>Ask:</b> What time is the next train?</li><li><b>Clarify:</b> Sorry, did you say platform four?</li><li><b>Check:</b> So I turn right after the coffee shop. Is that right?</li></ol></div>
  ${lhSectionHead('lh-34-reading','🎬','COMPREHENSION — Overslept','Geç kalan bir yolcunun istasyonda bilet, tren ve peron bilgisini nasıl netleştirdiğini çalış.')}
+ ${lhOverslept34()}
  ${lhExerciseBlock('🎬 COMPREHENSION CHECK','Travel information + checking understanding.',lhMC('34r1','Which phrase checks understanding?',['Did you say platform four?','Platform four yesterday.','I platform four.'],'Did you say platform four?')+lhMC('34r2','What does “single” mean when buying a train ticket?',['one-way ticket','first class only','a ticket for one minute'],'one-way ticket')+lhMC('34r3','Which question asks about changing trains?',['Do I have to change trains?','Do I change my ticket?','Where change is?'],'Do I have to change trains?'))}
  <div id="lh-34-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES — Real station English','Cümleyi doğal şekilde tamamla.',lhMC('34a','Could I ___ a ticket to Central Station?',['have','having','to have'],'have')+lhMC('34b','What time ___ the next train?',['is','does','has'],'is')+lhMC('34c','How do I get ___ platform 9?',['to','at','on'],'to')+lhMC('34d','Sorry, did you ___ platform 30?',['say','said','saying'],'say'))}
  <div id="lh-34-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Your travel survival English','Kendi seyahat durumunu hazırla.',lhPersonal('34p1','Write three questions you might ask at a train station or airport.')+lhPersonal('34p2','Write two phrases for checking that you understood correctly.')+lhPersonal('34p3','Imagine you are late for a train. Explain your situation in 3–4 sentences.'))}
- <div id="lh-34-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-34-speaking-title','🗣️','SPEAKING — Customer & ticket officer','Bilet al, tren saatini sor, peronu bul ve duyduğun bilgiyi en az iki kez kontrol et.')} ${speakBtns('3.4')}</div>`],
+ <div id="lh-34-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-34-speaking-title','🗣️','SPEAKING — Customer & ticket officer','Bilet al, tren saatini sor, peronu bul ve duyduğun bilgiyi en az iki kez kontrol et.')} ${lhStationRole34()} ${speakBtns('3.4')}</div>`],
    ["Unit Review", () => `<div class="card"><h3 class="section-title" style="margin-top:0">🏆 Unit 3 · Review & Real-Life Challenge</h3><p class="hint">Transport + quantifiers + past story tenses + prefixes + verb patterns + accommodation + travel information.</p>
  ${lhExerciseBlock('✅ UNIT 3 REVIEW','Ünite hedeflerini karışık tekrar et.',lhMC('3ra','___ of my trips are by plane.',['Most','None of','No of'],'Most')+lhMC('3rb','We ___ home when the storm started.',['were driving','drove always','are driving'],'were driving')+lhMC('3rc','I enjoy ___ new places.',['visiting','to visiting','visit to'],'visiting')+lhMC('3rd','The opposite of “possible” is ___.',['impossible','dispossible','unpossible'],'impossible')+lhMC('3re','How do I get ___ platform 7?',['to','in','at'],'to'))}
  <div class="card" style="background:var(--paper-dark)"><b>🌍 Final Mission — Your Travel Day</b><ol style="line-height:1.8"><li>Türkiye’de kullandığın ulaşım türlerini all/some/most/none ile anlat.</li><li>Geçmişte yaşadığın bir yolculuk olayını past continuous + past simple ile anlat.</li><li>İdeal tatil konaklamanı ve önemli tesisleri seç.</li><li>İstasyonda bilet al, tren/peron bilgisi iste ve duyduğun bilgiyi doğrula.</li></ol></div>
