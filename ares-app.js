@@ -3644,6 +3644,159 @@ function viewLanguageHubUnit2(){
 }
 
 
+function lhJourney31(){
+ const article = [
+ 'Hughes travelled by sea and over land to complete his record-breaking journey. He travelled on a budget of only US $150 a week and paid for everything himself. Thirty-three-year-old Hughes set off on New Year’s Day 2009. His first stop was Argentina, and 1,492 days later, he arrived at his final destination, South Sudan. Hughes crossed the borders of all of the 193 United Nations countries.',
+ 'He travelled long distances by boat, and for shorter journeys went by train, got a bus or occasionally took a taxi. None of his journeys were by plane. Lots of people helped him on his journey. Some of them gave him directions and food or let him sleep on their sofa for free, and others gave him lifts.',
+ 'Of course, not all his experiences were good. He also had some problems. He crossed the Sahara Desert, but had to go back 2,000 miles because he didn’t have the correct visa. The most difficult place to get to was the Seychelles. Graham tried three times from three different countries before he finally made it to the islands.'
+ ];
+ const detail = [
+ ['The United Nations helped Graham pay for his journey.','False','He paid for everything himself.'],
+ ['His journey finished in Argentina.','False','Argentina was his first stop. He finished in South Sudan.'],
+ ['People were kind to Graham during his journey.','True','People gave him food, directions and lifts.'],
+ ['He didn’t always pay for accommodation.','True','Some people let him sleep on their sofa for free.'],
+ ['He visited the Seychelles three times.','False','He tried to reach the islands three times.'],
+ ['The article says Graham went on his journey to help people around the world.','False','The article describes a record-breaking journey and the help he received.']
+ ];
+ return '<div class="card"><h4>British man Graham Hughes is the first person to visit all of the countries in the world without flying.</h4>'+
+   article.map(p=>'<p>'+spk(p)+' '+esc(p)+'</p>').join('')+
+   '<p><b>budget</b> · bütçe &nbsp; <b>visa</b> · vize</p></div>'+
+   lhExerciseBlock('Reading B · Scan for numbers','Metindeki sayıları bul ve neyi anlattıklarını eşleştir.',
+     lhUnit2Text('31scan',[
+      ['Weekly budget (US dollars)','150'],['United Nations countries','193'],
+      ['Days from the first stop to the final destination','1492','1,492'],['Miles he had to go back','2000','2,000']
+     ])+'<p class="hint">Fotoğraftaki B kutusunda 1,426, metnin içinde 1,492 yazıyor. Bu soruda metindeki 1,492 esas alınır.</p>')+
+   lhExerciseBlock('Reading D · True or false','Yanlış ifadeleri metne bakarak düzelt.',
+     detail.map(([q,a],i)=>lhMC('31detail'+i,esc(q),['True','False'],a)).join('')+
+     '<details><summary>Metinden kanıtlar</summary><ol>'+detail.map(x=>'<li>'+esc(x[2])+'</li>').join('')+'</ol></details>');
+}
+
+function lhTransport31(){
+ const transport = [['plane','Air'],['train','Land'],['bus','Land'],['taxi','Land'],['boat','Sea'],
+  ['coach','Land'],['ferry','Sea'],['helicopter','Air'],['minibus','Land'],['tram','Land']];
+ const choice = [
+  ['___ of the tourists were paying attention.','None','No'],
+  ['All of ___ were shouting.','the people','people'],
+  ['Most ___ in London are black.','taxis','of taxis'],
+  ['I met ___ nice people on my holiday.','some','some of'],
+  ['Did you enjoy ___ it?','all of','all'],
+  ['___ visitors can go in this area.','No','None']
+ ];
+ return lhExerciseBlock('Vocabulary · Transport','Ulaşım türünü seç. “By + araç”, “take/get a + araç” ve “give someone a lift” yapılarını çalış.',
+   transport.map(([p,a],i)=>lhMC('31mode'+i,p,['Air','Land','Sea'],a)).join('')+
+   lhUnit2Text('31coll',[
+     ['I go to work by a bus every day. (−)','I go to work by bus every day'],
+     ['My brother occasionally gives a lift on the back of his motorbike. (+)','My brother occasionally gives me a lift on the back of his motorbike','My brother occasionally gives us a lift on the back of his motorbike'],
+     ['I took taxi home last Saturday night. (+)','I took a taxi home last Saturday night'],
+     ['I usually get by a tram to my English lessons. (−)','I usually get a tram to my English lessons']
+   ]))+
+ lhExerciseBlock('Grammar Hub 3.1 · A ve B','“All the passengers” ve “all of the passengers” kullanılabilir. Tek başına zamirden önce “all of them” kullan. “No taxis” ve “none of the taxis” yapılarına dikkat et.',
+   lhUnit2Text('31order',[
+    ['his / none / journeys / were / by / of / train','None of his journeys were by train'],
+    ['dry / the / of / some / were / seats','Some of the seats were dry'],
+    ['all / the / unhappy / passengers / were','All the passengers were unhappy'],
+    ['trip / us / none / wanted / end / of / to / the','None of us wanted to end the trip'],
+    ['kinds / most / don’t / I / like / of / resorts / beach','I don’t like most kinds of beach resorts'],
+    ['have / money / no / left / wallets / our / we / in','We have no money left in our wallets'],
+    ['Dilly / problems / airport / some / had / also / the / in','Dilly also had some problems in the airport']
+   ])+choice.map(([q,a,b],i)=>lhMC('31choice'+i,esc(q),i%2?[b,a]:[a,b],a)).join(''));
+}
+
+function lhWriting31(){
+ const letter = [
+  'Hi Cleo,',
+  'How are you? Thanks for feeding the cat. We’re home, but there’s no electricity, so I’m writing this on my phone. We had a terrible holiday. Scott broke his leg!',
+  'First, bad weather delayed our flight. We arrived at the chalet in the middle of the night, so the next morning we were really tired. After breakfast, we went to the ski lifts, but they were closed because it was too windy.',
+  'The following day, it wasn’t so windy and we had a great time on the slopes in the morning. Then, we stopped for some lunch, but when I wanted to pay I couldn’t find my wallet!',
+  'Two days later, the real disaster happened. We were skiing down a busy slope when Scott fell over and broke his leg. We had to fly to the local hospital in a helicopter. His leg is in plaster for the next six weeks.',
+  'I’ll call you tomorrow.', 'Amal'
+ ];
+ return lhExerciseBlock('Writing · Write an email about a travel experience','Language Hub B1 · s. 160. Amal’ın e-postasını oku ve olayları sırala.',
+  '<p>Partnerinle başla. Why do people need holidays? What can go wrong on holiday?</p><div class="card"><b>To: Cleo · Subject: We’re back!</b>'+
+  letter.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
+  '<h4>C · Olayları 1–6 arasında sırala</h4>'+lhUnit2Text('31wseq',[
+   ['Scott had an accident.','5'],['There was a problem at Amal’s home.','6'],['The flight left the airport late.','1'],
+   ['It wasn’t possible to go up the mountain.','2'],['Amal lost something.','4'],['The weather was better.','3']
+  ])+'<details><summary>D · Altı sıralama ifadesi</summary><p>First · the next morning · After breakfast · The following day · Then · Two days later</p></details>'+
+  '<h4>E · Boşlukları doldur</h4><p>after · first · hours · morning · next · then</p>'+lhUnit2Text('31wfill',[
+   ['___, we missed the coach, so we had to take a taxi.','first'],
+   ['The following ___, I got the correct visa and crossed the border on foot.','morning'],
+   ['The ___ day, we woke up to the sound of the sea.','next'],
+   ['We drove for four hours, and ___ stopped for some lunch.','then'],
+   ['Two ___ later, my friend found her mobile phone behind the sofa.','hours'],
+   ['___ a quick lunch, we set off walking again in the rain.','after']
+  ])+
+  '<p><b>F · Eşli anlatım</b> Metni kapat. Biriniz ilk olayı anlatsın, diğeri “What happened next?” diye sorup bir sonraki olayı eklesin. Sırayla hikâyeyi tamamlayın.</p>'+
+  lhPersonal('31travel-email','Bir arkadaşına seyahat e-postası yaz. Nerede ve kiminleydin? Neler oldu ve nasıl bitti?')+
+  '<p>Kontrol et: samimi bir selamlama ve kapanış, olayları sıralayan ifadeler, yazım ve dilbilgisi.</p><p>Birbirinizin e-postasını okuyun. Her kişi bir ayrıntı sorusu sorsun ve cevap aldıktan sonra rolleri değiştirin.</p>');
+}
+
+const lh32Script = [
+ ['Chloe', 'Welcome to this week’s Amazing Adventures podcast. I’m Chloe Cole, and with me is sailor and survival expert Matt Cabral. This week, the amazing story of the Robertson family and how they survived a month lost at sea in the Pacific Ocean.'],
+ ['Chloe', 'In 1970, Dougal and Lyn Robertson and their four children were living on a farm in northern England. One ordinary day, Neil, one of their ten-year-old twins, said he wanted to leave the farm and sail round the world. Most families would probably laugh and say “don’t be silly”, but the Robertsons saw the chance for an adventure. They sold their business, bought a boat, and on 27th January 1971, started their journey across the Atlantic. Matt, what do you think of their decision?'],
+ ['Matt', 'Incredible. I mean, Dougal was an experienced sailor, but it was still a brave decision. Perhaps not very sensible, but definitely brave!'],
+ ['Chloe', 'Ha ha, yes. Well, sensible or not, the Robertsons made it across the Atlantic safely in their 13-metre boat, The Lucette. But on 15th June 1972, while they were sailing out into the Pacific Ocean, things started to go very wrong.'],
+ ['Chloe', 'Their boat was passing the Galapagos Islands when they noticed something large in the water behind them. It was a group of killer whales swimming towards the boat. Douglas, the eldest son, has said that when he saw the whales, he thought they were going to kill and eat the family. Well, the whales hit and sank their boat, but amazingly, the Robertsons all made it onto their small life raft, scared, but alive. I mean, they were very unlucky, weren’t they, Matt?'],
+ ['Matt', 'Yes, they were. On average, there are only two to three accidents with boats and whales per year. But believe it or not, it wasn’t all bad. I mean, firstly, the whales didn’t eat them.'],
+ ['Chloe', 'Ha! That’s true.'],
+ ['Matt', 'And the life raft and another very small wooden boat survived the accident. And luckily they were carrying some water, some dry bread, biscuits, a bag of onions and some fruit in the life raft.'],
+ ['Chloe', 'Yes, but after six days, all the food was gone, so they collected rainwater to drink, and killed turtles and ate the meat and drank the blood. Then, 17 days after the accident, their life raft failed and they had to move to their wooden boat. It was called the Ednamair and was only three metres long. Can you imagine the whole family in that small boat?'],
+ ['Matt', 'It sounds like an impossible situation. You have to be strong and stay positive to survive something like this. There was only one dry seat in the boat, so most of the time they were sitting in water. But they didn’t give up hope.'],
+ ['Chloe', 'And finally, 38 days after the accident, a Japanese fishing boat found them and took them to dry land and safety.'],
+ ['Matt', 'It’s an incredible story of survival.'],
+ ['Chloe', 'Yes, it is. And now, Douglas Robertson works as an accountant in London, and amazingly, he has said that he actually enjoyed the family’s adventure!']
+];
+
+function lhListening32(){
+ return '<p>Dinlemeden önce aile, yelkenli, balinalar ve can salı arasındaki bağlantıyı partnerinle tahmin et.</p>'+
+  '<p>'+spk(lh32Script.map(([,line])=>line).join(' '))+' Tüm metni dinle · Tarayıcı seslendirmesi</p>'+
+  '<details><summary>Kitabın dinleme metnini göster · Track 3.4</summary>'+
+  lh32Script.map(([speaker,line])=>'<p>'+spk(line)+' <b>'+speaker+'</b> '+esc(line)+'</p>').join('')+'</details>'+
+  lhExerciseBlock('Listening D · Olayları sırala','Olayları dinleme metnindeki sıraya göre 1–6 arasında numaralandır.',
+  lhUnit2Text('32seq',[
+   ['The Robertsons got help.','5'],['One of the Robertsons’ children asked an unusual question.','1'],
+   ['The Robertsons had no more food.','4'],['The Robertsons left their old life behind.','2'],
+   ['There was a serious accident.','3'],['The Robertsons made it back to land.','6']
+  ]));
+}
+
+function lhGrammar32(){
+ const corrections = [
+  ['We were living in London when the London Eye was opening.','We were living in London when the London Eye opened'],
+  ['Jan was having an accident while she was sailing in the Pacific.','Jan had an accident while she was sailing in the Pacific'],
+  ['While they asking for directions, I looked at a guide book.','While they were asking for directions, I looked at a guide book','While they were asking for directions, I looked at a guidebook'],
+  ['She travelled through China when she first met Clive.','She was travelling through China when she first met Clive','She was traveling through China when she first met Clive'],
+  ['The pilot was landing the plane when the crash was happening.','The pilot was landing the plane when the crash happened'],
+  ['When the ferry crossed the sea, we saw some dolphins.','When the ferry was crossing the sea, we saw some dolphins','While the ferry was crossing the sea, we saw some dolphins'],
+  ['She swam in the lake when something was biting her leg.','She was swimming in the lake when something bit her leg']
+ ];
+ const endings = ['I dropped my phone.','while she was lying by the pool.','while he was cycling across Italy.',
+  'while it was taking off.','when they got on the wrong bus.','when I started to feel sick.'];
+ const openings = ['We were sailing round the island','While I was taking photographs,','They were not paying attention',
+  'Someone stole her bag','He met Rob','Some birds hit the plane'];
+ return lhExerciseBlock('Grammar Hub 3.2 · Past continuous and past simple','Was/were + -ing o anda devam eden durumu anlatır. Past simple tamamlanan olayı verir. Devam eden eylemin başında when veya while, bu eylemi kesen olayın başında when kullan.',
+  '<p><b>Did they enjoy the holiday?</b> Yes, they did. / No, they didn’t.</p><p><b>Was it snowing?</b> Yes, it was. / No, it wasn’t.</p>'+
+  '<h4>Ders · Work it out</h4>'+lhUnit2Text('32work',[
+   ['In 1970, Dougal and Lyn Robertson and their four children ___ on a farm.','were living'],
+   ['They ___ their business.','sold'],['They ___ a boat.','bought'],
+   ['On 27th January 1971, they ___ their journey across the Atlantic.','started'],
+   ['Their boat ___ the Galapagos Islands.','was passing'],['They ___ something large in the water.','noticed']
+  ])+'<h4>A · Cümleleri düzelt</h4>'+lhUnit2Text('32fix',corrections)+
+  '<h4>B · Cümleleri eşleştir</h4>'+openings.map((q,i)=>lhMC('32match'+i,q,endings,endings[[5,0,4,1,2,3][i]])).join(''));
+}
+
+function lhSpeaking32(){
+ const examples = ['We were cycling to the beach when I fell off my bike.','I was swimming in the sea when I lost my car keys.'];
+ return lhExerciseBlock('Pronunciation · Was and were','Olumlu cümlede was ve were genellikle zayıf, ana fiil daha belirgin söylenir.',
+  examples.map(line=>'<p>'+spk(line)+' '+esc(line)+'</p>').join('')+
+  '<p>A, B’ye sabah 7’de, yılbaşı gecesi saat 12’de veya dün gece 10’da ne yaptığını sorar. B cevap verir ve aynı soruyu A’ya sorar.</p>')+
+ lhExerciseBlock('Eşli ve grup çalışması · Tell a journey story','Sırayla anlatıcı ve dinleyici olun.',
+  '<p>A bir seyahat anını anlatır. B, “Who were you with?”, “What were you doing when it happened?” ve “What happened next?” sorularından uygun olanla devam eder. Sonra rolleri değiştirin.</p>'+
+  '<p>Grup turu: Her kişi sırayla bir olay ekler. Çiftlik, yelkenli, balinalar ve can salı ipuçlarını kullanarak yeni bir hikâye oluşturun ve başka bir gruba anlatın.</p>'+
+  '<p>Tartışma: “Was it a good idea to sail round the world?” Partnerinin görüşüne bir neden veya karşı örnekle cevap ver.</p>'+
+  '<button class="pill" onclick="navigate(\'languagehubunit3\',null,0); requestAnimationFrame(()=>lhJump(\'lh-31-writing\'))">Amal’ın seyahat e-postasını aç</button>');
+}
+
 function viewLanguageHubUnit3(){
  const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick='lhSpeak(${JSON.stringify(en)})'>🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
  const speakBtns=(lesson)=>`<div class="row" style="margin-top:14px"><button class="pill primary" onclick="lhFriendSpeak('${lesson}')">🗣️ Arkadaşlarla Pratik</button><button class="pill" onclick="lhTheresa('${lesson}')">👩‍🏫 Theresa ile Kontrol</button></div>`;
@@ -3653,23 +3806,36 @@ function viewLanguageHubUnit3(){
  <div class="cols"><div>${phrase('travel by coach','otobüsle seyahat etmek')}${phrase('travel by ferry','feribotla seyahat etmek')}${phrase('travel by helicopter','helikopterle seyahat etmek')}${phrase('travel by minibus','minibüsle seyahat etmek')}${phrase('travel by tram','tramvayla seyahat etmek')}</div><div>${phrase('go by train','trenle gitmek')}${phrase('get a bus','otobüse binmek')}${phrase('take a taxi','taksiye binmek')}${phrase('fly to Portugal','Portekiz’e uçmak')}${phrase('give someone a lift','birini araçla götürmek')}</div></div>
  ${lhSectionHead('lh-31-grammar','🧠','GRAMMAR — all / some / most / no / none','Bir grubun ne kadarı hakkında konuşurken doğru yapıyı seç.')}
  <div class="card" style="background:var(--paper-dark)"><p><b>all / some / most / no + noun</b><br><i>Most journeys were over land.</i></p><p><b>all / some / most / none + of + determiner/pronoun</b><br><i>Some of the people helped him. None of them were flights.</i></p><p><b>no + noun</b>, fakat <b>none of + pronoun/determiner</b>.</p></div>
- ${lhSectionHead('lh-31-reading','📖','READING — A record-breaking journey','Kitaptaki uzun dünya yolculuğunun ana fikrini, ayrıntılarını ve ulaşım tercihlerini çalış.')}
- <div class="card" style="background:var(--paper-dark)"><b>🌍 Reading reconstruction</b><p class="hint" style="line-height:1.75">Bir İngiliz gezgin, uçak kullanmadan dünyanın bütün ülkelerini ziyaret etmeyi hedefliyor. Deniz ve kara ulaşımını kullanıyor; yolculuğu yıllar sürüyor, sınırlı bir bütçeyle ilerliyor ve yolda insanların yardımını alıyor. Bazı bölümlerde vize ve rota sorunları yaşıyor. Buradaki amaç metni ezberlemek değil; <b>main idea, numbers, transport, problems ve people</b> ayrıntılarını İngilizce anlatabilmek.</p></div>
- ${lhExerciseBlock('📖 READING CHECK','Ana fikir ve detay.',lhMC('31r1','What was unusual about the journey?',['He travelled around the world without flying','He only travelled by plane','He stayed in one country'],'He travelled around the world without flying')+lhMC('31r2','Which phrase is correct?',['travel by ferry','travel with ferry','travel on ferry by'],'travel by ferry')+lhMC('31r3','Which word means zero people/things in a group?',['none','most','all'],'none'))}
- <div id="lh-31-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Grammar + transport.',lhMC('31a','___ of my friends enjoy travelling.',['Most','No','None of'],'Most')+lhMC('31b','___ of my journeys were by helicopter.',['None','No','All of the'],'None')+lhMC('31c','I usually ___ a taxi to the airport.',['take','go','fly'],'take')+lhMC('31d','We travelled ___ train.',['by','with','at'],'by'))}
+ ${lhSectionHead('lh-31-reading','📖','READING — The Four-Year Journey','Language Hub B1 · s. 22. Graham Hughes’un kitaptaki okuma metni.')}
+ ${lhJourney31()}
+ <div id="lh-31-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Grammar + transport.',lhMC('31a','___ of my friends enjoy travelling.',['Most','No','None of'],'Most')+lhMC('31b','___ of my journeys were by helicopter.',['None','No','None of'],'None')+lhMC('31c','I usually ___ a taxi to the airport.',['take','go','fly'],'take')+lhMC('31d','We travelled ___ train.',['by','with','at'],'by'))}
+ ${lhTransport31()}
  <div id="lh-31-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Your travel habits','Kendi hayatına uyarla.',lhPersonal('31p1','How do you usually travel in Türkiye?')+lhPersonal('31p2','What types of transport do you use when you go on holiday?')+lhPersonal('31p3','Would you travel around the world without flying? Why / why not?'))}
- <div id="lh-31-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-31-speaking-title','🗣️','SPEAKING — Travel interview','Partnerine ulaşım alışkanlıklarını anlat; hafta içi, hafta sonu ve tatil yolculuklarını karşılaştır.')} ${speakBtns('3.1')}</div>`],
+ <div id="lh-31-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-31-speaking-title','🗣️','SPEAKING — Travel interview','Partnerine ulaşım alışkanlıklarını anlat; hafta içi, hafta sonu ve tatil yolculuklarını karşılaştır.')} <p><b>Eşli başlangıç</b> What can people learn from travelling? Do you enjoy outdoor activities? Where did you last travel to?</p>
+ ${lhExerciseBlock('Pronunciation · /p/, /b/, /v/','Örnekleri dinle. Her sesi bir örnekle tekrar et.', ['plane','boat','visa','passport','bus','visit'].map(w=>'<p>'+spk(w)+' '+esc(w)+'</p>').join(''))}
+ <p><b>Ulaşım röportajı</b> A, B’ye işe gidişini, hafta sonunu ve tatil yolculuğunu sorar. B cevap verir. A bir takip sorusu sorar: “What do you like about it?” veya “How much do you spend on transport in a normal week?” Sonra rolleri değiştirin.</p>
+ <p><b>Grup turu</b> Başka bir arkadaşla görüş. İlk partnerinle tekrar buluşup kimin daha fazla ulaşım türü kullandığını, kimin ulaşımından daha memnun olduğunu ve kimin haftada daha çok harcadığını konuş.</p>
+ <p><b>Okuma tartışması</b> Would you try a journey like Graham’s? Would you let a traveller sleep on your sofa? Partnerinin yanıtına “Why?” ya da “What would you do instead?” ile devam et.</p>
+ ${lhPersonal('31interview','Röportaj notların ve iki kişinin ulaşım alışkanlıkları')}
+ ${speakBtns('3.1')}</div><div id="lh-31-writing" style="scroll-margin-top:90px"></div>${lhWriting31()}`],
    ["3.2 · Lost at Sea", () => `<div class="card"><h3 class="section-title" style="margin-top:0">3.2 · Lost at Sea</h3><p class="hint"><b>Hedef:</b> Tell a story about a journey · <b>Grammar:</b> past continuous + past simple · <b>Vocabulary:</b> prefixes</p>${lhLessonNav('32')}
  ${lhSectionHead('lh-32-vocab','📚','VOCABULARY — Prefixes & survival','un-, im-, dis-, in- ile anlamı tersine çevir; yolculuk ve hayatta kalma kelimelerini öğren.')}
  <div class="cols"><div>${phrase('brave','cesur')}${phrase('life raft','can salı')}${phrase('survival expert','hayatta kalma uzmanı')}${phrase('survive','hayatta kalmak')}</div><div>${phrase('unlucky','şanssız')}${phrase('impossible','imkânsız')}${phrase('dishonest','dürüst olmayan')}${phrase('incorrect','yanlış')}</div></div>
  ${lhSectionHead('lh-32-grammar','🧠','GRAMMAR — Past continuous + past simple','Uzun süren arka plan eylemi + onu kesen kısa olay.')}
  <div class="card" style="background:var(--paper-dark)"><p><b>was/were + verb-ing</b> → devam eden durum: <i>They were sailing across the ocean.</i></p><p><b>past simple</b> → tamamlanan/kısa olay: <i>Something hit the boat.</i></p><p><b>when / while:</b> <i>They were sailing when the accident happened.</i></p></div>
- ${lhSectionHead('lh-32-reading','🎧','LISTENING STORY — Amazing Adventures','Bir ailenin deniz yolculuğunda planların nasıl değiştiğini olay sırasıyla takip et.')}
- <div class="card" style="background:var(--paper-dark)"><b>🌊 Story reconstruction</b><p class="hint" style="line-height:1.75">Bir aile eski hayatını geride bırakıp tekneyle uzun bir yolculuğa çıkar. Yolculuk sırasında ciddi bir kaza olur ve denizde hayatta kalmaları gerekir. Bu bölümde asıl çalışma: <b>background action + sudden event + sequence</b>. Hikâyeyi kendi cümlelerinle yeniden kur.</p></div>
- ${lhExerciseBlock('🎧 STORY CHECK','Olay örgüsünü ve zamanı anla.',lhMC('32r1','Which tense gives the background action?',['past continuous','present perfect','future simple'],'past continuous')+lhMC('32r2','They ___ when something hit the boat.',['were sailing','sailed always','are sailing'],'were sailing')+lhMC('32r3','Which word is the opposite of possible?',['impossible','unpossible','dispossible'],'impossible'))}
+ ${lhSectionHead('lh-32-reading','🎧','LISTENING — Amazing Adventures','Language Hub B1 · 3.2 · Kitabın Track 3.4 dinleme metni.')}
+ ${lhListening32()}
  <div id="lh-32-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Past simple / continuous + prefixes.',lhMC('32a','I ___ to the beach when I found a wallet.',['was walking','walked every day','am walking'],'was walking')+lhMC('32b','The accident ___ while they were travelling.',['happened','was happen','happens'],'happened')+lhMC('32c','honest → opposite',['dishonest','unhonest','inhonest'],'dishonest')+lhMC('32d','patient → opposite',['impatient','dispatient','inpatient'],'impatient'))}
+ ${lhGrammar32()}
+ ${lhExerciseBlock('Vocabulary B · Prefixes','un-, im-, dis-, in- ile karşıt anlamı oluştur.',lhUnit2Text('32prefix',[
+ ['I don’t believe anything he says. I think he’s ___ (honest).','dishonest'],
+ ['Living on rainwater and turtles sounds very ___ (healthy) to me.','unhealthy'],
+ ['I failed the test. A lot of my answers were ___ (correct).','incorrect'],
+ ['The Galapagos Islands are an ___ holiday destination. (usual)','unusual'],
+ ['He doesn’t like waiting. He’s very ___ (patient).','impatient']
+ ]))}
  <div id="lh-32-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Tell your story','Gerçek bir seyahat anını hikâyeye dönüştür.',lhPersonal('32p1','Where and when was your most memorable journey?')+lhPersonal('32p2','What were you doing when something unexpected happened?')+lhPersonal('32p3','How did the story end?'))}
- <div id="lh-32-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-32-speaking-title','🗣️','SPEAKING — Tell a journey story','Where/when → who with → what was happening → unexpected event → ending.')} ${speakBtns('3.2')}</div>`],
+ <div id="lh-32-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-32-speaking-title','🗣️','SPEAKING — Tell a journey story','Where/when → who with → what was happening → unexpected event → ending.')} ${lhSpeaking32()} ${speakBtns('3.2')}</div>`],
    ["3.3 · Too Good to Be True", () => `<div class="card"><h3 class="section-title" style="margin-top:0">3.3 · Too Good to Be True</h3><p class="hint"><b>Hedef:</b> Talk about the kind of holidays you like · <b>Grammar:</b> verb + -ing / to + infinitive · <b>Vocabulary:</b> accommodation & facilities</p>${lhLessonNav('33')}
  ${lhSectionHead('lh-33-vocab','📚','VOCABULARY — Accommodation & facilities','Tatil konaklamasını seçmek ve değerlendirmek için temel kelimeler.')}
  <div class="cols"><div>${phrase('apartment','daire')}${phrase('beach resort','sahil tatil tesisi')}${phrase('campsite','kamp alanı')}${phrase('chalet','dağ evi')}</div><div>${phrase('cruise ship','kruvaziyer')}${phrase('guest house','pansiyon')}${phrase('hostel','hostel')}${phrase('facilities','olanaklar / tesisler')}</div></div>
