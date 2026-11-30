@@ -3785,6 +3785,27 @@ function lhGrammar32(){
   '<h4>B · Cümleleri eşleştir</h4>'+openings.map((q,i)=>lhMC('32match'+i,q,endings,endings[[5,0,4,1,2,3][i]])).join(''));
 }
 
+function lhCommunication32(){
+ const pairs = [
+  ['A–B', 'ab', 'Fotoğraf makinesi, sarı taksi, köprü altından geçen tekne ve balık', '32comm-ab'],
+  ['C–D', 'cd', 'Havalimanında bekleyen yolcular, yerdeki bir nesne, helikopter ve polis memuru', '32comm-cd']
+ ];
+ const cards = pairs.map(([role, file, description, id]) => `
+  <details class="card">
+   <summary>Students ${role} · Görselleri aç</summary>
+   <figure style="margin:12px 0">
+    <img src="./assets/communication-32-${file}.jpg" alt="${esc(description)}" loading="lazy" style="display:block;width:100%;max-width:760px;height:auto">
+   </figure>
+   ${lhPersonal(id, 'Bu görsellerle kurduğunuz hikâyenin notları')}
+  </details>`).join('');
+ return lhExerciseBlock('Communication Hub · Picture stories', 'İkişerli çalışın. Her çift kendi kartındaki dört resmi kullanarak bir seyahat hikâyesi kursun.',
+  cards +
+  '<ol><li>İlk kişi yolculuğu başlatsın. Diğeri “What happened during the journey?” diye sorsun ve cevaptan sonra hikâyeye bir olay eklesin.</li>'+
+  '<li>Sırayla “What decisions did they make?” ve “How did they feel at the end?” sorularını sorun. Birbirinizin cevaplarına bir ayrıntı sorusuyla devam edin.</li>'+
+  '<li>Gruplar birbirlerine hikâyelerini anlatsın. Sonra sekiz resmi de kullanarak birlikte yeni bir hikâye kurun.</li></ol>'+
+  '<p><b>Başlangıç kalıbı</b> We were travelling to … when …</p>');
+}
+
 function lhSpeaking32(){
  const examples = ['We were cycling to the beach when I fell off my bike.','I was swimming in the sea when I lost my car keys.'];
  return lhExerciseBlock('Pronunciation · Was and were','Olumlu cümlede was ve were genellikle zayıf, ana fiil daha belirgin söylenir.',
@@ -3835,7 +3856,7 @@ function viewLanguageHubUnit3(){
  ['He doesn’t like waiting. He’s very ___ (patient).','impatient']
  ]))}
  <div id="lh-32-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Tell your story','Gerçek bir seyahat anını hikâyeye dönüştür.',lhPersonal('32p1','Where and when was your most memorable journey?')+lhPersonal('32p2','What were you doing when something unexpected happened?')+lhPersonal('32p3','How did the story end?'))}
- <div id="lh-32-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-32-speaking-title','🗣️','SPEAKING — Tell a journey story','Where/when → who with → what was happening → unexpected event → ending.')} ${lhSpeaking32()} ${speakBtns('3.2')}</div>`],
+ <div id="lh-32-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-32-speaking-title','🗣️','SPEAKING — Tell a journey story','Where/when → who with → what was happening → unexpected event → ending.')} ${lhSpeaking32()} ${lhCommunication32()} ${speakBtns('3.2')}</div>`],
    ["3.3 · Too Good to Be True", () => `<div class="card"><h3 class="section-title" style="margin-top:0">3.3 · Too Good to Be True</h3><p class="hint"><b>Hedef:</b> Talk about the kind of holidays you like · <b>Grammar:</b> verb + -ing / to + infinitive · <b>Vocabulary:</b> accommodation & facilities</p>${lhLessonNav('33')}
  ${lhSectionHead('lh-33-vocab','📚','VOCABULARY — Accommodation & facilities','Tatil konaklamasını seçmek ve değerlendirmek için temel kelimeler.')}
  <div class="cols"><div>${phrase('apartment','daire')}${phrase('beach resort','sahil tatil tesisi')}${phrase('campsite','kamp alanı')}${phrase('chalet','dağ evi')}</div><div>${phrase('cruise ship','kruvaziyer')}${phrase('guest house','pansiyon')}${phrase('hostel','hostel')}${phrase('facilities','olanaklar / tesisler')}</div></div>
