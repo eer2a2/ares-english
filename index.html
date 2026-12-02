@@ -306,7 +306,16 @@
 </div>
 
 <script src="assets/ares-data.js?v=10"></script>
-<script src="./ares-app.js?v=20261130-unit34-v16"></script>
+<style>
+.lh-station{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}
+.lh-station>div{padding:16px;border:1px solid var(--paper-dark);border-radius:14px}
+.lh-station>div:first-child{background:#142b40;color:#fff5db}
+.lh-station h4{margin:0 0 8px}
+.lh-station table{width:100%;border-collapse:collapse;text-align:left}
+.lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
+.lh-station td:last-child{color:#ffdc8c;font-weight:700}
+</style>
+<script src="./ares-app.js?v=20261130-unit41-v17"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';
