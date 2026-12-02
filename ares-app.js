@@ -4023,7 +4023,7 @@ function lhBook41(){
   lhPersonal('41weekend','Buluşma, gezi, yemek ve akşam planınız'));
 }
 
-function lhWriting41(){
+function lhWriting4(){
  const messages=[
  ['Marta · Hygge Evening','Hi guys,','How are things? Hope you’re OK. Life’s good, but as usual, I’m looking forward to the weekend.','Actually, that is why I’m writing. Are you doing anything on Saturday night? I’m planning a hygge evening round at my place from about 7 pm. Can you make it?','I’m going to bake some cookies, light lots of candles and we could play a board game or watch a film – or both!','Anyway, let me know whether you can come. All you need to bring is yourself, some warm socks and a wool jumper.','It would be lovely to see you.','Marta'],
  ['Elvira · Reply','Dear Marta,','Lovely to hear from you!','Thanks for inviting us on Saturday. We’d love to come, but we’re going to Jan’s parents’ house for dinner, so I’m afraid we can’t make it. I’m meeting them for the first time! I’m sure it will be fine, but I am a bit nervous. Your hygge evening sounds much more relaxing!','Anyway, I’ll let you know how it goes. Let’s get together soon. I’ve got so much to tell you.','See you soon,','Elvira'],
@@ -4042,6 +4042,23 @@ function lhWriting41(){
   lhPersonal('41reply','Davetleri değiştirin. 50–100 kelimelik cevap yazın. Teşekkür edin, kabul edin veya gerekçeli biçimde reddedin ve sonraki buluşmadan söz edin.'));
 }
 
+function lhWorkLife42(){
+ const paragraphs=[
+ 'Everybody loves long weekends, so why do they happen so rarely? When we have three full days off work, there is more time to relax and spend time with friends and family. The good news is that some people think it might not be long until every weekend is a long weekend.',
+ 'Experts and business leaders predict that better technology will do more of our work for us. This will allow us to have shorter working weeks in the future. In fact, it is already beginning to happen. Carlos Slim, the famous Mexican telecoms billionaire, has introduced a shorter week for some of his older, more experienced employees. In Japan, companies such as car maker Toyota have found that working shorter hours leads to happier employees, and higher profits.',
+ 'A better work–life balance won’t be the only good thing about shorter working weeks. Offices will use less energy for lighting, computers and air conditioning. Also, there will be fewer car journeys to work, which is better for the environment.'
+ ];
+ return lhExerciseBlock('Communication Hub · Student A · Work–life balance','Kitaptaki metni oku veya tarayıcı sesiyle dinle.',
+  paragraphs.map(p=>'<p>'+spk(p)+' '+esc(p)+'</p>').join('')+
+  '<dl><dt><b>expert</b></dt><dd>uzman</dd><dt><b>profit</b></dt><dd>kâr</dd><dt><b>work–life balance</b></dt><dd>iş ve özel yaşam dengesi</dd></dl>'+
+  lhMC('42work-tech','What do experts predict?',['Technology will do more of our work.','We’ll need to work longer hours.'],'Technology will do more of our work.')+
+  lhMC('42work-toyota','What did companies such as Toyota find?',['Shorter hours led to lower profits.','Shorter hours led to happier employees and higher profits.'],'Shorter hours led to happier employees and higher profits.')+
+  lhMC('42work-green','Why could shorter working weeks help the environment?',['Offices will use less energy and there will be fewer car journeys.','More people will drive to work.'],'Offices will use less energy and there will be fewer car journeys.'))+
+ lhExerciseBlock('Speaking · A shorter working week','Partnerinle tahmini tartış. Görüşlerini ve gerekçelerini sırayla paylaşın.',
+  '<ol><li>Student A metindeki bir tahmini ve bir gerekçeyi anlatır. “Technology will probably do more of our work.”</li><li>Partner bir takip sorusu sorar. “Do you think everyone will work fewer days?” Ardından kendi görüşünü ve nedenini söyler.</li><li>Rolleri değiştirin. İş hayatı, boş zaman veya çevre hakkında yeni bir tahmin kurun. “It might … because …” kalıbını kullanın.</li></ol>'+
+  lhPersonal('42work-discussion','Bir tahmin, bir gerekçe ve partnerinin karşı görüşü'));
+}
+
 function viewLanguageHubUnit4(){
  const speakBtns=(lesson)=>`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pill primary" onclick="location.href='speaking.html?coursebook=language-hub-b1&lesson=${lesson}'">🗣️ Arkadaşlarla Pratik</button><button class="pill" onclick="location.href='speaking.html?coursebook=language-hub-b1&lesson=${lesson}&teacher=theresa'">🇲🇹 Theresa ile Kontrol</button></div>`;
  return lhUnitLessons(4, [
@@ -4050,13 +4067,13 @@ function viewLanguageHubUnit4(){
  <div class="card"><b>🧩 Grammar · be going to + infinitive / present continuous</b><p class="hint">Kitaptaki ayrım: <b>be going to</b> niyet ve planlar için; <b>present continuous</b> özellikle ayarlanmış, belirli gelecek planları için kullanılır.</p><p><b>I’m going to take them to the market.</b><br><b>I’m meeting the others tonight.</b><br><b>We’re having dinner tomorrow.</b></p></div>
  ${lhExerciseBlock('✍️ PRACTICE','Doğru gelecek yapısını seç.',lhMC('41a','I ___ my friends at the station tonight.',['am meeting','meet yesterday','meeting'],'am meeting')+lhMC('41b','We are going ___ a drink in town.',['to have','having','have to'],'to have')+lhMC('41c','She ___ her friend out for dinner tomorrow.',['is taking','take','took'],'is taking'))}
  ${lhPersonal('41','🧠 KENDİ HAYATINA UYARLA','Bu hafta sonu için gerçek planlarını yaz. Kimle görüşeceksin? Nereye gideceksin? Ne yapmayı planlıyorsun?')}
- ${lhBook41()} ${lhWriting41()} ${speakBtns('4.1')}`],
+ ${lhBook41()} ${speakBtns('4.1')}`],
    ["4.2 THE FUTURE OF FREE TIME", () => `${lhSectionHead('lh-42','🤖','4.2 THE FUTURE OF FREE TIME','Present reasons to support or argue against predictions.')}
  <div class="card"><b>🔮 Grammar · Making predictions</b><p class="hint">Gelecek hakkında kesinlik derecesini değiştir.</p><p><b>will / won’t</b> → daha güçlü tahmin<br><b>may / might</b> → olasılık<br><b>probably / definitely</b> → tahminin gücünü belirtir</p><p>Robots <b>will probably</b> become more common.<br>People <b>might</b> socialise more in virtual worlds.<br>Technology <b>definitely won’t</b> replace every human activity.</p></div>
  <div class="card"><b>🧠 Vocabulary · Word families</b><p class="hint" style="line-height:1.8">active → activity · discuss → discussion · able → ability · happy → happiness · possible → possibility · intelligent → intelligence · predict → prediction</p></div>
  ${lhExerciseBlock('🎯 PREDICTION CHECK','Kitaptaki tahmin dilini uygula.',lhMC('42a','People ___ use more virtual reality in the future.',['might','did','are yesterday'],'might')+lhMC('42b','Which is a noun?',['prediction','predict','predicting quickly'],'prediction')+lhMC('42c','Which sentence is a strong negative prediction?',["It definitely won’t happen.","It might happen.","It happened yesterday."],"It definitely won’t happen."))}
  ${lhPersonal('42','💭 SENİN TAHMİNLERİN','50 yıl sonra insanların boş zamanlarını nasıl geçireceğine dair üç tahmin yaz. Her tahmin için nedenini de ekle.')}
- ${speakBtns('4.2')}`],
+ ${lhWorkLife42()} ${speakBtns('4.2')}`],
    ["4.3 HYGGE", () => `${lhSectionHead('lh-43','☕','4.3 HYGGE','Ask and answer questions about how you like to spend your free time.')}
  <div class="card"><b>🇩🇰 Reading idea · Hygge</b><p class="hint" style="line-height:1.75">Bu derste hygge; rahat, sıcak ve keyifli bir ortamda basit şeylerin tadını çıkarma fikri üzerinden ele alınıyor. Arkadaşlarla veya aileyle vakit geçirmek, sıcak içecekler, rahat bir ortam ve sakin aktiviteler buna örnek olabilir.</p></div>
  <div class="card"><b>❓ Grammar · Subject & object questions</b><p><b>Who called you?</b> → <i>who</i> özne; yardımcı fiil gerekmez.<br><b>Who did you call?</b> → <i>who</i> nesne; <i>did</i> kullanılır.</p><p class="hint">Aynı mantığı what/which gibi soru kelimelerinde de fark etmeyi öğren.</p></div>
@@ -4069,6 +4086,7 @@ function viewLanguageHubUnit4(){
  ${lhExerciseBlock('📱 ARRANGEMENT CHECK','En doğal cevabı seç.',lhMC('44a','Do you fancy coming over tonight?',['I’d love to.','I fancy yesterday.','At coming seven.'],'I’d love to.')+lhMC('44b','You cannot meet on Saturday. What can you say?',["I’m sorry, I can’t. How about Sunday?","Saturday no.","I didn’t Saturday."],"I’m sorry, I can’t. How about Sunday?")+lhMC('44c','Which phrase suggests a time?',["How about seven o’clock?","What a shame!","I’d love to."],"How about seven o’clock?"))}
  ${lhPersonal('44','📲 GERÇEK HAYAT GÖREVİ','Bir arkadaşını bu hafta buluşmaya davet eden kısa bir konuşma hazırla. Yer, gün ve saati netleştir; uygun değilse alternatif öner.')}
  ${speakBtns('4.4')}`],
+   ["Writing · Invitation and reply", lhWriting4],
    ["Unit Review", () => `${lhSectionHead('lh-4review','🏁','UNIT 4 REVIEW','Vocabulary + Grammar + Functional Language')}
  ${lhExerciseBlock('🧪 MIXED REVIEW','Unit 4’ün ana yapılarını karışık test et.',lhMC('4r1','We ___ dinner with friends tonight.',['are having','have yesterday','having to'],'are having')+lhMC('4r2','Virtual reality ___ become more common.',['might','did','was'],'might')+lhMC('4r3','___ made the dinner?',['Who','Who did','Who does'],'Who')+lhMC('4r4','Who did you ___ at the party?',['meet','met','meeting'],'meet')+lhMC('4r5','Which is the best invitation?',["Would you like to come over?","You come over yesterday?","Come you maybe?"],"Would you like to come over?"))}
  <div class="card" style="background:var(--paper-dark)"><b>🌍 Final Mission — Your Social Weekend</b><ol style="line-height:1.8"><li>Gerçek bir hafta sonu planını anlat.</li><li>Gelecekte sosyalleşmenin nasıl değişeceğine dair iki tahmin yap ve nedenlerini söyle.</li><li>Boş zaman hakkında bir subject ve bir object question sor.</li><li>Bir arkadaşını davet et; gün, yer ve saati birlikte ayarlayın.</li></ol>${speakBtns('4-review')}</div>`]
