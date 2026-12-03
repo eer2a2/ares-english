@@ -8888,7 +8888,7 @@ function microTaskPool(){
 }
 function microPickTasks(oldSeen=[]){
   const pool=microTaskPool(), kinds=['BUILD','TRANSFORM','REACT'], picked=[];
-  kinds.forEach(kind=>{let opts=pool.filter(x=>x.kind===kind&&!oldSeen.includes(x.id));if(!opts.length)opts=pool.filter(x=>x.kind===kind);picked.push(opts[Math.floor(Math.random()*opts.length)]);});
+  kinds.forEach(kind=>{let opts=pool.filter(x=>x.kind===kind&&!oldSeen.includes(x.id));if(!opts.length){const candidates=pool.filter(x=>x.kind===kind);const oldest=Math.min(...candidates.map(x=>oldSeen.lastIndexOf(x.id)));opts=candidates.filter(x=>oldSeen.lastIndexOf(x.id)===oldest);}picked.push(opts[Math.floor(Math.random()*opts.length)]);});
   return picked;
 }
 function microTaskData(){
@@ -8896,7 +8896,8 @@ function microTaskData(){
   progress.microHistory=progress.microHistory||{seen:[],useful:[],notUseful:[]};
   if(!progress.microTask||progress.microTask.date!==t||progress.microTask.contentVersion!==contentVersion){
     const recent=(progress.mistakes||[]).find(m=>m&&m.en&&String(m.en).split(/\s+/).length>=3);
-    const tasks=microPickTasks(progress.microHistory.seen||[]);
+    const previousIds=(progress.microTask?.sentences||[]).map(task=>task.id);
+    const tasks=microPickTasks((progress.microHistory.seen||[]).concat(previousIds));
     progress.microHistory.seen=(progress.microHistory.seen||[]).concat(tasks.map(x=>x.id)).slice(-40);
     progress.microTask={date:t,contentVersion,sentences:tasks,doneIdx:[],hints:{},revealed:{},startedAt:{},bonusDone:false,realLife:null,personal:recent?{en:recent.en,tr:recent.tr||'Bu eski hatanı daha doğal biçimde yeniden söyle.'}:null};
     saveProgress(progress);
@@ -9193,14 +9194,29 @@ function dpStepIntro(){
   </div>`;
 }
 function dpStepSmartReview(){
-  let due=[]; try{due=getDueWords().slice(0,5)}catch(e){}
+  const words = getDueWords();
+  const day = Math.floor(Date.parse(todayStr()) / 86400000);
+  const start = words.length ? (day * 5) % words.length : 0;
+  const due = words.slice(start).concat(words.slice(0, start)).slice(0, 5);
   const prevNo=dailyPlanState.prevLessonNo;
   let prev=[]; if(prevNo){const l=DATA.lessons.find(x=>x.no===prevNo); if(l&&Array.isArray(l.sentences)) prev=shuffleArr(l.sentences.slice()).slice(0,3)}
   let html=`<div class="card"><div class="travel-kicker">RECALL</div><h3>🧠 Smart Review</h3><p class="hint">Gerçekten zamanı gelmiş kelimeler ve önceki dersten kısa hatırlama. Yeni kelimeler “due” sayılmaz.</p>`;
-  if(due.length){html+=`<h4>Due words</h4>`+due.map(w=>dpFlipCardHtml('<b>'+spk(w.en)+esc(w.en)+'</b>',esc(w.tr))).join('')}
+  dailyPlanState.reviewWords = due;
+  if(due.length){html+=`<h4>Due words</h4>`+due.map((w,i)=>`<div id="daily-review-word-${i}">${dpFlipCardHtml('<b>'+spk(w.en)+esc(w.en)+'</b>',esc(w.tr))}
+  <div class="row"><button class="pill" onclick="dpRateReviewWord(${i},true)">Hatırladım</button><button class="pill" onclick="dpRateReviewWord(${i},false)">Tekrar et</button></div></div>`).join('')}
   if(prev.length){html+=`<h4>Previous lesson recall</h4>`+prev.map(x=>dpFlipCardHtml(spk(x[0])+esc(x[0]),esc(x[1]))).join('')}
   if(!due.length&&!prev.length) html+=`<p class="hint">Bugün zorunlu tekrar yok. Bu iyi bir şey — gereksiz tekrar eklemiyoruz.</p>`;
   return html+`<button class="pill primary" style="margin-top:10px" onclick="dpNext()">Review done ›</button></div>`;
+}
+function dpRateReviewWord(index, known){
+  const card = document.getElementById('daily-review-word-'+index);
+  const word = dailyPlanState?.reviewWords?.[index];
+  if(!card || !word || card.dataset.rated) return;
+  card.dataset.rated = 'true';
+  const key = word.en.toLowerCase();
+  scheduleWord(key, known);
+  saveProgress(progress);
+  card.querySelector('.row').textContent = known ? 'Sonraki tekrar: '+progress.wordSR[key].next : 'Bugün tekrar listesinde kaldı.';
 }
 function dpStepMicroPractice(){
   let micro=''; try{micro=microTaskCard()}catch(e){console.error('Daily plan micro failed',e);micro='<div class="card hint">Micro Practice şu anda açılamadı; ana sayfadaki görev korunuyor.</div>'}
