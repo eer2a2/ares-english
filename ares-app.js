@@ -1542,6 +1542,10 @@ function navigate(view, lessonNo, sentenceIdx, remember = true){
   });
   document.querySelectorAll('.custom-topic-item').forEach(el=> el.classList.remove('active'));
   if(window.innerWidth<=820) document.getElementById('sidebar').classList.remove('open');
+  if(view === 'dailyplan' && progress.dailyPlan?.date === todayStr() && progress.dailyPlan.step === 2){
+    const mt=microTaskData();
+    microRotateUnfinished(mt);
+  }
   render();
   if(view === 'customtopic') renderCustomTopicsNav();
   if(remember && (isHub || view === 'languagehub' || view === 'dashboard' || view.startsWith('study') || view === 'beginnerintro')) window.scrollTo(0, 0);
@@ -8867,7 +8871,20 @@ function orderedWordScore(target,heard){
 function microTaskPool(){
   return [
     {id:'sit-here',kind:'BUILD',icon:'🧱',tr:'Burada oturabilir miyim?',situation:'Türkçeyi doğal İngilizceye çevir.',en:'Do you mind if I sit here?',alts:['Can I sit here?','Is it okay if I sit here?'],hint1:'Do you mind if I …?',hint2:'Do you mind if I s_____ here?',pattern:'Do you mind if I + verb…?',accept:['sit','here'],real:'Bir yerde izin isterken bu kalıbı kullan.'},
-    {id:'takeaway',kind:'BUILD',icon:'🧱',tr:'Bunu paket yaptırabilir miyim?',situation:'Kafede kullanabileceğin doğal bir rica üret.',en:'Could I get this to take away?',alts:['Can I get this to take away?','Could I have this to go?'],hint1:'Could I get …?',hint2:'Could I get this to t_____ away?',pattern:'Could I get…?',accept:['take','away'],real:'Sipariş verirken nazik bir rica yap.'},
+    {"id": "fresh-meeting", "kind": "BUILD", "icon": "🧱", "tr": "Toplantıyı yarına alabilir miyiz?", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "Could we move the meeting to tomorrow?", "alts": [], "hint1": "Could we move…?", "hint2": "Could we move…?", "pattern": "Could we move…?", "accept": ["meeting", "tomorrow"], "react": false},
+    {"id": "fresh-train", "kind": "BUILD", "icon": "🧱", "tr": "Bu tren nerede duruyor?", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "Where does this train stop?", "alts": [], "hint1": "Where does…?", "hint2": "Where does…?", "pattern": "Where does…?", "accept": ["train", "stop"], "react": false},
+    {"id": "fresh-receipt", "kind": "BUILD", "icon": "🧱", "tr": "Fişi alabilir miyim?", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "Could I have the receipt, please?", "alts": [], "hint1": "Could I have…?", "hint2": "Could I have…?", "pattern": "Could I have…?", "accept": ["receipt"], "react": false},
+    {"id": "fresh-window", "kind": "BUILD", "icon": "🧱", "tr": "Pencereyi açmamın sakıncası var mı?", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "Do you mind if I open the window?", "alts": [], "hint1": "Do you mind if…?", "hint2": "Do you mind if…?", "pattern": "Do you mind if…?", "accept": ["open", "window"], "react": false},
+    {"id": "fresh-pickup", "kind": "BUILD", "icon": "🧱", "tr": "Beni istasyondan alabilir misin?", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "Could you pick me up from the station?", "alts": [], "hint1": "Could you pick…?", "hint2": "Could you pick…?", "pattern": "Could you pick…?", "accept": ["pick", "station"], "react": false},
+    {"id": "fresh-weekend", "kind": "BUILD", "icon": "🧱", "tr": "Bu hafta sonu ne yapmayı planlıyorsun?", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "What are you planning to do this weekend?", "alts": [], "hint1": "What are you planning…?", "hint2": "What are you planning…?", "pattern": "What are you planning…?", "accept": ["plan", "weekend"], "react": false},
+    {"id": "fresh-report", "kind": "TRANSFORM", "icon": "🔄", "tr": "Raporu henüz bitirmedim.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "I haven’t finished the report yet.", "alts": [], "hint1": "I haven’t… yet", "hint2": "I haven’t… yet", "pattern": "I haven’t… yet", "accept": ["finish", "report", "yet"], "react": false},
+    {"id": "fresh-rain", "kind": "TRANSFORM", "icon": "🔄", "tr": "Yağmur başladığında eve yürüyordum.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "I was walking home when it started to rain.", "alts": [], "hint1": "I was … when…", "hint2": "I was … when…", "pattern": "I was … when…", "accept": ["walk", "home", "rain"], "react": false},
+    {"id": "fresh-neighbourhood", "kind": "TRANSFORM", "icon": "🔄", "tr": "Burada yaşamaya alışmam uzun sürdü.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "It took me a long time to get used to living here.", "alts": [], "hint1": "It took me…", "hint2": "It took me…", "pattern": "It took me…", "accept": ["long", "used", "living"], "react": false},
+    {"id": "fresh-enough", "kind": "TRANSFORM", "icon": "🔄", "tr": "Hepimiz için yeterince sandalye yok.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "There aren’t enough chairs for all of us.", "alts": [], "hint1": "There aren’t enough…", "hint2": "There aren’t enough…", "pattern": "There aren’t enough…", "accept": ["enough", "chairs"], "react": false},
+    {"id": "fresh-invitation", "kind": "REACT", "icon": "⚡", "tr": "Cuma günkü davete gidemiyorsun. Cumartesiyi öner.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "I can’t make it on Friday. How about Saturday?", "alts": [], "hint1": "How about…?", "hint2": "How about…?", "pattern": "How about…?", "accept": ["saturday"], "react": true},
+    {"id": "fresh-late", "kind": "REACT", "icon": "⚡", "tr": "Arkadaşın seni bekliyor. Beş dakika gecikeceğini söyle.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "I’ll be about five minutes late.", "alts": [], "hint1": "I’ll be…", "hint2": "I’ll be…", "pattern": "I’ll be…", "accept": ["five", "late"], "react": true},
+    {"id": "fresh-noise", "kind": "REACT", "icon": "⚡", "tr": "Komşundan müziğin sesini kısmasını rica et.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "Could you turn the music down, please?", "alts": [], "hint1": "Could you turn…?", "hint2": "Could you turn…?", "pattern": "Could you turn…?", "accept": ["music", "down"], "react": true},
+    {"id": "fresh-check", "kind": "REACT", "icon": "⚡", "tr": "Peron numarasının altı olup olmadığını teyit et.", "situation": "Bu durumda kullanabileceğin doğal bir İngilizce cevap üret.", "en": "Sorry, did you say platform six?", "alts": [], "hint1": "Did you say…?", "hint2": "Did you say…?", "pattern": "Did you say…?", "accept": ["platform", "six"], "react": true},
     {id:'slowly',kind:'BUILD',icon:'🧱',tr:'Biraz daha yavaş konuşabilir misin?',situation:'Karşındakinden nazikçe daha yavaş konuşmasını iste.',en:'Could you speak a little more slowly?',alts:['Can you speak a little more slowly?','Could you speak more slowly?'],hint1:'Could you + verb…?',hint2:'Could you s_____ a little more slowly?',pattern:'Could you + verb…?',accept:['speak','slow'],real:'Anlamadığında konuşma hızını değiştirmesini iste.'},
     {id:'recommend',kind:'BUILD',icon:'🧱',tr:'Hangisini tavsiye edersin?',situation:'Birinden seçim konusunda tavsiye iste.',en:'Which one would you recommend?',alts:['Which would you recommend?','What would you recommend?'],hint1:'Which one would you …?',hint2:'Which one would you r_____?',pattern:'Which would you recommend?',accept:['recommend'],real:'Menüde veya alışverişte tavsiye iste.'},
     {id:'walk-time',kind:'BUILD',icon:'🧱',tr:'Buradan yürüyerek ne kadar sürer?',situation:'Yol tarifi alırken süreyi sor.',en:'How long does it take to walk from here?',alts:['How long does it take to get there on foot?','How long is the walk from here?'],hint1:'How long does it take …?',hint2:'How long does it take to w_____ from here?',pattern:'How long does it take…?',accept:['how','long'],real:'Bir yere ulaşmanın ne kadar süreceğini sor.'},
@@ -8903,7 +8920,29 @@ function microTaskData(){
     saveProgress(progress);
   }
   progress.microTask.hints=progress.microTask.hints||{}; progress.microTask.revealed=progress.microTask.revealed||{}; progress.microTask.startedAt=progress.microTask.startedAt||{};
-  return progress.microTask;
+  const mt=progress.microTask;
+  const index=microTaskCurrentIndex(mt);
+  if(mt.sentences[index]?.id==='takeaway') microRotateUnfinished(mt);
+  return mt;
+}
+function microRotateUnfinished(mt){
+  const index=microTaskCurrentIndex(mt);
+  const task=mt.sentences[index];
+  if(!task) return;
+  const seen=progress.microHistory.seen||[];
+  const options=microTaskPool().filter(item=>item.kind===task.kind && !mt.sentences.some(current=>current.id===item.id));
+  options.sort((a,b)=>seen.lastIndexOf(a.id)-seen.lastIndexOf(b.id));
+  if(!options.length) return;
+  mt.sentences[index]=options[0];
+  delete mt.hints[index];
+  delete mt.revealed[index];
+  delete mt.startedAt[index];
+  progress.microHistory.seen=seen.concat(options[0].id).slice(-80);
+  saveProgress(progress);
+}
+function microNewPrompt(){
+  microRotateUnfinished(microTaskData());
+  refreshMicroTask();
 }
 function microTaskCurrentIndex(mt){for(let i=0;i<mt.sentences.length;i++)if(!mt.doneIdx.includes(i))return i;return mt.sentences.length;}
 function microMasteryLabel(){
@@ -8927,7 +8966,7 @@ function microTaskCard(){
       : `<div class="micro-guide" style="margin:8px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.42)"><b>🎯 Your task:</b> Türkçe cümleyi <b>doğal İngilizce</b> olarak söyle.</div>`;
   return `<div class="card micro-pro" id="micro-task-card"><div class="micro-head"><div><div class="travel-kicker">🐢 DAILY MICRO PRACTICE · ${i+1}/3</div><h3 style="margin:5px 0 4px">${x.icon} ${x.kind.charAt(0)+x.kind.slice(1).toLowerCase()}</h3><p class="hint" style="margin:0">${esc(x.situation)}</p></div><div class="micro-progress">${done}/3 complete</div></div>
   <div class="micro-item"><div class="micro-tr">${x.react?'💬 <b>Situation:</b>':'🇹🇷'} ${esc(x.tr)}</div>${taskGuide}${x.react?'<div class="micro-timer-note">⚡ Try to respond within 5 seconds — the timer trains reflex only; it is never a failure.</div>':'<div class="hint" style="margin:8px 0 12px">🧠 Produce it first. The answer stays hidden.</div>'}
-  <div class="micro-actions"><button class="pill primary" onclick="startMicroTaskSpeech(${i})">🎤 Speak</button><button class="pill" onclick="microTaskTypeFallback(${i})">⌨️ Type</button><button class="pill" onclick="microTaskHint(${i})">💡 Hint</button><button class="pill" onclick="microToggleChange(${i})">🔀 Change</button>${level>=2&&!reveal?`<button class="pill" onclick="microTaskReveal(${i})">👁️ Show answer</button>`:''}</div>
+  <div class="micro-actions"><button class="pill primary" onclick="startMicroTaskSpeech(${i})">🎤 Speak</button><button class="pill" onclick="microTaskTypeFallback(${i})">⌨️ Type</button><button class="pill" onclick="microTaskHint(${i})">💡 Hint</button><button class="pill" onclick="microNewPrompt()">🔀 Yeni cümle</button>${level>=2&&!reveal?`<button class="pill" onclick="microTaskReveal(${i})">👁️ Show answer</button>`:''}</div>
   <div id="micro-change-${i}" class="micro-actions" style="display:none;margin-top:8px"><button class="pill" onclick="microChangeSentence(${i})">Another sentence</button><button class="pill" onclick="microChangePattern(${i})">Another pattern</button></div>
   ${level?`<div class="micro-hint show">💡 ${esc(level===1?x.hint1:x.hint2)}</div>`:''}${reveal?`<div class="micro-answer"><b>One natural answer:</b> ${esc(x.en)}<br><span class="hint">This is an example, not the only correct answer.</span></div>`:''}
   <div id="micro-type-wrap" style="display:none;margin-top:10px"><input id="micro-type-input" class="quiz-input" autocomplete="off" placeholder="Type your English response…"><button class="pill good" style="margin-top:8px" onclick="microTaskCheckTyped(${i})">✓ Check</button></div><div id="micro-fb-${i}" class="hint" style="margin-top:10px"></div></div></div>`;
@@ -9146,6 +9185,10 @@ function dpEnsureState(){
   }
 }
 function dpSetStep(n){
+  if(n===2 && progress.dailyPlan.step!==2 && progress.microTask?.date===todayStr()){
+    const mt=microTaskData();
+    microRotateUnfinished(mt);
+  }
   progress.dailyPlan.step = n;
   saveProgress(progress);
   document.getElementById('content').innerHTML = viewDailyPlan();
