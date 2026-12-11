@@ -40,7 +40,7 @@
 
 
 
-  <link rel="stylesheet" href="assets/ares.css?v=10">
+  <link rel="stylesheet" href="assets/ares.css?v=11">
 <style id="ares20-design">
 :root{--ares20-ink:#17253b;--ares20-teal:#007f84;--ares20-coral:#ef8b67}
 #main{background:linear-gradient(155deg,#f5f9fb 0%,#f8f8f3 60%,#fff 100%)}
@@ -144,6 +144,13 @@
 <script>
 (function(){
  const SB_URL='https://yedpdbsosaisalcnwcqv.supabase.co', SB_KEY='sb_publishable_jtT-XD3Ge97HkRNaUQydgw_VqSQdHt7';
+ // v64: Supabase kütüphanesi (CDN) yüklenemezse sonsuz "kontrol ediliyor" ekranında kalma; nedeni göster ve yeniden dene.
+ if(!window.supabase||typeof window.supabase.createClient!=='function'){
+   const m=document.getElementById("ares-lock-msg");
+   if(m){m.textContent="Bağlantı kurulamadı: erişim servisi yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.";
+     const b=document.createElement("button");b.type="button";b.textContent="TEKRAR DENE";b.style.marginTop="12px";b.onclick=()=>location.reload();m.after(b);}
+   return;
+ }
  const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:"ares-main-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  window.ARES_SB=sb;
  const DEVICE_KEY="ares-device-token-v2";
@@ -315,7 +322,7 @@
 .lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
 .lh-station td:last-child{color:#ffdc8c;font-weight:700}
 </style>
-<script src="./ares-app.js?v=20261130-micro-v20"></script>
+<script src="./ares-app.js?v=20261212-v64"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';

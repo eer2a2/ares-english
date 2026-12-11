@@ -1,3 +1,14 @@
+ARES ENGLISH v64 — İÇERİK VE HATA DÜZELTMELERİ (2026-12-12)
+- 11–42. derslerde 1.400'e yakın cümle düzeltildi: eksik artikeller (a/an/the), yazım hataları
+  (red→read, teethbrush→toothbrush vb.), soru işaretleri, büyük harf, yanlış Türkçe karşılıklar.
+- Kelime listesinde 83 kayıt düzeltildi (yazım hataları, yer değiştirmiş İngilizce/Türkçe kayıtlar).
+- Düzeltmeler ares-app.js içinde V64_SENTENCE_FIXES / V64_WORD_FIXES olarak uygulanır; ilerleme kayıtları etkilenmez.
+- Erişim servisi (Supabase CDN) yüklenemezse uygulama artık sonsuz "kontrol ediliyor" ekranında kalmıyor; Tekrar Dene gösteriyor.
+- "İlk tanışma" ekranı doğrudan açıldığında oluşan çökme giderildi.
+- Mobilde ders ekranı ve Vocabulary Hub'daki yatay taşma giderildi; üst çubuk butonları yan yana sarılıyor.
+- speaking.html: Supabase yoksa çökme yerine uyarı; çift script id düzeltildi; favicon eklendi.
+- CSS/JS önbellek sürümleri yükseltildi (ares.css?v=11, ares-app.js?v=20261212-v64).
+
 ARES ENGLISH v49 — AUDITED CLEAN LEARNING SYSTEM
 
 Ana uygulama: index.html
