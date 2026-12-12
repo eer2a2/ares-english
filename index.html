@@ -40,7 +40,7 @@
 
 
 
-  <link rel="stylesheet" href="assets/ares.css?v=11">
+  <link rel="stylesheet" href="assets/ares.css?v=12">
 <style id="ares20-design">
 :root{--ares20-ink:#17253b;--ares20-teal:#007f84;--ares20-coral:#ef8b67}
 #main{background:linear-gradient(155deg,#f5f9fb 0%,#f8f8f3 60%,#fff 100%)}
@@ -50,7 +50,8 @@
 #sidebar .navgroup{margin-bottom:8px}
 .ares-more-inner>button.navitem{display:flex;width:100%;font:inherit;text-align:left;color:#b9c6d1;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
 
-#sidebar:not(.ares20-expanded) .navgroup:not(:first-of-type){display:none}
+/* v65: sade menüde ana 4 bağlantı (Bugün/Dersler/Pratik/İlerleme) görünür; .brand ilk div olduğu için :first-of-type hiçbir grubu eşleştirmiyordu */
+#sidebar:not(.ares20-expanded) .navgroup:not(.navgroup-core){display:none}
 #sidebar .ares20-all{margin:10px 12px;padding:12px;border-radius:12px;color:#fff;background:#24445c;cursor:pointer;font-weight:700;text-align:left;border:1px solid #3a5d73;width:calc(100% - 24px)}
 .ares20-welcome{padding:32px;border-radius:25px;background:linear-gradient(125deg,#102c45,#087c83);color:#fff;box-shadow:0 15px 35px #102c4526}
 .ares20-kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:#9ee5dd}
@@ -220,7 +221,7 @@
     <button type="button" class="ares20-all" onclick="ares20ToggleMenu()">☰ Tüm özellikler</button>
     <button type="button" class="navitem ares-mobile-tools" onclick="const sidebar = this.closest('nav'); if (!sidebar.classList.contains('ares20-expanded')) ares20ToggleMenu(); const tools = sidebar.querySelector('.ares-more-nav'); tools.open = true; tools.querySelector('summary').scrollIntoView({block:'start'});">🛠️ All tools &amp; settings</button>
     <input id="search-mini" placeholder="Search words / sentences…" oninput="handleGlobalSearchInput(this.value)">
-    <div class="navgroup">
+    <div class="navgroup navgroup-core">
       <button type="button" class="navitem study-nav" data-view="dashboard" onclick="navigate('dashboard')">Bugün</button>
       <button type="button" class="navitem study-nav" data-view="studyroutes" onclick="navigate('studyroutes')">Dersler</button>
       <button type="button" class="navitem study-nav" data-view="studypractice" onclick="navigate('studypractice')">Pratik</button>
@@ -312,7 +313,7 @@
   </main>
 </div>
 
-<script src="assets/ares-data.js?v=10"></script>
+<script src="assets/ares-data.js?v=65"></script>
 <style>
 .lh-station{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}
 .lh-station>div{padding:16px;border:1px solid var(--paper-dark);border-radius:14px}
@@ -322,7 +323,7 @@
 .lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
 .lh-station td:last-child{color:#ffdc8c;font-weight:700}
 </style>
-<script src="./ares-app.js?v=20261212-v64"></script>
+<script src="./ares-app.js?v=20261212-v65"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';

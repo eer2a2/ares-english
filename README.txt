@@ -1,3 +1,13 @@
+ARES ENGLISH v65 — İÇERİK, MENÜ VE KOD TEMİZLİĞİ (2026-12-12)
+- 11–42. derslerde 132 yarım/bağlamsız cümle ("On the table", "Thousands of people" gibi) doğal, tam cümlelere çevrildi;
+  bu derslerin tüm cümlelerine ilk 10 dersteki gibi nokta/soru işareti eklendi. Ders ve cümle sıraları korundu.
+- HATA: Derse eklenen kendi cümlelerin ve yaptığın cümle düzenlemeleri, sayfa yenilenince kayboluyor ya da başka derse
+  gidiyordu (eski 60 dersten 42'ye dönüştürmeden önce uygulanıyorlardı). Artık yerinde kalıyor.
+- HATA: Sade menü modunda sol menü tamamen boş görünüyordu; Bugün / Dersler / Pratik / İlerleme artık her zaman görünür.
+- Kod temizliği: v49–v64 düzeltme katmanları doğrudan assets/ares-data.js'e işlendi (ares-app.js'ten ~1.600 satır silindi);
+  ares-app.js içine gömülü 14 resim assets/img/ klasörüne taşındı. ares-app.js 1,5 MB → 0,87 MB, ares-data.js 438 KB → 257 KB.
+- Kullanılmayan dosyalar silindi: kökteki ares.css ve ares-data.js, sw.js, assets/index.html, icon-1024.png.
+
 ARES ENGLISH v64 — İÇERİK VE HATA DÜZELTMELERİ (2026-12-12)
 - 11–42. derslerde 1.400'e yakın cümle düzeltildi: eksik artikeller (a/an/the), yazım hataları
   (red→read, teethbrush→toothbrush vb.), soru işaretleri, büyük harf, yanlış Türkçe karşılıklar.
