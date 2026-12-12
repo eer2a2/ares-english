@@ -645,7 +645,7 @@ function computeStreak(){
 function applyDark(){
   document.body.classList.toggle('dark', !!progress.darkMode);
   const lbl = document.getElementById('dark-label');
-  if(lbl) lbl.textContent = progress.darkMode ? 'Açık Tema' : 'Dark Mode';
+  if(lbl) lbl.textContent = progress.darkMode ? 'Açık Tema' : 'Karanlık Mod';
 }
 function toggleDark(){
   progress.darkMode = !progress.darkMode;
@@ -4365,7 +4365,8 @@ function viewStudyRoutes(){
   const lv=progress.lessonLevelFilter||'';
   const pass=l=>!lv || l.level===lv;
   const now=lessons.find(l=>l.no===nowNo && pass(l));
-  const next=lessons.filter(l=>l.no!==nowNo && !doneSet.has(l.no) && pass(l));
+  const nextAll=lessons.filter(l=>l.no!==nowNo && !doneSet.has(l.no) && pass(l));
+  const next=nextAll.filter(l=>l.no>nowNo), skipped=nextAll.filter(l=>l.no<nowNo);
   const done=lessons.filter(l=>l.no!==nowNo && doneSet.has(l.no) && pass(l));
   const levels=['A1','A2','B1','B2'];
   const lvChips=`<div class="v66-chips v67-levels" role="group" aria-label="Seviyeye göre süz">${['',...levels].map(x=>`<button type="button" class="pill ${x===lv?'v67-on':''}" aria-pressed="${x===lv}" onclick="v67SetLevel('${x}')">${x?`${x} · ${V67_LEVEL_INFO[x]}`:'Tümü'}</button>`).join('')}</div>`;
@@ -4378,6 +4379,7 @@ function viewStudyRoutes(){
   </div>
   ${now?`<h3 class="v66-label">DEVAM EDEN</h3><div class="v66-list">${v66LessonRow(now,'now')}</div>`:''}
   ${next.length?`<h3 class="v66-label">SIRADAKİLER</h3><div class="v66-list">${next.map(l=>v66LessonRow(l,'next')).join('')}</div>`:''}
+  ${skipped.length?`<h3 class="v66-label">ÖNCEKİ DERSLER</h3><div class="v66-list">${skipped.map(l=>v66LessonRow(l,'next')).join('')}</div>`:''}
   ${done.length?`<h3 class="v66-label">TAMAMLANANLAR</h3><div class="v66-list">${done.map(l=>v66LessonRow(l,'done')).join('')}</div>`:''}`;
 }
 function v66HomeCards(){
@@ -4416,7 +4418,9 @@ function viewStudyHome(){
   const streak = Number(v66Safe(()=>computeStreak(), 0))||0;
   const doneN = (progress.lessonsDone||[]).length, totalN=(DATA.lessons||[]).length||42;
   const showProgress = !(firstVisit || (beginner && !beginner.completed));
-  return `${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}<section class="study-hero">
+  const pt=progress.placementTest;
+  const lvChip = pt && pt.cefr ? `<button type="button" class="v66-streak v69-level" onclick="navigate('placementtest')">🎯 Seviyen: ${esc(pt.cefr)}</button>` : '';
+  return `${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="study-hero">
     <p class="study-kicker">Bugünkü çalışma</p>
     <p class="v66-hero-kicker">${esc(kicker)}</p>
     <h2>${esc(title)}</h2><p>${esc(detail)}</p>
@@ -5055,7 +5059,7 @@ function viewLesson(l){
   });
   html += `</tbody></table></div>
   <div class="card" style="padding:14px 18px;border-left:3px solid var(--leaf);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-    <div><b>📚 Ders ${l.no} kelimeleri Vocabulary Hub’da</b><div class="hint">${l.words.length} kelime · kategori + aktif alıştırma + kart tekrarı</div></div>
+    <div><b>📚 Ders ${l.no} kelimeleri Kelime Merkezi’nde</b><div class="hint">${l.words.length} kelime · kategori + aktif alıştırma + kart tekrarı</div></div>
     <button class="pill primary" onclick="window.vocabHubCat='ALL'; navigate('vocabhub'); setTimeout(()=>{const q=document.getElementById('vocabhub-q');if(q){q.value='Ders ${l.no}';vocabHubSearch();}},60)">Kelimeleri çalış →</button>
   </div>
   <div class="card">
@@ -8123,12 +8127,13 @@ function buildPlacementQuestions(){
 }
 // Puana göre önerilen ders ve seviye etiketi.
 const PLACEMENT_LEVELS = [
-  { min:0,  max:3,  label:'Başlangıç',      lesson:1 },
-  { min:4,  max:6,  label:'Temel',          lesson:6 },
-  { min:7,  max:9,  label:'Alt-Orta',       lesson:11 },
-  { min:10, max:12, label:'Orta',           lesson:18 },
-  { min:13, max:15, label:'Orta-Üst',       lesson:27 },
-  { min:16, max:18, label:'İleri',          lesson:36 }
+  // v69: önerilen dersler 42 dersin A1–B2 seviyelerine göre güncellendi
+  { min:0,  max:3,  label:'Başlangıç',      cefr:'A1', lesson:1 },
+  { min:4,  max:6,  label:'Temel',          cefr:'A2', lesson:4 },
+  { min:7,  max:9,  label:'Temel üstü',     cefr:'A2', lesson:11 },
+  { min:10, max:12, label:'Orta',           cefr:'B1', lesson:17 },
+  { min:13, max:15, label:'Orta (ileri)',   cefr:'B1', lesson:24 },
+  { min:16, max:18, label:'Orta üstü',      cefr:'B2', lesson:31 }
 ];
 let placementState = null;
 function startPlacementTest(){
@@ -8144,7 +8149,7 @@ function viewPlacementTest(){
     </div>`;
     if(progress.placementTest){
       const pt = progress.placementTest;
-      html += `<div class="card hint">Son sonucun (${esc(pt.date)}): <b>${pt.score}/${pt.total}</b> — Seviye: <b>${esc(pt.levelLabel)}</b> — Önerilen başlangıç: <b>${pt.recommendedLesson}. Ders</b>
+      html += `<div class="card hint">Son sonucun (${esc(pt.date)}): <b>${pt.score}/${pt.total}</b> — Seviye: <b>${esc(pt.cefr?pt.cefr+' · ':'')}${esc(pt.levelLabel)}</b> — Önerilen başlangıç: <b>${pt.recommendedLesson}. Ders</b>
         <div style="margin-top:8px;"><button class="pill" onclick="navigate('lesson', ${pt.recommendedLesson})">O derse git</button></div>
       </div>`;
     }
@@ -8174,7 +8179,9 @@ function renderPlacementResult(){
   const score = placementState.correct;
   let level = PLACEMENT_LEVELS.find(l=> score>=l.min && score<=l.max) || PLACEMENT_LEVELS[0];
   const review = placementState.answers.filter(a=>!a.isCorrect);
-  progress.placementTest = { date:todayStr(), score, total, levelLabel:level.label, recommendedLesson:level.lesson, review };
+  progress.placementTest = { date:todayStr(), score, total, levelLabel:level.label, cefr:level.cefr, recommendedLesson:level.lesson, review };
+  // v69: sonuç doğrudan uygulamaya bağlanır — "Bugünkü çalışma" bu dersten başlar.
+  progress.startLesson = level.lesson;
   saveProgress(progress);
   placementState = null;
   const reviewHtml = review.length ? `<div class="card" style="margin-top:16px;">
@@ -8188,10 +8195,11 @@ function renderPlacementResult(){
   </div>` : `<div class="card" style="margin-top:16px; color:var(--leaf);"><b>Tebrikler, yanlışın yok.</b></div>`;
   return `<div class="card" style="border-left:4px solid var(--leaf);">
     <h3 class="section-title" style="margin-top:0;">Sonucun: ${score} / ${total}</h3>
-    <p style="font-size:16px;">Seviyen: <b>${esc(level.label)}</b></p>
-    <p class="hint">Bu sonuca göre en verimli çalışma, konuları tekrar tekrar baştan geçmek yerine, seviyene uygun yerden devam etmen. <b>${level.lesson}. dersten</b> itibaren çalışmanı öneririz.</p>
+    <p style="font-size:16px;">Seviyen: <b>${esc(level.cefr)} · ${esc(level.label)}</b></p>
+    <p class="hint">Bugünkü çalışman artık <b>${level.lesson}. dersten (${esc(lessonTitle(level.lesson))})</b> başlayacak. Önceki dersler kapanmaz; istediğin zaman Dersler ekranından açabilirsin.</p>
     <div class="btns" style="display:flex; gap:8px; flex-wrap:wrap;">
       <button class="pill primary" onclick="navigate('lesson', ${level.lesson})">${level.lesson}. Derse Git</button>
+      <button class="pill" onclick="progress.startLesson=1;saveProgress(progress);navigate('dashboard')">Hayır, 1. dersten başlamak istiyorum</button>
       <button class="pill" onclick="startPlacementTest()">🔁 Testi Tekrar Çöz</button>
     </div>
   </div>${reviewHtml}`;
@@ -8966,6 +8974,11 @@ function aresEngineSummaryCard(){
 
 // ---------- Günlük Çalışma Akışı (Bugünkü Çalışmam) ----------
 function getTodayLessonNo(){
+  // v69: seviye testinin belirlediği başlangıç dersinden itibaren ilk bitmemiş ders
+  const start=Number(progress.startLesson)||1;
+  for(let i=0;i<DATA.lessons.length;i++){
+    if(DATA.lessons[i].no>=start && !isDone(DATA.lessons[i].no)) return DATA.lessons[i].no;
+  }
   for(let i=0;i<DATA.lessons.length;i++){
     if(!isDone(DATA.lessons[i].no)) return DATA.lessons[i].no;
   }
