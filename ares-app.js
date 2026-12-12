@@ -4351,6 +4351,13 @@ function v67OverallProgress(){
   return `<div class="v67-overview"><div class="v67-big"><b>${doneSet.size}<small> / ${lessons.length}</small></b><span>tamamlanan ders</span></div><div class="v67-big"><b>${streak}</b><span>günlük seri</span></div></div>
   <div class="card v67-levels-card"><h3 class="section-title" style="margin-top:0">Seviyelere göre</h3>${rows}</div>`;
 }
+function v72OpenLessonSpeaking(no){
+  const l=(DATA.lessons||[]).find(x=>x.no===Number(no)); if(!l) return;
+  const ex=(l.sentences||[]).filter(s=>String(s[0]).split(/\s+/).length>=5).slice(0,40);
+  const pick=[]; for(let i=0;i<ex.length&&pick.length<6;i+=Math.max(1,Math.floor(ex.length/6))) pick.push(ex[i][0]);
+  try{ localStorage.setItem('ares_lesson_speaking', JSON.stringify({no:l.no,title:l.title,level:l.level,examples:pick,opener:'Hi Erhan! Let’s practise today’s lesson with a short chat. Ready? Tell me about your day so far.'})); }catch(e){}
+  location.href='./speaking.html?lesson='+l.no;
+}
 function lessonTitle(no){ const l=(DATA.lessons||[]).find(x=>x.no===Number(no)); return l && l.title ? l.title : ''; }
 function v66Safe(fn, fallback){ try{ return fn(); }catch(e){ console.error('v66', e); return fallback; } }
 function v66LessonRow(l, state){
@@ -5126,6 +5133,10 @@ function viewLesson(l){
     html += `<tr id="sent-${l.no}-${i}"><td class="idx">${i+1}</td><td class="en blurtarget-en" onclick="this.classList.toggle('blurred')">${spk(s[0])}${esc(s[0])}</td><td class="tr blurtarget" onclick="this.classList.toggle('blurred')">${esc(s[1])}</td><td style="white-space:nowrap;"><button class="spk zor-btn ${isCustomZor(s[0])?'active':''}" title="Zor cümle olarak işaretle" onclick="toggleCustomZor('${escJs(s[0])}','${escJs(s[1])}', this)">⭐</button><button class="spk" title="Cümleyi düzenle" onclick="editSentence(${l.no}, ${i})">✏️</button><button class="spk" title="Cümleyi sil" onclick="deleteLessonSentence(${l.no}, ${i})">🗑️</button></td></tr>`;
   });
   html += `</tbody></table></div>
+  <div class="card v72-speak-card">
+    <div><b>🎤 Bu dersi konuşarak pekiştir</b><div class="hint">Yapay zekâ koçu, “${esc(l.title||'')}” yapısını kullanman gereken sorular sorar; sonunda nasıl kullandığını değerlendirir.</div></div>
+    <button class="pill primary" onclick="v72OpenLessonSpeaking(${l.no})">Konuşmaya başla →</button>
+  </div>
   <div class="card" style="padding:14px 18px;border-left:3px solid var(--leaf);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
     <div><b>📚 Ders ${l.no} kelimeleri Kelime Merkezi’nde</b><div class="hint">${l.words.length} kelime · kategori + aktif alıştırma + kart tekrarı</div></div>
     <button class="pill primary" onclick="window.vocabHubCat='ALL'; navigate('vocabhub'); setTimeout(()=>{const q=document.getElementById('vocabhub-q');if(q){q.value='Ders ${l.no}';vocabHubSearch();}},60)">Kelimeleri çalış →</button>
@@ -9732,7 +9743,11 @@ const bootParams=new URLSearchParams(location.search);
 if(bootParams.get('from')==='speaking' && bootParams.get('return')==='dailyplan' && progress.dailyPlan){
   try{syncAresSpeakingLearning();}catch(e){}
   navigate('dailyplan');
-}else navigate('dashboard');
+}else{
+  // v72: konuşma sayfasındaki alt sekme çubuğu index.html?view=… ile doğrudan ilgili ekranı açar
+  const bootView=bootParams.get('view');
+  navigate(['studyroutes','studypractice','studyprogress'].includes(bootView)?bootView:'dashboard');
+}
 updateDueBadge();
 setTimeout(()=>{ try{ v71CheckStreak(); }catch(e){} }, 1500);
 // Reliable Daily Session launcher: delegated listener survives every innerHTML re-render.

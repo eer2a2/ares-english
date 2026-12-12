@@ -1,3 +1,12 @@
+ARES ENGLISH v72 — KONUŞMA BÖLÜMÜ (2026-12-12)
+- Derse bağlı konuşma: her dersin sayfasında "🎤 Bu dersi konuşarak pekiştir". Yapay zekâ koçu o dersin yapısını
+  (ör. edilgen) kullandıracak sorular sorar; değerlendirme bu yapıyı ne kadar kullandığını da söyler ve dersin "Konuş" adımı işaretlenir.
+- Daha dürüst ses tanıma: konuşurken yazı canlı görünür; tanıma sonucu artık beklenen kelimelere doğru kaydırılmıyor.
+- API anahtarı olmadan "🔁 Tekrar modu": senaryonun örnek diyaloğunu dinle, sıra sendeyken söyle, söylediğin hedef cümleyle
+  karşılaştırılır (duyulmayan kelimeler sarı), sonunda ortalama eşleşme.
+- Rol Oyunu ve Yurt Dışı Simülasyonu tek "Senaryolar" bölümünde (Günlük hayat / Yurt dışı sekmeleri).
+- Konuşma bölümü Türkçe, ana uygulamayla aynı yazı tipi ve renkler; telefonda kompakt üst menü ve alt sekme çubuğu.
+
 ARES ENGLISH v71 — KUTLAMALAR (2026-12-12)
 - Ders bitince, test bitince, günlük çalışma tamamlanınca, bir seviyenin (A1–B2) tüm dersleri bitince,
   42 dersin hepsi bitince ve 3/7/14/30… günlük seride tebrik ekranı + konfeti. Her kutlama bir kez gösterilir.
