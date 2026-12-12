@@ -1,3 +1,9 @@
+ARES ENGLISH v71 — KUTLAMALAR (2026-12-12)
+- Ders bitince, test bitince, günlük çalışma tamamlanınca, bir seviyenin (A1–B2) tüm dersleri bitince,
+  42 dersin hepsi bitince ve 3/7/14/30… günlük seride tebrik ekranı + konfeti. Her kutlama bir kez gösterilir.
+- Hareket azaltma ayarı açık cihazlarda konfeti gösterilmez; telefonda kısa titreşim.
+- Konuşma bölümünde değerlendirme bitince puanlı kısa tebrik mesajı.
+
 ARES ENGLISH v70 — DOĞAL CÜMLELER (2026-12-12)
 - 11–42. derslerde 677 kısa/bağlamsız cümle, dersin konusu ve dilbilgisi yapısı korunarak doğal, günlük hayattan
   cümlelere çevrildi (ör. "The milk is drunk." → "A lot of milk is drunk in this house.").

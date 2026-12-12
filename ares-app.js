@@ -585,6 +585,7 @@ function toggleDone(n){
   else { progress.lessonsDone.push(n); progress.lessonDoneDates[n] = todayStr(); }
   saveProgress(progress);
   renderLessonList();
+  if(i<0 && !window.__v71SuppressLesson){ try{ setTimeout(()=>v71LessonCompleted(n,null),200); }catch(e){} }
 }
 function recordLessonStat(lessonNo, correct){
   if(!lessonNo) return;
@@ -4391,6 +4392,73 @@ function v66HomeCards(){
     <button type="button" class="v66-card" onclick="navigate('repeatcenter')"><span class="v66-icon v66-icon-amber" aria-hidden="true">🔄</span><b>Tekrar</b><small>${reviewText}</small></button>
   </div>`;
 }
+
+// ---------- v71: Kutlamalar (ders, test, günlük çalışma, seviye, 42 ders, seri) ----------
+progress.celebrations = progress.celebrations || {};
+const v71Queue=[]; let v71Open=false;
+function v71Reduced(){ try{ return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function v71Confetti(big){
+  if(v71Reduced()) return;
+  const c=document.createElement('canvas'); c.className='v71-confetti'; c.setAttribute('aria-hidden','true');
+  const W=c.width=innerWidth, H=c.height=innerHeight; document.body.appendChild(c);
+  const ctx=c.getContext('2d'); const colors=['#17605F','#FDE9BF','#F2A93B','#E4F1EF','#D9634C','#13233A'];
+  const N=big?220:110; const ps=[];
+  for(let i=0;i<N;i++) ps.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:colors[i%colors.length]});
+  let t=0; const dur=big?190:120;
+  (function step(){ t++; ctx.clearRect(0,0,W,H);
+    ps.forEach(p=>{ p.vy+=.35; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.globalAlpha=Math.max(0,1-t/dur); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66); ctx.restore(); });
+    if(t<dur) requestAnimationFrame(step); else c.remove(); })();
+}
+function aresCelebrate(o){
+  if(o.key){ if(progress.celebrations[o.key]) return; progress.celebrations[o.key]=todayStr(); saveProgress(progress); }
+  v71Queue.push(o); if(!v71Open) v71Next();
+}
+function v71Next(){
+  const o=v71Queue.shift(); if(!o){ v71Open=false; return; } v71Open=true;
+  const prev=document.activeElement;
+  const wrap=document.createElement('div'); wrap.className='v71-overlay'+(o.big?' v71-big':'');
+  wrap.innerHTML=`<div class="v71-card" role="dialog" aria-modal="true" aria-labelledby="v71-title">
+    <div class="v71-emoji" aria-hidden="true">${o.emoji||'🎉'}</div>
+    <h2 id="v71-title">${esc(o.title)}</h2>
+    <p>${o.html||esc(o.message||'')}</p>
+    ${o.stats?`<div class="v71-stats">${o.stats.map(([n,l])=>`<div><b>${esc(String(n))}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
+    <div class="v71-actions">${(o.actions||[]).map((a,i)=>`<button type="button" class="pill ${i===0?'primary':''}" data-i="${i}">${esc(a[0])}</button>`).join('')}<button type="button" class="pill" data-close="1">${o.actions&&o.actions.length?'Kapat':'Devam'}</button></div>
+  </div>`;
+  const close=()=>{ wrap.remove(); document.removeEventListener('keydown',onKey); try{prev&&prev.focus&&prev.focus()}catch(e){} setTimeout(v71Next,150); };
+  const onKey=e=>{ if(e.key==='Escape') close(); };
+  wrap.addEventListener('click',e=>{ const b=e.target.closest('button'); if(e.target===wrap||(b&&b.dataset.close)) return close(); if(b&&b.dataset.i!=null){ const a=o.actions[Number(b.dataset.i)]; close(); try{ a[1](); }catch(err){ console.error(err); } } });
+  document.addEventListener('keydown',onKey);
+  document.body.appendChild(wrap);
+  setTimeout(()=>{ const f=wrap.querySelector('button.primary')||wrap.querySelector('button'); f&&f.focus(); },50);
+  v71Confetti(o.big);
+  try{ navigator.vibrate&&navigator.vibrate(o.big?[40,60,40]:40); }catch(e){}
+}
+function v71LessonCompleted(n, pct){
+  const lessons=DATA.lessons||[]; const done=new Set(progress.lessonsDone||[]); const l=lessons.find(x=>x.no===n); if(!l) return;
+  const next=lessons.find(x=>x.no>n && !done.has(x.no));
+  const goNext=next?[[`${next.no}. derse geç`,()=>navigate('lesson',next.no)]]:[];
+  if(done.size===lessons.length){
+    aresCelebrate({key:'all-lessons', big:true, emoji:'🏆', title:'Tebrikler! 42 dersin hepsini bitirdin', message:'Bu, aylarca süren düzenli bir emeğin sonucu. Artık öğrendiklerini konuşmada kullanma zamanı.', stats:[[lessons.length,'ders'],[Number(computeStreak())||0,'günlük seri']], actions:[['Konuşma pratiğine git',()=>{location.href='./speaking.html'}],['Seviye testini tekrar çöz',()=>navigate('placementtest')]]});
+    return;
+  }
+  const lv=l.level; const lvLessons=lessons.filter(x=>x.level===lv);
+  if(lv && lvLessons.every(x=>done.has(x.no))){
+    const names={A1:'Başlangıç',A2:'Temel',B1:'Orta',B2:'Orta üstü'};
+    aresCelebrate({key:'level-'+lv, big:true, emoji:'🎓', title:`${lv} seviyesini tamamladın!`, message:`${names[lv]||''} seviyedeki ${lvLessons.length} dersin hepsini bitirdin. Bir sonraki seviyeye hazırsın.`, stats:[[done.size+' / '+lessons.length,'toplam ders']], actions:goNext});
+    return;
+  }
+  const good = pct==null || pct>=80;
+  aresCelebrate({key:'lesson-'+n, emoji: good?'🎉':'👏', title:`${n}. ders tamamlandı!`,
+    message: pct==null ? `“${l.title}” bitti. Harika gidiyorsun.` : (pct>=80?`Testte %${pct} başarı. Çok iyi!`:`Testte %${pct} başarı. Yanlışlarını Yanlış Havuzu’nda tekrar edebilirsin.`),
+    stats:[[done.size+' / '+lessons.length,'ders bitti']], actions:goNext});
+}
+function v71CheckStreak(){
+  const s=Number(v66Safe(()=>computeStreak(),0))||0;
+  const ms=[3,7,14,30,50,100,200,365].filter(m=>s>=m).pop();
+  if(!ms) return;
+  aresCelebrate({key:'streak-'+ms, emoji:'🔥', title:`${ms} gündür çalışıyorsun!`, message:'Her gün biraz çalışmak, arada bir çok çalışmaktan daha etkilidir. Böyle devam!'});
+}
+
 function studyLinks(items){
   return '<div class="study-links">'+items.map(([label, action]) =>
     `<button type="button" class="pill" onclick="${action}">${label}</button>`).join('')+'</div>';
@@ -9348,10 +9416,14 @@ function dpStepFinal(){
   return `<div class="card"><div class="travel-kicker">WRAP-UP</div><h3>🎉 Daily Wrap-up</h3><p class="hint">Bugünkü amaç çok içerik tüketmek değil, birkaç şeyi gerçekten aktif hale getirmekti.</p><div class="stat-grid" style="margin:14px 0"><div class="stat"><div class="num">${brain.strong}</div><div class="label">Speaking-ready patterns</div></div><div class="stat"><div class="num">${brain.weak}</div><div class="label">Weak patterns</div></div><div class="stat"><div class="num">${avg}${avg==='—'?'':'s'}</div><div class="label">Response time</div></div><div class="stat"><div class="num">${Number(progress.learningBrain.realLifeUses||0)}</div><div class="label">Real-life uses</div></div></div><p><b>Today's focus:</b> ${esc(meta.label)}</p><p class="hint">Yarın Smart Review, bugünkü hatalar ve zayıf pattern'lere göre yeniden şekillenecek.</p><div class="btns" style="margin-top:14px"><button class="pill" onclick="navigate('learningbrain')">🧠 Learning Brain</button><button class="pill primary" onclick="dpFinish()">✓ Finish Today's Session</button></div></div>`;
 }
 function dpFinish(){
-  if(!isDone(dailyPlanState.lessonNo)) toggleDone(dailyPlanState.lessonNo);
+  const wasDone=isDone(dailyPlanState.lessonNo);
+  if(!wasDone){ window.__v71SuppressLesson=true; try{ toggleDone(dailyPlanState.lessonNo); } finally { window.__v71SuppressLesson=false; } }
   progress.dailyPlan.completed = true;
   saveProgress(progress);
   navigate('dashboard');
+  const streak=Number(v66Safe(()=>computeStreak(),0))||0;
+  aresCelebrate({key:'daily-'+todayStr(), emoji:'✅', title:'Bugünkü çalışma tamam!', message:'Bugün de İngilizcene yatırım yaptın. Yarın görüşmek üzere.', stats:[[streak,'günlük seri'],[(progress.lessonsDone||[]).length+' / '+DATA.lessons.length,'ders bitti']]});
+  if(!wasDone) setTimeout(()=>v71LessonCompleted(dailyPlanState.lessonNo,null),300);
 }
 
 // ---------- Phrasal Verbs · v68 PRO ----------
@@ -9662,6 +9734,7 @@ if(bootParams.get('from')==='speaking' && bootParams.get('return')==='dailyplan'
   navigate('dailyplan');
 }else navigate('dashboard');
 updateDueBadge();
+setTimeout(()=>{ try{ v71CheckStreak(); }catch(e){} }, 1500);
 // Reliable Daily Session launcher: delegated listener survives every innerHTML re-render.
 document.addEventListener('click', function(e){
   const btn=e.target.closest && e.target.closest('.ares-start-daily');

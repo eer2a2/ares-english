@@ -691,7 +691,7 @@ window.evaluatePractice=async kind=>{
 Use EXACTLY these sections:\n🗣️ Akıcılık: X/10\n🎯 İletişim: X/10\n🧩 Dilbilgisi: X/10\n📚 Kelime & Kalıp Kullanımı: X/10\n🔊 Telaffuz / Konuşma Netliği: X/10 (transkript temelli)\n⭐ Genel Puan: X/10\n🔧 Önemli Düzeltmeler:\n💡 Daha Doğal Söyleyiş:\n📝 Genel Değerlendirme:`,`${d.title}\n${d.context}\n\nTAM KONUŞMA:\n${d.dialogue}`);
   const result=String(raw||'').replace(/\*\*/g,'').trim();
   if(!/Genel Değerlendirme\s*:/i.test(result)) throw new Error('Rapor tamamlanamadı. Lütfen tekrar Değerlendir’e bas.');
-  fb.textContent=result; state.lastReports=state.lastReports||{};state.lastReports[kind]=result;save();
+  fb.textContent=result; state.lastReports=state.lastReports||{};state.lastReports[kind]=result;save();try{const m=result.match(/Genel Puan:\s*(\d+(?:[.,]\d+)?)/i);const sc=m?parseFloat(m[1].replace(',','.')):null;const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:300;background:#17605F;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px #0003;max-width:90vw;text-align:center';t.textContent=sc!=null&&sc>=8?'🎉 Harika konuşma! Genel puan: '+sc+'/10':sc!=null?'👏 Konuşmanı tamamladın! Genel puan: '+sc+'/10':'👏 Konuşmanı tamamladın!';document.body.appendChild(t);setTimeout(()=>t.remove(),4000);}catch(e){}
  }catch(e){fb.textContent=hErr(e)}
 }
 window.savePracticeRecord=kind=>{
