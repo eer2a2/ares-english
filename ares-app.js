@@ -4574,8 +4574,8 @@ function render(){
   else if(currentView==='aichat'){ crumbEl.textContent='Pratik'; titleEl.textContent='Ares — English Coach'; c.innerHTML = viewAIChat(); scrollAIChatToBottom(); }
   else if(currentView==='search'){ crumbEl.textContent='Arama'; titleEl.textContent='Arama Sonuçları'; }
   else if(currentView==='lessontest'){ crumbEl.textContent='Ders'; titleEl.textContent = currentLesson+'. Ders Testi'; c.innerHTML = viewLessonTest(currentLesson); }
-  else if(currentView==='maltaenglish'){ crumbEl.textContent='Malta Hazırlığı'; titleEl.textContent='Malta Survival English'; c.innerHTML = viewMaltaEnglish(); }
-  else if(currentView==='speaking'){ crumbEl.textContent='Malta Hazırlığı'; titleEl.textContent='Konuşma Challenge'; c.innerHTML = viewSpeaking(); }
+  else if(currentView==='maltaenglish'){ crumbEl.textContent='Seyahat Hazırlığı'; titleEl.textContent='Seyahat İngilizcesi'; c.innerHTML = viewMaltaEnglish(); }
+  else if(currentView==='speaking'){ crumbEl.textContent='Seyahat Hazırlığı'; titleEl.textContent='Konuşma Görevi'; c.innerHTML = viewSpeaking(); }
   else if(currentView==='shadowing'){ crumbEl.textContent='Pratik'; titleEl.textContent='Shadowing'; c.innerHTML = viewShadowing(); nextShadow(); }
   else if(currentView==='generalassessment'){ crumbEl.textContent='Değerlendirme'; titleEl.textContent='Genel Değerlendirme'; c.innerHTML = viewGeneralAssessment(); }
   else if(currentView==='placementtest'){ crumbEl.textContent='Seviye Tespiti'; titleEl.textContent='🎯 Level Test'; c.innerHTML = viewPlacementTest(); }
@@ -9607,7 +9607,7 @@ function doSearch(q){
 
 // ---------- kapatma ----------
 function updateTabbar(){
-  const map={dashboard:'dashboard',studyroutes:'studyroutes',lesson:'studyroutes',lessontest:'studyroutes',beginnerintro:'studyroutes',placementtest:'studyroutes',studypractice:'studypractice',repeatcenter:'studypractice',vocabhub:'studypractice',flashcards:'studypractice',quizcenter:'studypractice',dictation:'studypractice',builder:'studypractice',shadowing:'studypractice',fastenglish:'studypractice',errorclinic:'studypractice',studyprogress:'studyprogress',learningbrain:'studyprogress',generalassessment:'studyprogress'};
+  const map={dashboard:'dashboard',studyroutes:'studyroutes',lesson:'studyroutes',lessontest:'studyroutes',beginnerintro:'studyroutes',placementtest:'studypractice',studypractice:'studypractice',repeatcenter:'studypractice',vocabhub:'studypractice',flashcards:'studypractice',quizcenter:'studypractice',dictation:'studypractice',builder:'studypractice',shadowing:'studypractice',fastenglish:'studypractice',errorclinic:'studypractice',mistakes:'studypractice',wordbook:'studypractice',myenglish:'studypractice',collocations:'studypractice',chunks:'studypractice',studyprogress:'studyprogress',learningbrain:'studyprogress',generalassessment:'studypractice'};
   let key=map[currentView]; if(!key && /^languagehub/.test(currentView||'')) key='studyroutes';
   document.querySelectorAll('#ares-tabbar [data-tab]').forEach(b=>{ const on=b.dataset.tab===key; b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
 }

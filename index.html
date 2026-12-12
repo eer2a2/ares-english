@@ -180,6 +180,10 @@
 .v66-more-menu button:hover{background:rgba(23,96,95,.08)}
 @media(max-width:820px){.v66-more-menu{left:auto;right:0}}
 @media print{#ares-tabbar,.v66-next,.v66-steps{display:none !important}}
+.v68-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin-bottom:4px;-webkit-overflow-scrolling:touch}
+.v68-tab{flex:0 0 auto;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#E3DED2);background:var(--card,#fff);font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.v68-tab.is-on{background:#13233A;color:#fff;border-color:#13233A}
+body.dark .v68-tab.is-on{background:#FDE9BF;color:#13233A}
 .v67-practice{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .v67-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;max-width:720px}
 .v67-big{padding:16px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,#E3DED2);display:flex;flex-direction:column;gap:2px}
@@ -291,7 +295,7 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
   <nav id="sidebar">
     <div class="brand">
       <h1>Ares English</h1>
-      <div class="sub">Personal English workspace · 42 core lessons</div>
+      <div class="sub">Kişisel İngilizce çalışma alanı · 42 ders</div>
       <div class="sub" style="margin-top:2px; font-weight:600; opacity:0.85;">Erhan ERBAB</div>
     </div>
     <button type="button" class="ares20-all" onclick="ares20ToggleMenu()">☰ Tüm özellikler</button>
@@ -318,8 +322,6 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
     <div class="navgroup">
       <div class="navgroup-title">Review</div>
       <div class="navitem with-badge" data-view="repeatcenter" onclick="navigate('repeatcenter')"><span style="display:flex;align-items:center;gap:10px;"><span class="dot"></span> 🔄 Smart Review</span><span class="badge-count" id="due-badge">0</span></div>
-      <div class="navitem" data-view="errorclinic" onclick="navigate('errorclinic')"><span class="dot"></span> 🩹 Error Clinic</div>
-      <div class="navitem" data-view="flashcards" onclick="navigate('flashcards')"><span class="dot"></span> 🃏 Flashcards</div>
     </div>
 
     <div class="navgroup">
@@ -334,8 +336,7 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
     <div class="navgroup">
       <div class="navgroup-title">Progress</div>
       <div class="navitem" data-view="learningbrain" onclick="navigate('learningbrain')"><span class="dot"></span> 📊 Learning Insights</div>
-      <div class="navitem" data-view="generalassessment" onclick="navigate('generalassessment')"><span class="dot"></span> 📋 Assessment</div>
-      <div class="navitem" data-view="placementtest" onclick="navigate('placementtest')"><span class="dot"></span> 🧭 Level Test</div>
+      <div class="navitem" data-view="quizcenter" onclick="navigate('quizcenter')"><span class="dot"></span> 📝 Testler</div>
     </div>
 
     <div class="navgroup">
@@ -344,14 +345,12 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
         <summary class="navitem"><span style="display:flex;align-items:center;gap:10px"><span class="dot"></span> 🛠️ All tools & settings</span><span class="chev">›</span></summary>
         <div class="ares-more-inner">
           <a class="navitem" style="text-decoration:none" href="./ace-exams.html">📝 Deneme Sınavları</a>
-          <button type="button" class="navitem" data-view="myenglish" onclick="navigate('myenglish')">My English</button>
           <button type="button" class="navitem" data-view="chunks" onclick="navigate('chunks')">Sentence Patterns</button>
           <button type="button" class="navitem" data-view="collocations" onclick="navigate('collocations')">Collocations</button>
           <button type="button" class="navitem" data-view="phrasalhome" onclick="navigate('phrasalhome')">Phrasal Verbs</button>
           <button type="button" class="navitem" data-view="irregular" onclick="navigate('irregular')">Irregular Verbs</button>
           <button type="button" class="navitem" data-view="aciklamalar" onclick="navigate('aciklamalar')">Grammar Notes</button>
           <button type="button" class="navitem" data-view="wordbook" onclick="navigate('wordbook')">My Vocabulary</button>
-          <button type="button" class="navitem" data-view="quizcenter" onclick="navigate('quizcenter')">Quizzes</button>
           <button type="button" class="navitem" data-view="dictation" onclick="navigate('dictation')">Dictation</button>
           <button type="button" class="navitem" data-view="builder" onclick="navigate('builder')">Sentence Builder</button>
           <button type="button" class="navitem" data-view="journal" onclick="navigate('journal')">Writing Journal</button>
@@ -407,7 +406,7 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
 .lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
 .lh-station td:last-child{color:#ffdc8c;font-weight:700}
 </style>
-<script src="./ares-app.js?v=20261212-v67"></script>
+<script src="./ares-app.js?v=20261212-v68"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';
@@ -973,6 +972,58 @@ window.viewTrips=function(){const trips=sortedTrips(),active=activeTrip();let ht
 <script id="ares20-controls">
 function ares20ToggleMenu(){const s=document.getElementById('sidebar');if(!s)return;s.classList.toggle('ares20-expanded');const b=s.querySelector('.ares20-all');if(b)b.textContent=s.classList.contains('ares20-expanded')?'− Menüyü sadeleştir':'☰ Tüm özellikler';}
 function ares20ToggleDetails(b){const d=document.getElementById('ares20-dashboard-details');if(!d)return;d.hidden=!d.hidden;if(b)b.textContent=d.hidden?'▾ Ayrıntılı ana sayfa':'▴ Ayrıntıları gizle';}
+</script>
+<script id="v68-i18n-and-tabs">
+/* v68: Türkçe arayüz katmanı + birleştirilmiş bölümler için sekmeler.
+   Yalnızca birebir eşleşen arayüz yazılarını çevirir; ders cümleleri ve kelimeler dokunulmadan kalır. */
+(function(){
+  const GLOBAL={"Vocabulary & Review":"Kelime ve Tekrar","Smart Learning":"Akıllı Öğrenme","Coursebook":"Ders kitabı","My Topics":"Konularım","Quizler":"Testler","▶️ Today’s Study": "▶️ Bugünkü Çalışma", "Today’s Study": "Bugünkü Çalışma", "TODAY'S SESSION": "BUGÜNKÜ OTURUM", "~15–25 min total": "toplam ~15–25 dk", "SMART DAILY PLAN": "AKILLI GÜNLÜK PLAN", "Micro tasks": "Mini görevler", "Speaking block": "Konuşma bölümü", "▶ Begin Step 1": "▶ 1. Adıma Başla", "▶ Start Today’s Study": "▶ Bugünkü Çalışmaya Başla", "🛠️ All tools & settings": "🛠️ Tüm araçlar ve ayarlar", "📚 42 Core Lessons": "📚 42 Ders", "🧠 Vocabulary Hub": "🧠 Kelime Merkezi", "✍️ Grammar": "✍️ Gramer", "🔄 Smart Review": "🔄 Tekrar", "🩹 Error Clinic": "🩹 Hata Kliniği", "🃏 Flashcards": "🃏 Kelime Kartları", "🎤 Ares Speaking": "🎤 Konuşma Pratiği", "🧠 Adaptive Speaking": "🧠 Uyarlanabilir Konuşma", "🎤 Speaking Reflex": "🎤 Konuşma Refleksi", "⚡ Quick Response": "⚡ Hızlı Cevap", "🎧 Shadowing": "🎧 Dinle ve Tekrar Et", "📊 Learning Insights": "📊 Öğrenme Analizi", "📋 Assessment": "📋 Genel Değerlendirme", "🧭 Level Test": "🧭 Seviye Testi", "Sentence Patterns": "Kalıp Cümleler", "Collocations": "Kelime Kalıpları", "Irregular Verbs": "Düzensiz Fiiller", "Grammar Notes": "Gramer Notları", "My Vocabulary": "Kelime Defterim", "Quizzes": "Testler", "Sentence Builder": "Cümle Kur", "Writing Journal": "Yazma Günlüğü", "My Trips": "Gezilerim", "💬 100 Essential English Phrases": "💬 En Gerekli 100 İfade", "Add Topic": "Konu Ekle", "Dark Mode": "Karanlık Mod", "Light Mode": "Aydınlık Mod", "Speech Speed: Normal": "Konuşma Hızı: Normal", "Speech Speed: Slow": "Konuşma Hızı: Yavaş", "Speech Speed: Fast": "Konuşma Hızı: Hızlı", "Add to Home Screen": "Ana Ekrana Ekle", "AI API Key": "Yapay Zekâ API Anahtarı", "Export Progress": "İlerlemeyi Dışa Aktar", "Import Progress": "İlerlemeyi İçe Aktar", "☁ Synced": "☁ Kaydedildi", "☁ Sync": "☁ Eşitleniyor", "Personal English workspace · 42 core lessons": "Kişisel İngilizce çalışma alanı · 42 ders", "ARES · SPACED REPAIR": "ARES · ARALIKLI ONARIM", "0 repaired": "0 onarıldı", "⚡ Fast English": "⚡ Hızlı Cevap", "⚡ 60-SECOND ENGLISH": "⚡ 60 SANİYEDE İNGİLİZCE", "▶ Start response": "▶ Cevaba başla", "Next question": "Sonraki soru", "👂 Listen → Respond": "👂 Dinle → Cevapla", "Grammar & Use": "Dilbilgisi ve Kullanım", "🔄 Irregular Verbs Pro": "🔄 Düzensiz Fiiller", "LANGUAGE HUB · PRE-INTERMEDIATE": "LANGUAGE HUB · ORTA ÖNCESİ", "Unit Review": "Ünite Tekrarı", "STAGE 6 · ACTIVE TRANSFER": "AŞAMA 6 · AKTİF AKTARIM", "Language Hub → Review → Speaking": "Language Hub → Tekrar → Konuşma", "0 active transfer": "0 aktif aktarım", "🎙️ Speaking Transfer": "🎙️ Konuşmaya Aktar", "🧠 Smart Review": "🧠 Tekrar", "🧠 Mastery Dashboard": "🧠 Ustalık Paneli", "🧩 Exercises": "🧩 Alıştırmalar", "👤 Personal": "👤 Kişisel", "🎙️ Speaking": "🎙️ Konuşma", "👩‍🏫 Theresa Check": "👩‍🏫 Theresa Kontrolü", "🏆 Unit Mission": "🏆 Ünite Görevi", "🧱 Sentence Builder": "🧱 Cümle Kur", "🏆 Unit Mission Tracker": "🏆 Ünite Görev Takibi", "🎙️ Final Speaking Mission": "🎙️ Final Konuşma Görevi", "👩‍🏫 Theresa Unit Check": "👩‍🏫 Theresa Ünite Kontrolü", "🗂 Vocabulary": "🗂 Kelimeler", "🎙 Communication": "🎙 İletişim", "🧠 Learning Brain": "🧠 Öğrenme Analizi", "YOUR LEARNING SYSTEM": "ÖĞRENME SİSTEMİN", "Due review": "Bekleyen tekrar", "Mistakes to fix": "Düzeltilecek hata", "My English phrases": "Kişisel cümlelerim", "Pattern confidence": "Kalıp güveni", "❤️ My English": "❤️ Kişisel Cümlelerim", "My English": "Kişisel Cümlelerim", "+ Save phrase": "+ Cümleyi kaydet", "A phrase I want to use…": "Kullanmak istediğim bir cümle…", "🎯 Level Test": "🎯 Seviye Testi", "Prefix / Suffix": "Ön Ek / Son Ek", "🧠 Quizzes": "🧠 Testler", "🔁 Review Center": "🔁 Tekrar Merkezi", "LANGUAGE HUB TRANSFER QUEUE": "LANGUAGE HUB AKTARIM SIRASI", "📘 → 🧠 → 🎙️ Active Review": "📘 → 🧠 → 🎙️ Aktif Tekrar", "Shadowing": "Dinle ve Tekrar Et", "🗣️ Shadowing (Dinle - Tekrarla)": "🗣️ Dinle ve Tekrar Et", "Tenses (Zamanlar)": "Zamanlar (Tenses)", "⏱️ Tenses Pro": "⏱️ Zamanlar", "GRAMMAR": "GRAMER", "✈️ My Trips": "✈️ Gezilerim", "YOUR TRIPS": "GEZİLERİN", "Trips & plans": "Geziler ve planlar", "+ Add Trip": "+ Gezi Ekle", "Add Trip": "Gezi Ekle", "City / Region": "Şehir / Bölge", "e.g. Seville": "örn. Sevilla", "Vocabulary Hub · 42 Core": "Kelime Merkezi", "42 CORE LESSONS · ACTIVE VOCABULARY": "42 DERS · AKTİF KELİME", "🗂️ Vocabulary Hub": "🗂️ Kelime Merkezi", "Adaptive practice:": "Uyarlanabilir pratik:", "MASTERY": "USTALIK", "ARES · ACTIVE VOCABULARY": "ARES · AKTİF KELİME", "⏰ Time, Frequency & Routine": "⏰ Zaman, Sıklık ve Rutin", "✈️ Travel & Transport": "✈️ Seyahat ve Ulaşım", "❤️ Health & Body": "❤️ Sağlık ve Vücut", "🌍 Nature, Animals & Environment": "🌍 Doğa, Hayvanlar ve Çevre", "🍽️ Food & Drink": "🍽️ Yiyecek ve İçecek", "🎨 Culture, Media & Entertainment": "🎨 Kültür, Medya ve Eğlence", "🏠 Home & Daily Life": "🏠 Ev ve Günlük Hayat", "👥 People & Relationships": "👥 İnsanlar ve İlişkiler", "💰 Money & Shopping": "💰 Para ve Alışveriş", "💻 Technology & Communication": "💻 Teknoloji ve İletişim", "💼 Work & Business": "💼 İş Hayatı", "📚 Education & Language": "📚 Eğitim ve Dil", "🗣️ Actions, Phrasal Verbs & Useful Words": "🗣️ Eylemler, Phrasal Verbs ve Faydalı Kelimeler", "🧠 Feelings & Personality": "🧠 Duygular ve Kişilik", "🧩 General & Other": "🧩 Genel ve Diğer", "📚 My Vocabulary": "📚 Kelime Defterim", "Seyahat ve Malta": "Seyahat", "⚡ Adaptive Session Başlat": "⚡ Akıllı Oturumu Başlat", "🧠 Hızlı tekrar": "🧠 Hızlı tekrar", "View learning insights": "Öğrenme analizini gör", "Learn → Recall → Say → Use → Don’t forget": "Öğren → Hatırla → Söyle → Kullan → Unutma", "🎙️ Voice Command": "🎙️ Sesli komut", "💾 Save": "💾 Kaydet"};
+  const SCOPED={"_nav": {"Learn": "Öğren", "Review": "Tekrar", "Speak": "Konuş", "Progress": "İlerleme", "More": "Diğer"}, "trips": {"Completed": "Tamamlandı", "Edit": "Düzenle", "Delete": "Sil", "Departure": "Gidiş", "Return": "Dönüş"}, "vocabhub": {"Mastered": "Öğrenildi", "Mastery": "Ustalık", "Hint": "İpucu", "Difficult": "Zor"}, "quizcenter": {"Tenses": "Zamanlar", "Genel Quiz": "Genel Test"}, "prefixsuffix": {"Prefix": "Ön ek", "Suffix": "Son ek"}, "dailyplan": {"Mistakes": "Hatalar"}};
+  const SKIP='.en,.blurtarget-en,[lang="en"]:not(html),textarea,input,script,style,code,.vhp-word';
+  function lookup(t, el){
+    if(el && el.closest && el.closest('.navgroup-title') && SCOPED._nav[t]) return SCOPED._nav[t];
+    const sc=SCOPED[window.currentView||(typeof currentView!=='undefined'?currentView:'')];
+    if(sc && sc[t]) return sc[t];
+    return GLOBAL[t];
+  }
+  function trRoot(root){
+    if(!root) return;
+    const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes=[]; let n; while((n=w.nextNode())) nodes.push(n);
+    nodes.forEach(node=>{
+      const raw=node.nodeValue; const t=raw.trim(); if(!t || t.length<2) return;
+      const el=node.parentElement; if(!el || el.closest(SKIP)) return;
+      const v=lookup(t, el); if(v && v!==t) node.nodeValue=raw.replace(t, v);
+    });
+    root.querySelectorAll && root.querySelectorAll('[placeholder]').forEach(e=>{ const v=GLOBAL[e.getAttribute('placeholder')]; if(v) e.setAttribute('placeholder', v); });
+  }
+  const GROUPS=[
+    {views:['repeatcenter','errorclinic','flashcards','mistakes'], tabs:[['repeatcenter','Tekrar listesi'],['errorclinic','Hata kliniği'],['flashcards','Kelime kartları'],['mistakes','Yanlış havuzu']]},
+    {views:['quizcenter','generalassessment','placementtest'], tabs:[['quizcenter','Testler'],['generalassessment','Genel değerlendirme'],['placementtest','Seviye testi'],['@./ace-exams.html','Deneme sınavları']]},
+    {views:['wordbook','myenglish','collocations','chunks'], tabs:[['wordbook','Kelime defteri'],['myenglish','Kişisel cümleler'],['collocations','Kelime kalıpları'],['chunks','Kalıp cümleler']]}
+  ];
+  function injectTabs(){
+    const c=document.getElementById('content'); if(!c) return;
+    const cv=(typeof currentView!=='undefined')?currentView:'';
+    const g=GROUPS.find(x=>x.views.includes(cv));
+    const old=c.querySelector(':scope > .v68-tabs');
+    if(!g){ if(old) old.remove(); return; }
+    if(old && old.dataset.view===cv) return;
+    if(old) old.remove();
+    const html='<nav class="v68-tabs" data-view="'+cv+'" aria-label="Bölüm sekmeleri">'+g.tabs.map(([v,l])=>{
+      if(v[0]==='@') return '<a class="v68-tab" href="'+v.slice(1)+'">'+l+' ↗</a>';
+      return '<button type="button" class="v68-tab'+(v===cv?' is-on':'')+'"'+(v===cv?' aria-current="page"':'')+' onclick="navigate(\''+v+'\')">'+l+'</button>';
+    }).join('')+'</nav>';
+    c.insertAdjacentHTML('afterbegin', html);
+  }
+  let pending=false;
+  function run(){ pending=false; try{ injectTabs(); }catch(e){} ['content','sidebar','page-title','crumb'].forEach(id=>{ try{ trRoot(document.getElementById(id)); }catch(e){} }); try{ trRoot(document.querySelector('.topbar')); }catch(e){} }
+  function schedule(){ if(!pending){ pending=true; requestAnimationFrame(run); } }
+  window.v68Translate=run;
+  const obs=new MutationObserver(schedule);
+  function start(){ ['content','sidebar','main'].forEach(id=>{ const el=document.getElementById(id); if(el) obs.observe(el,{childList:true,subtree:true}); }); run(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 </script>
 </body>
 </html>

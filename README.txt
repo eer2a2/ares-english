@@ -1,3 +1,13 @@
+ARES ENGLISH v68 — TÜRKÇE ARAYÜZ VE BİRLEŞTİRİLMİŞ BÖLÜMLER (2026-12-12)
+- Arayüz Türkçe: menü, başlıklar, butonlar ve etiketler (index.html içindeki v68-i18n-and-tabs katmanı).
+  Ders cümleleri, kelimeler ve alıştırma içeriği İngilizce kaldı.
+- Benzer bölümler sekmeli ekranlarda toplandı:
+  Tekrar → Tekrar listesi · Hata kliniği · Kelime kartları · Yanlış havuzu
+  Testler → Testler · Genel değerlendirme · Seviye testi · Deneme sınavları
+  Kelime Defterim → Kelime defteri · Kişisel cümleler · Kelime kalıpları · Kalıp cümleler
+- Menü sadeleşti (Hata Kliniği, Kelime Kartları, Genel Değerlendirme, Seviye Testi, My English, Quizzes artık sekmelerde).
+- Malta'ya özel başlıklar genel seyahat başlıklarına çevrildi ("Seyahat İngilizcesi", "Seyahat").
+
 ARES ENGLISH v67 — SEVİYELER VE İYİLEŞTİRMELER (2026-12-12)
 - Her derse seviye: A1 (1–3), A2 (4–9, 11–16), B1 (10, 17–30), B2 (31–42). Dersler ekranında seviyeye göre süzme.
 - İlerleme ekranı: toplam tamamlanan ders, günlük seri ve seviye seviye ilerleme; haftalık kutular "bu hafta" olarak etiketlendi.
