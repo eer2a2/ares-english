@@ -1,3 +1,14 @@
+ARES ENGLISH v66 — YENİ TASARIM (2026-12-12)
+- 42 dersin her birine konu başlığı eklendi (ör. "Edilgen yapı: yapılır, yapıldı"); ders ekranında, Dersler listesinde ve ana ekranda görünür.
+- Telefonda alta sabit sekme çubuğu: Bugün · Dersler · Pratik · İlerleme.
+- Üst çubuk sadeleşti: Online / Voice Command / Save kalktı (Sesli komut ve Çevrimdışı mod artık Tüm özellikler menüsünde), senkron küçük yazı.
+- Ana ekran: seri sayacı, ders başlığı ve ilerleme çubuğu, "Bugün 5 dk konuş" ve "Tekrar" kartları.
+- Dersler ekranı: Devam eden / Sıradakiler / Tamamlananlar listesi.
+- Ders ekranı: 5 büyük adım kartı yerine ince adım çubuğu, tek "Sonraki adım" butonu, "Türkçeyi gizle" düğmesi ve ⋯ menüsü
+  (favori, İngilizceyi gizle, dersi tamamla, ders testi, yazdır). Telefonda cümleler tablo yerine kart düzeninde.
+- "Öğren" adımı hiçbir yere kaydırmıyordu (hedef bölüm yoktu); artık cümle listesine gider.
+- 3 cümle düzeltmesi ("Computer was repaired." → "The computer was repaired." vb.); arama kutuları Türkçe.
+
 ARES ENGLISH v65 — İÇERİK, MENÜ VE KOD TEMİZLİĞİ (2026-12-12)
 - 11–42. derslerde 132 yarım/bağlamsız cümle ("On the table", "Thousands of people" gibi) doğal, tam cümlelere çevrildi;
   bu derslerin tüm cümlelerine ilk 10 dersteki gibi nokta/soru işareti eklendi. Ders ve cümle sıraları korundu.

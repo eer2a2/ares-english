@@ -128,6 +128,73 @@
 .study-example{padding:8px 0}
 #beginner-draft{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px}
 </style>
+<style id="v66-design">
+/* v66 yeni tasarım: sade üst çubuk, alt sekme çubuğu, ders listesi, ana ekran kartları, ders ekranı */
+#offline-badge,#voice-nav-btn,#close-app-btn{display:none !important}
+#ares-cloud-sync{border:0 !important;background:transparent !important;font-size:12px !important;opacity:.7;padding:4px 6px !important}
+#ares-tabbar{display:none}
+@media(max-width:820px){
+  #ares-tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #E3DED2;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  body.dark #ares-tabbar{background:#141b26;border-color:#2a3342}
+  #ares-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;background:transparent;font:inherit;font-size:12px;font-weight:600;color:#5B6472;cursor:pointer}
+  #ares-tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #ares-tabbar button.active{color:#17605F;font-weight:800}
+  #main{padding-bottom:calc(96px + env(safe-area-inset-bottom)) !important}
+  .v66-next{bottom:calc(72px + env(safe-area-inset-bottom)) !important;left:16px !important;right:16px !important}
+  #mobile-toggle{font-size:13px}
+}
+.v66-streak{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#FDE9BF;color:#6B4A06;font-weight:700;font-size:14px;margin:0 0 12px}
+.v66-hero-kicker{margin:0 0 2px;opacity:.85;font-size:14px}
+.v66-hero-progress{display:flex;align-items:center;gap:10px;margin:6px 0 14px;max-width:420px}
+.v66-hero-progress small{font-weight:700}
+.v66-bar{flex:1;height:8px;border-radius:4px;background:#E3DED2;overflow:hidden}
+.v66-bar span{display:block;height:100%;background:#17605F;border-radius:4px}
+.v66-bar-light{background:rgba(255,255,255,.25)}.v66-bar-light span{background:#FDE9BF}
+.v66-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.v66-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,#E3DED2);color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+.v66-card b{font-size:16px}.v66-card small{color:var(--ink-soft,#5B6472);line-height:1.35}
+.v66-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.v66-icon-teal{background:#E4F1EF}.v66-icon-amber{background:#FDF0DA}
+.v66-progress{display:flex;align-items:center;gap:10px;margin:0 0 12px;max-width:560px}
+.v66-progress small{font-weight:600;color:var(--ink-soft,#5B6472);white-space:nowrap}
+.v66-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.v66-label{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink-soft,#5B6472);margin:18px 0 8px}
+.v66-list{display:flex;flex-direction:column;gap:8px;max-width:720px}
+.v66-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line,#E3DED2);text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.v66-row-now{border:2px solid #17605F}
+.v66-row-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.v66-row-text b{font-size:15px;line-height:1.25}.v66-row-text small{color:var(--ink-soft,#5B6472)}
+.v66-badge{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#EEEBE3;color:#5B6472;font-weight:700;font-size:14px}
+.v66-now{background:#FDE9BF;color:#6B4A06}.v66-done{background:#17605F;color:#fff}
+.v66-chev{color:#9AA1AB;font-size:20px}
+.v66-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 14px;max-width:720px}
+.v66-step{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;font:inherit;cursor:pointer;padding:4px 0;color:var(--ink-soft,#5B6472);font-size:12px;font-weight:600}
+.v66-step-bar{width:100%;height:6px;border-radius:3px;background:#E3DED2}
+.v66-step.is-done .v66-step-bar{background:#17605F}.v66-step.is-done{color:#17605F}
+.v66-step.is-next .v66-step-bar{background:#FDE9BF}.v66-step.is-next{color:var(--ink,#13233A);font-weight:800}
+.v66-next{position:fixed;right:28px;bottom:24px;z-index:55;height:54px;padding:0 22px;border-radius:16px;border:0;background:#17605F;color:#fff;font:inherit;font-weight:800;font-size:16px;box-shadow:0 6px 20px rgba(19,35,58,.18);cursor:pointer}
+.v66-more{position:relative;display:inline-block}
+.v66-more>summary{list-style:none;cursor:pointer}.v66-more>summary::-webkit-details-marker{display:none}
+.v66-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:70;min-width:230px;display:flex;flex-direction:column;padding:6px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#E3DED2);box-shadow:0 10px 30px rgba(19,35,58,.16)}
+.v66-more-menu button{text-align:left;padding:11px 12px;border:0;background:transparent;font:inherit;font-size:14px;border-radius:10px;cursor:pointer;color:inherit}
+.v66-more-menu button:hover{background:rgba(23,96,95,.08)}
+@media(max-width:820px){.v66-more-menu{left:auto;right:0}}
+@media print{#ares-tabbar,.v66-next,.v66-steps{display:none !important}}
+.v66-more>summary.pill{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line,#E3DED2);background:var(--card,#fff);font-weight:800;font-size:18px;line-height:1}
+@media(max-width:700px){
+  table.v66-sent{display:block;overflow:visible}
+  table.v66-sent thead{display:none}
+  table.v66-sent tbody{display:block}
+  table.v66-sent tr{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-areas:"i en" "i tr" "i act";column-gap:8px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line,#E3DED2)}
+  table.v66-sent td{display:block;border:0 !important;padding:0 !important}
+  table.v66-sent td.idx{grid-area:i}
+  table.v66-sent td.en{grid-area:en;font-size:16px;font-weight:600}
+  table.v66-sent td.tr{grid-area:tr}
+  table.v66-sent td:last-child{grid-area:act;display:flex;gap:14px;align-items:center;opacity:.75}
+  .v66-lesson-header .btns{gap:6px !important}
+  .v66-lesson-header .btns .pill{padding:8px 11px !important;font-size:13px !important}
+}
+</style>
 </head>
 <body data-ares-stage="10">
 
@@ -220,7 +287,7 @@
     </div>
     <button type="button" class="ares20-all" onclick="ares20ToggleMenu()">☰ Tüm özellikler</button>
     <button type="button" class="navitem ares-mobile-tools" onclick="const sidebar = this.closest('nav'); if (!sidebar.classList.contains('ares20-expanded')) ares20ToggleMenu(); const tools = sidebar.querySelector('.ares-more-nav'); tools.open = true; tools.querySelector('summary').scrollIntoView({block:'start'});">🛠️ All tools &amp; settings</button>
-    <input id="search-mini" placeholder="Search words / sentences…" oninput="handleGlobalSearchInput(this.value)">
+    <input id="search-mini" placeholder="Kelime veya cümle ara…" oninput="handleGlobalSearchInput(this.value)">
     <div class="navgroup navgroup-core">
       <button type="button" class="navitem study-nav" data-view="dashboard" onclick="navigate('dashboard')">Bugün</button>
       <button type="button" class="navitem study-nav" data-view="studyroutes" onclick="navigate('studyroutes')">Dersler</button>
@@ -282,6 +349,8 @@
           <button type="button" class="navitem" data-view="trips" onclick="navigate('trips')">My Trips</button>
           <div id="custom-topics-list"></div>
           <button type="button" class="navitem" onclick="addCustomTopic()">Add Topic</button>
+          <button type="button" class="navitem" onclick="voiceNavigate(this)">🎙️ Sesli komut</button>
+          <button type="button" class="navitem" onclick="toggleOfflineMode(); this.textContent=document.getElementById('offline-badge')?.textContent||'Çevrimdışı mod'">Çevrimdışı mod</button>
           <button type="button" class="navitem" onclick="toggleDark()"><span id="dark-label">Dark Mode</span></button>
           <button type="button" class="navitem" onclick="toggleSpeechRate()"><span id="rate-label">Speech Speed: Normal</span></button>
           <button type="button" class="navitem" onclick="showHomeScreenInstructions()">Add to Home Screen</button>
@@ -302,7 +371,7 @@
         <div class="crumb" id="crumb"></div>
         <h2 id="page-title">Home</h2>
       </div>
-      <input id="global-search" placeholder="Search all lessons (word or sentence)…" oninput="handleGlobalSearchInput(this.value)">
+      <input id="global-search" placeholder="Kelime veya cümle ara…" oninput="handleGlobalSearchInput(this.value)">
       <button id="offline-badge" class="pill" onclick="toggleOfflineMode()">🌐 Online</button>
       <span id="ares-cloud-sync" class="pill" title="Supabase progress sync">☁ Sync</span>
       <button id="voice-nav-btn" class="pill" onclick="voiceNavigate(this)" title="Sesli komutla gez (örn. &quot;quiz aç&quot;, &quot;5. derse git&quot;)">🎙️ Voice Command</button>
@@ -311,9 +380,15 @@
     </div>
     <div id="content"></div>
   </main>
+  <nav id="ares-tabbar" aria-label="Ana menü">
+    <button type="button" data-tab="dashboard" onclick="navigate('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bugün</button>
+    <button type="button" data-tab="studyroutes" onclick="navigate('studyroutes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Dersler</button>
+    <button type="button" data-tab="studypractice" onclick="navigate('studypractice')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Pratik</button>
+    <button type="button" data-tab="studyprogress" onclick="navigate('studyprogress')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>İlerleme</button>
+  </nav>
 </div>
 
-<script src="assets/ares-data.js?v=65"></script>
+<script src="assets/ares-data.js?v=66"></script>
 <style>
 .lh-station{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}
 .lh-station>div{padding:16px;border:1px solid var(--paper-dark);border-radius:14px}
@@ -323,7 +398,7 @@
 .lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
 .lh-station td:last-child{color:#ffdc8c;font-weight:700}
 </style>
-<script src="./ares-app.js?v=20261212-v65"></script>
+<script src="./ares-app.js?v=20261212-v66"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';
@@ -920,7 +995,13 @@ function scrollLessonStage(id,no,key){
   };
   requestAnimationFrame(()=>requestAnimationFrame(go));
 }
-function guidedPath(l){const f=flowState(l.no);const steps=[['learn','lesson-study-material','Kelime & İfadeler','ÖĞREN','Anlamı tanı'],['analyse','lesson-analysis','Analiz','ANLA','Kalıbı fark et'],['produce','lesson-production','Üret','KULLAN','Yeni cümle kur'],['speak','lesson-speaking','Konuş','KONUŞ','Bağlam içinde kullan'],['test','lesson-test-launch','Test','ÖLÇ','Ölç ve yanlışları kaydet']];return `<div class="learning-path">${steps.map((x,i)=>`<div class="learning-step ${f[x[0]]?'active-step':''}" onclick="scrollLessonStage('${x[1]}',${l.no},'${x[0]}')"><span class="step-kicker">${x[3]}</span><b>${i+1} · ${x[2]}</b><span class="hint">${x[4]}</span>${f[x[0]]?'<div class="stage-done">✓ çalışıldı</div>':''}</div>`).join('')}</div>`}
+function v66RefreshGuided(no){const l=DATA.lessons.find(x=>x.no===Number(no));if(!l)return;const t=document.createElement('div');t.innerHTML=guidedPath(l);const bar=t.querySelector('.v66-steps'),nx=t.querySelector('.v66-next');const ob=document.querySelector('#content .v66-steps'),on=document.querySelector('#content .v66-next');if(ob&&bar)ob.replaceWith(bar);if(on&&nx)on.replaceWith(nx);}
+function guidedPath(l){const f=flowState(l.no);const steps=[['learn','lesson-study-material','Öğren'],['analyse','lesson-analysis','Anla'],['produce','lesson-production','Kullan'],['speak','lesson-speaking','Konuş'],['test','lesson-test-launch','Test']];
+ /* v66: büyük 5 kart yerine ince adım çubuğu + tek "Sonraki adım" butonu */
+ const nextIdx=steps.findIndex(x=>!f[x[0]]);
+ const bar=`<nav class="v66-steps" aria-label="Ders adımları">${steps.map((x,i)=>`<button type="button" class="v66-step ${f[x[0]]?'is-done':''} ${i===nextIdx?'is-next':''}" onclick="scrollLessonStage('${x[1]}',${l.no},'${x[0]}');v66RefreshGuided(${l.no})"><span class="v66-step-bar"></span><span class="v66-step-label">${f[x[0]]?'✓ ':''}${x[2]}</span></button>`).join('')}</nav>`;
+ const next=nextIdx<0?`<button type="button" class="v66-next" onclick="navigate('lesson', ${Math.min(DATA.lessons.length,l.no+1)})">Sonraki derse geç →</button>`:`<button type="button" class="v66-next" onclick="scrollLessonStage('${steps[nextIdx][1]}',${l.no},'${steps[nextIdx][0]}');v66RefreshGuided(${l.no})">${nextIdx===0?'Başla':'Sonraki adım'}: ${steps[nextIdx][2]} →</button>`;
+ return bar+next;}
 
 // Fix duplicated labels such as "duringduring + ..." in analysis cards.
 function cleanAnalysisHtml(html){
