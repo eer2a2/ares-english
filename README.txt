@@ -1,3 +1,9 @@
+ARES ENGLISH v70 — DOĞAL CÜMLELER (2026-12-12)
+- 11–42. derslerde 677 kısa/bağlamsız cümle, dersin konusu ve dilbilgisi yapısı korunarak doğal, günlük hayattan
+  cümlelere çevrildi (ör. "The milk is drunk." → "A lot of milk is drunk in this house.").
+- Şiddet içeren ve kalıp yargı taşıyan örnekler ("I will kill you", "Women like tall men" vb.) nötr örneklerle değiştirildi.
+- Dersler arasında tekrar eden 11 cümle farklılaştırıldı; cümle sayıları ve sıraları aynı, ilerleme kayıtları etkilenmez.
+
 ARES ENGLISH v69 — SEVİYE TESTİ, ÇEVRİMDIŞI MOD, KARANLIK MOD (2026-12-12)
 - Seviye testi uygulamaya bağlandı: sonuç A1–B2 olarak kaydedilir, "Bugünkü çalışma" önerilen dersten başlar
   (A1→1, A2→4/11, B1→17/24, B2→31). Ana ekranda "Seviyen" etiketi; istersen 1. dersten başlamaya dönülebilir.
