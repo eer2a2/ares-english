@@ -4333,7 +4333,9 @@ function viewStudyPractice(){
   const due=v66Safe(()=>getDueWords().length,0), mis=v66Safe(()=>progress.mistakes.length,0);
   const items=[
     ['🔄','Tekrar et', (due||mis)?`${due} kelime ve ${mis} hata bekliyor`:'Unuttuklarını zamanında tekrar et',"navigate('repeatcenter')",'v66-icon-amber'],
-    ['🎤','Konuşma pratiği','Yapay zekâyla sesli sohbet',"location.href='./speaking.html'",'v66-icon-teal'],
+    ['🎙️','Canlı sohbet','Telefonla konuşur gibi, anında sesli cevap',"location.href='./speaking.html?view=live'",'v66-icon-teal'],
+    ['🗣️','Telaffuz raporu','Cümleyi oku, kelime kelime geri bildirim al',"location.href='./speaking.html?view=pron'",'v66-icon-amber'],
+    ['🎤','Konuşma pratiği','Koç, senaryolar, hızlı cevap',"location.href='./speaking.html'",'v66-icon-teal'],
     ['🧠','Kelime çalış','Ders kelimeleri: kart, eşleştirme, yazma',"navigate('vocabhub')",'v66-icon-teal'],
     ['🧩','Cümle kur','Karışık kelimelerden doğru cümleyi kur',"navigate('builder')",'v66-icon-amber'],
     ['🎧','Dinle ve tekrar et','Cümleyi dinle, aynısını sesli söyle',"navigate('shadowing')",'v66-icon-teal'],

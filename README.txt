@@ -1,3 +1,15 @@
+ARES ENGLISH v73 — CANLI SOHBET VE TELAFFUZ RAPORU (2026-12-12)
+- 🎙️ Canlı Sohbet (speaking.html → Canlı Sohbet): Gemini Live API ile gerçek zamanlı sesli sohbet. Konuşursun, Ares sesli
+  cevap verir, sözünü kesebilirsin. Konu seçimi (serbest, günlük, iş, seyahat, restoran/otel/doktor/iş görüşmesi rolleri),
+  ders modu (dersten gelindiğinde o dersin yapısı), yavaş/normal hız, ses seçimi. Konuşma yazıya dökülür; bitince
+  "📊 Değerlendir" ile rapor ve .txt kaydı. Oturum en fazla 14 dakika. Model: gemini-3.8-live, olmazsa gemini-3.1-flash-live-preview.
+- 🗣️ Telaffuz Raporu: cümleyi sesli oku; kayıt (16 kHz WAV) Gemini'ye gider. Kelime kelime renkli sonuç (net / belirsiz /
+  farklı duyuldu / söylenmedi), duyulan metin, Türkçe ipuçları, anlaşılırlık ve akıcılık puanı. Geçmiş ve en çok zorlanılan
+  kelimeler cihazda saklanır (ares_pron_history_v1). Tekrar modundaki her cümlede "🗣️ Telaffuz raporu" düğmesi var.
+- Pratik ekranına iki yeni kart: Canlı sohbet ve Telaffuz raporu. speaking.html?view=live / ?view=pron doğrudan açılır.
+- Not: API anahtarı tarayıcıda durur (önceki sürümlerdeki gibi). Uygulama herkese açık yayınlanacaksa Google'ın önerdiği
+  geçici anahtar (ephemeral token) için küçük bir sunucu gerekir.
+
 ARES ENGLISH v72 — KONUŞMA BÖLÜMÜ (2026-12-12)
 - Derse bağlı konuşma: her dersin sayfasında "🎤 Bu dersi konuşarak pekiştir". Yapay zekâ koçu o dersin yapısını
   (ör. edilgen) kullandıracak sorular sorar; değerlendirme bu yapıyı ne kadar kullandığını da söyler ve dersin "Konuş" adımı işaretlenir.
