@@ -1,3 +1,13 @@
+ARES ENGLISH v69 — SEVİYE TESTİ, ÇEVRİMDIŞI MOD, KARANLIK MOD (2026-12-12)
+- Seviye testi uygulamaya bağlandı: sonuç A1–B2 olarak kaydedilir, "Bugünkü çalışma" önerilen dersten başlar
+  (A1→1, A2→4/11, B1→17/24, B2→31). Ana ekranda "Seviyen" etiketi; istersen 1. dersten başlamaya dönülebilir.
+- Çevrimdışı mod: ares-admin-sw.js artık önce internetten yükleyip internet yoksa son kopyayı açıyor
+  (güncellemeler eskisi gibi hemen gelir). Daha önce onaylanmış cihaz 30 gün boyunca internetsiz de açılabilir.
+- HATA: index.html açılışta tüm service worker'ları siliyordu; bu, yönetici paneli bildirimlerini de kapatıyordu. Düzeltildi.
+- HATA: Karanlık modda ana alan açık renkte kalıyor, sayfa başlıkları okunmuyordu. Düzeltildi.
+- Dersler ekranı: atlanan dersler "Önceki dersler" altında; konuşma bölümündeki Sentence Builder → "Bağlaçla Cümle Kur".
+- Language Hub ünite başlıkları ve etiketleri Türkçe ("Ünite 1 — Relationships", "Cümle Kur · Ünite 1").
+
 ARES ENGLISH v68 — TÜRKÇE ARAYÜZ VE BİRLEŞTİRİLMİŞ BÖLÜMLER (2026-12-12)
 - Arayüz Türkçe: menü, başlıklar, butonlar ve etiketler (index.html içindeki v68-i18n-and-tabs katmanı).
   Ders cümleleri, kelimeler ve alıştırma içeriği İngilizce kaldı.
