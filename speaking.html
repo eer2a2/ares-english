@@ -26,7 +26,7 @@
 
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><h1>🐾 Ares Speaking</h1><p>Az ezber, çok konuşma</p></div><div class="nav" id="nav">
-<a class="navlink" href="./sentence-builder.html">🧩 Bağlaçla Cümle Kur</a><button class="active" data-view="mission">🎯 Bugünkü Görev</button><button data-view="coach">🎤 Konuşma Koçu</button><button data-view="quick">⚡ Hızlı Cevap</button><button data-view="role">🎭 Senaryolar</button><button data-view="languagehub">📘 Language Hub Konuşma</button><button data-view="friends" id="friendsNavButton" style="display:none">👥 Arkadaşlarımla Konuş</button><button data-view="abroad" class="v72-hidden-nav" aria-hidden="true" tabindex="-1">🌍 Yurt Dışı</button><button data-view="surprise">🎲 Sürpriz Soru</button><button data-view="mistakes">🧠 Hatalarım</button><button data-view="progress">📈 İlerleme</button></div><a class="home-return" href="./index.html">🏠 Ares English Ana Sayfa</a></aside>
+<a class="navlink" href="./sentence-builder.html">🧩 Bağlaçla Cümle Kur</a><button class="active" data-view="mission">🎯 Bugünkü Görev</button><button data-view="coach">🎤 Konuşma Koçu</button><button data-view="live">🎙️ Canlı Sohbet</button><button data-view="pron">🗣️ Telaffuz</button><button data-view="quick">⚡ Hızlı Cevap</button><button data-view="role">🎭 Senaryolar</button><button data-view="languagehub">📘 Language Hub Konuşma</button><button data-view="friends" id="friendsNavButton" style="display:none">👥 Arkadaşlarımla Konuş</button><button data-view="abroad" class="v72-hidden-nav" aria-hidden="true" tabindex="-1">🌍 Yurt Dışı</button><button data-view="surprise">🎲 Sürpriz Soru</button><button data-view="mistakes">🧠 Hatalarım</button><button data-view="progress">📈 İlerleme</button></div><a class="home-return" href="./index.html">🏠 Ares English Ana Sayfa</a></aside>
 <main class="main">
 
 <section class="view active" id="mission"><div class="top"><div><h1>🎯 Bugünkü Görev</h1><div class="sub">15 dakikalık yoğun konuşma antrenmanı</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
@@ -37,6 +37,28 @@
 <div id="v72LessonBar"></div><div class="modebar"><button class="pill active" data-mode="guided">Rehberli</button><button class="pill" data-mode="real">Gerçek hayat</button><button class="pill" data-mode="pressure">Baskı altında</button></div>
 <div class="card"><div class="chat" id="coachChat"><div class="msg ai">Ares: Hi Erhan! How has your day been?</div></div><textarea class="answerbox" id="coachText" placeholder="İngilizce konuş veya yaz..."></textarea><div class="speechbar"><button class="pill" onclick="speak(document.getElementById('coachChat').querySelector('.msg.ai:last-child')?.textContent.replace(/^Ares:\\s*/,'') || '')">🔊 Sesli Dinle</button><button class="pill" id="coachMicBtn" onclick="startVoice('coachText','coachMicBtn','coachSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('coachMicBtn','coachSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="sendCoach()">Gönder</button><button class="pill good" onclick="evaluatePractice('coach')">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('coach')">💾 Konuşmayı Kaydet</button><button class="pill" onclick="newCoach()">🔀 Konu değiştir</button></div><div class="speech-status" id="coachSpeechStatus"></div><div id="coachFeedback" class="feedback" style="display:none"></div></div></section>
 
+<section class="view" id="live"><div class="top"><div><h1>🎙️ Canlı Sohbet</h1><div class="sub">Telefonla konuşur gibi: sen konuşursun, Ares sesli cevap verir. Sözünü kesebilirsin.</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
+<div id="v73LiveLesson"></div>
+<div class="card" id="v73LiveSetup"><div class="tiny">KONU</div><div class="v73-chips" id="v73Topics"></div>
+<div class="v73-opts"><label>Konuşma hızı <select id="v73Speed"><option value="slow">Yavaş ve net</option><option value="normal">Normal</option></select></label><label>Ses <select id="v73Voice"><option value="Kore">Kadın (Kore)</option><option value="Puck">Erkek (Puck)</option><option value="Aoede">Kadın (Aoede)</option><option value="Charon">Erkek (Charon)</option></select></label></div>
+<p class="sub">🎧 Kulaklık takarsan Ares kendi sesini duymaz, sohbet daha akıcı olur. Bir oturum en fazla 14 dakika sürer.</p></div>
+<div class="card"><div class="v73-status" id="v73Status"><span class="v73-dot"></span><span id="v73StatusText">Hazır</span><span class="v73-timer" id="v73Timer"></span></div>
+<div class="v73-level" aria-hidden="true"><i id="v73Level"></i></div>
+<div class="row"><button class="pill primary" id="v73Start" type="button" onclick="v73LiveStart()">▶️ Sohbeti başlat</button><button class="pill" id="v73Mute" type="button" onclick="v73LiveMute()" disabled>🔇 Mikrofonu kapat</button><button class="pill" id="v73Stop" type="button" onclick="v73LiveStop()" disabled>⏹️ Bitir</button></div>
+<div class="chat v73-chat" id="v73Chat" aria-live="polite"></div>
+<div class="row" id="v73After" hidden><button class="pill primary" type="button" onclick="v73LiveEvaluate()">📊 Değerlendir</button><button class="pill" type="button" onclick="v73LiveSave()">💾 Kaydet (.txt)</button><button class="pill" type="button" onclick="v73LiveClear()">🧹 Temizle</button></div>
+<div class="feedback" id="v73Feedback" style="display:none"></div></div>
+</section>
+<section class="view" id="pron"><div class="top"><div><h1>🗣️ Telaffuz Raporu</h1><div class="sub">Cümleyi sesli oku; ses kaydın Gemini'ye gider ve kelime kelime geri bildirim alırsın.</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
+<div class="card"><div class="tiny">OKUYACAĞIN CÜMLE</div><div class="v73-chips" id="v73PronSrc"></div>
+<textarea class="answerbox v73-target-input" id="v73PronTarget" rows="2" placeholder="İngilizce bir cümle yaz ya da yukarıdan seç…"></textarea>
+<div class="row"><button class="pill" type="button" onclick="speak(document.getElementById('v73PronTarget').value)">🔊 Önce dinle</button><button class="pill primary" id="v73RecBtn" type="button" onclick="v73PronRecord()">⏺️ Kaydı başlat</button><button class="pill" type="button" onclick="v73PronNext()">🔀 Başka cümle</button></div>
+<div class="v73-status" id="v73PronStatus"><span id="v73PronStatusText">Kayıt en fazla 15 saniye. Bitince “Durdur”a bas.</span></div>
+<div class="v73-level" aria-hidden="true"><i id="v73PronLevel"></i></div>
+<div id="v73PronAudio"></div>
+<div id="v73PronResult" aria-live="polite"></div></div>
+<div class="card" id="v73PronHistory"></div>
+</section>
 <section class="view" id="quick"><div class="top"><div><h1>⚡ Hızlı Cevap</h1><div class="sub">Uzun düşünmeden cevap ver.</div></div><div class="timer" id="quickTimer">10</div></div>
 <div class="card"><div class="prompt" id="quickQ">What did you do after work yesterday?</div><div class="row"><button class="pill" onclick="speak(document.getElementById('quickQ').textContent)">🔊 Dinle</button><button class="pill" onclick="newQuick()">🔀 Yeni soru</button><button class="pill" onclick="startTimer(5)">⏱️ 5 sn</button><button class="pill" onclick="startTimer(10)">10 sn</button><button class="pill" onclick="startTimer(20)">20 sn</button></div><textarea class="answerbox" id="quickText"></textarea><div class="speechbar"><button class="pill" id="quickMicBtn" onclick="startVoice('quickText','quickMicBtn','quickSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('quickMicBtn','quickSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="evalQuick()">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('quick')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="quickSpeechStatus"></div><div id="quickFeedback" class="feedback" style="display:none"></div></div></section>
 
@@ -477,7 +499,7 @@ const SAMPLE_DIALOGUES={
  'Language school':{lines:[['Teacher','Hi. Tell me a little about yourself.'],['You','I’m Erhan. I’m from Turkey and I work in Ankara.'],['Teacher','Why are you studying English?'],['You','I want to speak more naturally and confidently.'],['Teacher','What is the most difficult part for you?'],['You','Speaking. I understand quite well, but I can’t always answer quickly.'],['Teacher','What do you hope to improve here?'],['You','I’d like to become more confident in real conversations.']],chunks:['I want to speak more …','The most difficult part for me is …','I’d like to become more …']}
 };
 function sampleForScenario(s){return SAMPLE_DIALOGUES[s.cat]||SAMPLE_DIALOGUES.Socialising}
-window.__aresState=()=>state;window.__aresSample=sampleForScenario;
+window.__aresState=()=>state;window.__aresKey=key;window.__aresReport=aiReport;window.__aresModels=GEMINI_MODELS;window.__aresErr=hErr;window.__aresSample=sampleForScenario;
 window.showSampleDialogue=kind=>{
  const s=state[kind],box=$(kind+'Sample');if(!s||!box)return;
  const d=sampleForScenario(s);const lines=d.lines.map(x=>`<div class="msg ${x[0]==='You'?'me':'ai'}"><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join('');
@@ -2176,4 +2198,399 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif !important}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bootLesson); else setTimeout(bootLesson,0);
 })();
 </script>
+<style id="v73-style">
+.v73-chips .pill:disabled,#live .pill:disabled{opacity:.45;cursor:not-allowed}
+.v73-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.v73-chips .pill.active{background:#13233A !important;color:#fff !important;border-color:#13233A !important}
+.v73-opts{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 6px}
+.v73-opts label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#5B6472}
+.v73-opts select{padding:8px 10px;border-radius:10px;border:1px solid #D8D2C4;background:#fff;font:inherit;color:#13233A}
+.v73-status{display:flex;align-items:center;gap:8px;font-weight:700;color:#13233A;margin:0 0 8px}
+.v73-dot{width:12px;height:12px;border-radius:50%;background:#B8B2A6;flex:none}
+.v73-status.on .v73-dot{background:#17605F;box-shadow:0 0 0 4px #17605F33}
+.v73-status.talk .v73-dot{background:#C97B12;box-shadow:0 0 0 4px #C97B1233}
+.v73-status.err{color:#9B2C2C}.v73-status.err .v73-dot{background:#9B2C2C}
+.v73-timer{margin-left:auto;font-variant-numeric:tabular-nums;color:#5B6472;font-weight:600}
+.v73-level{height:6px;border-radius:6px;background:#EEE9DF;overflow:hidden;margin:0 0 12px}
+.v73-level i{display:block;height:100%;width:0;background:#17605F;transition:width .08s}
+.v73-chat{max-height:52vh;overflow:auto;margin-top:12px}
+.v73-chat:empty{display:none}
+.v73-chat .msg.me{margin-left:auto}
+.v73-chat .msg.live{opacity:.75}
+.v73-target-input{font-size:18px;font-weight:600}
+.v73-words{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font-size:19px}
+.v73-w{padding:2px 8px;border-radius:8px;background:#E4F1EF;color:#0F4544;font-weight:600}
+.v73-w.unclear{background:#FDE9BF;color:#6B4A06}
+.v73-w.wrong,.v73-w.missing{background:#F8D4D4;color:#7A1F1F}
+.v73-w.missing{text-decoration:line-through}
+.v73-score{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 4px}
+.v73-score div{background:#F6F3EC;border-radius:12px;padding:8px 12px;min-width:110px}
+.v73-score b{display:block;font-size:24px;color:#13233A}
+.v73-tips{margin:8px 0 0;padding-left:20px}
+.v73-tips li{margin:4px 0}
+.v73-wordtips{margin:6px 0 0;padding:0;list-style:none}
+.v73-wordtips li{margin:6px 0;padding:8px 10px;border-radius:10px;background:#FFF8E8}
+.v73-legend{font-size:12px;color:#5B6472}
+.v73-hist-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+body.dark .v73-opts select{background:#1d2633;color:#eee;border-color:#3a4556}
+body.dark .v73-score div,body.dark .v73-wordtips li{background:#1d2633}
+</style>
+<script id="v73-live-pron">
+/* v73: Canlı sesli sohbet (Gemini Live API) + telaffuz raporu (ses kaydı Gemini'ye gider) */
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  const LIVE_MODELS=['gemini-3.8-live','gemini-3.1-flash-live-preview'];
+  const WS_URL='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=';
+  const MAX_SEC=14*60;
+  const getKey=()=>{ try{ return window.__aresKey?window.__aresKey():''; }catch(e){ return ''; } };
+
+  // ---------- Ortak: mikrofon → 16 kHz PCM16 ----------
+  function toPcm16(f32,inRate){
+    const ratio=inRate/16000, n=Math.floor(f32.length/ratio), out=new Int16Array(n);
+    for(let i=0;i<n;i++){
+      const a=Math.floor(i*ratio), b=Math.min(f32.length,Math.floor((i+1)*ratio)); let s=0,c=0;
+      for(let j=a;j<b;j++){ s+=f32[j]; c++; }
+      const v=Math.max(-1,Math.min(1,c?s/c:0)); out[i]=v<0?v*0x8000:v*0x7FFF;
+    }
+    return out;
+  }
+  async function openMic(onPcm,onLevel){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw Error('NO_MIC_API');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+    const AC=window.AudioContext||window.webkitAudioContext; const ctx=new AC();
+    if(ctx.state==='suspended') await ctx.resume();
+    const src=ctx.createMediaStreamSource(stream); const proc=ctx.createScriptProcessor(4096,1,1);
+    const mute=ctx.createGain(); mute.gain.value=0;
+    proc.onaudioprocess=e=>{ const d=e.inputBuffer.getChannelData(0); let pk=0; for(let i=0;i<d.length;i+=16){ const a=Math.abs(d[i]); if(a>pk) pk=a; } onLevel&&onLevel(pk); onPcm(toPcm16(d,ctx.sampleRate)); };
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+    return { stop(){ try{proc.disconnect();src.disconnect();}catch(e){} stream.getTracks().forEach(t=>t.stop()); try{ctx.close();}catch(e){} } };
+  }
+  function b64FromBytes(u8){ let s=''; const CH=0x8000; for(let i=0;i<u8.length;i+=CH) s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH)); return btoa(s); }
+  function bytesFromB64(b){ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+  function wavFromPcm(chunks){
+    const len=chunks.reduce((a,c)=>a+c.length,0), buf=new ArrayBuffer(44+len*2), v=new DataView(buf);
+    const w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+    w(0,'RIFF'); v.setUint32(4,36+len*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+    v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,len*2,true);
+    let o=44; for(const c of chunks) for(let i=0;i<c.length;i++,o+=2) v.setInt16(o,c[i],true);
+    return new Uint8Array(buf);
+  }
+  function micError(e){
+    const m=String(e&&e.name||e&&e.message||e);
+    if(/NotAllowed|Permission/i.test(m)) return 'Mikrofon izni verilmedi. Tarayıcının adres çubuğundaki kilit simgesinden mikrofona izin ver.';
+    if(/NotFound|DevicesNotFound/i.test(m)) return 'Mikrofon bulunamadı.';
+    if(/NO_MIC_API/.test(m)) return 'Bu tarayıcı mikrofon erişimini desteklemiyor. Chrome, Edge ya da Safari’nin güncel sürümünü kullan.';
+    return 'Mikrofon açılamadı: '+m;
+  }
+  function lessonInfo(){ return window.v72Lesson||null; }
+  function progressLevel(){ try{ const p=JSON.parse(localStorage.getItem('ing_defter_progress')||'{}'); return p.placement&&p.placement.cefr||p.level||''; }catch(e){ return ''; } }
+
+  // ---------- 2) Canlı sohbet ----------
+  const TOPICS=[
+    {id:'free',label:'💬 Serbest sohbet',sys:'Have a friendly, natural everyday conversation. Start by asking how his day is going, then follow his answers with genuine questions.'},
+    {id:'day',label:'☀️ Günüm',sys:'Talk about his daily routine, today and yesterday. Ask about details (time, people, feelings).'},
+    {id:'work',label:'💼 İş',sys:'Talk about his job, colleagues, a typical work day and a recent challenge at work.'},
+    {id:'weekend',label:'🎉 Hafta sonu planları',sys:'Talk about weekend plans and last weekend. Encourage future forms (going to / will) and past simple.'},
+    {id:'travel',label:'✈️ Seyahat',sys:'Talk about travel experiences, a favourite place and a dream trip.'},
+    {id:'food',label:'🍲 Yemek',sys:'Talk about food, cooking, favourite dishes and restaurants.'},
+    {id:'restaurant',label:'🍽️ Restoranda (rol)',sys:'ROLE-PLAY: You are a waiter in a London restaurant. He is the customer. Greet him, take his order, answer questions about the menu, handle a small problem (e.g. the dish is not available) and bring the bill.'},
+    {id:'hotel',label:'🏨 Otel girişi (rol)',sys:'ROLE-PLAY: You are a hotel receptionist. He is checking in. Ask for his name and booking, explain breakfast and wifi, handle one small issue (e.g. room not ready).'},
+    {id:'doctor',label:'🩺 Doktorda (rol)',sys:'ROLE-PLAY: You are a friendly doctor. He describes a simple problem (cold, headache, back pain). Ask questions and give simple advice. Keep it light and non-alarming.'},
+    {id:'interview',label:'🤝 İş görüşmesi (rol)',sys:'ROLE-PLAY: You are a job interviewer. Ask common interview questions one at a time (about himself, experience, strengths, a difficult situation) and react naturally.'}
+  ];
+  const L={ws:null,mic:null,playCtx:null,playAt:0,sources:[],muted:false,setup:false,turns:[],cur:{user:null,ai:null},t0:0,timer:null,topic:'free',modelIdx:0,closing:false,lastAiAudio:0};
+  function setStatus(text,cls){ const s=$('v73Status'); if(!s) return; s.className='v73-status'+(cls?' '+cls:''); $('v73StatusText').textContent=text; }
+  function renderTopics(){
+    const box=$('v73Topics'); if(!box) return;
+    const lesson=lessonInfo();
+    const list=(lesson?[{id:'lesson',label:'🎯 '+lesson.no+'. ders: '+lesson.title}]:[]).concat(TOPICS);
+    if(lesson&&!L._lessonPicked){ L.topic='lesson'; L._lessonPicked=true; }
+    box.innerHTML=list.map(t=>`<button type="button" class="pill${t.id===L.topic?' active':''}" data-t="${t.id}">${esc(t.label)}</button>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(L.ws) return; L.topic=b.dataset.t; renderTopics(); });
+    const lb=$('v73LiveLesson'); if(lb) lb.innerHTML=lesson?`<div class="v72-lessonbar"><div>🎯 <b>${lesson.no}. Ders · ${esc(lesson.title)}</b><br><small>Canlı sohbette bu yapıyı kullanmaya çalış.</small></div></div>`:'';
+  }
+  function systemText(){
+    const lesson=lessonInfo(); const t=TOPICS.find(x=>x.id===L.topic);
+    const slow=($('v73Speed')||{}).value!=='normal';
+    const lvl=progressLevel();
+    let s=`You are Ares, a warm English speaking partner for Erhan, a Turkish adult learning English${lvl?' (level '+lvl+')':' (A2-B1 level)'}. This is a live voice conversation.
+RULES: Speak only English. ${slow?'Speak slowly and clearly, with simple words.':'Speak at a natural but clear pace.'} Keep each turn short: 1-3 sentences, then ask ONE question. Let him do most of the talking.
+If he makes an important mistake, do not lecture: naturally repeat his idea correctly in your reply (recast) and continue. At most one correction every few turns.
+If he is stuck, silent or speaks Turkish, help with a short simple English example he can copy. Never switch fully to Turkish.
+Be encouraging but natural; do not praise every sentence.`;
+    if(L.topic==='lesson'&&lesson&&typeof window.v72LessonPrompt==='function') s+='\n'+window.v72LessonPrompt();
+    else if(t) s+='\nTOPIC: '+t.sys;
+    return s;
+  }
+  function addMsg(who,text){ const chat=$('v73Chat'); const d=document.createElement('div'); d.className='msg '+(who==='user'?'me user':'ai')+' live'; d.textContent=(who==='user'?'Sen: ':'Ares: ')+text; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; return d; }
+  function appendTx(who,text){
+    if(!text) return; const k=who==='user'?'user':'ai';
+    if(!L.cur[k]){ const el=addMsg(who,''); if(k==='user'&&L.cur.ai) L.cur.ai.el.before(el); L.cur[k]={el,text:''}; }
+    L.cur[k].text+=text; L.cur[k].el.textContent=(k==='user'?'Sen: ':'Ares: ')+L.cur[k].text.replace(/\s+/g,' ').trim();
+    const chat=$('v73Chat'); chat.scrollTop=chat.scrollHeight;
+  }
+  function finish(k){ const c=L.cur[k]; if(!c) return; const t=c.text.replace(/\s+/g,' ').trim(); c.el.classList.remove('live'); if(t) L.turns.push({who:k,text:t}); else c.el.remove(); L.cur[k]=null; }
+  function playPcm(b64){
+    if(!L.playCtx) return;
+    const u8=bytesFromB64(b64), n=u8.length>>1, dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength), f=new Float32Array(n);
+    for(let i=0;i<n;i++) f[i]=dv.getInt16(i*2,true)/32768;
+    const buf=L.playCtx.createBuffer(1,n,24000); buf.copyToChannel?buf.copyToChannel(f,0):buf.getChannelData(0).set(f);
+    const src=L.playCtx.createBufferSource(); src.buffer=buf; src.connect(L.playCtx.destination);
+    const now=L.playCtx.currentTime; if(L.playAt<now+0.03) L.playAt=now+0.05;
+    src.start(L.playAt); L.playAt+=buf.duration; L.sources.push(src); src.onended=()=>{ L.sources=L.sources.filter(x=>x!==src); if(!L.sources.length&&L.ws) setStatus('Dinliyorum… konuşabilirsin','on'); };
+    setStatus('Ares konuşuyor… (araya girebilirsin)','talk');
+  }
+  function stopPlayback(){ L.sources.forEach(s=>{ try{s.stop();}catch(e){} }); L.sources=[]; if(L.playCtx) L.playAt=L.playCtx.currentTime; }
+  function send(obj){ if(L.ws&&L.ws.readyState===1) L.ws.send(JSON.stringify(obj)); }
+  function tick(){ const s=Math.floor((Date.now()-L.t0)/1000); $('v73Timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); if(s>=MAX_SEC){ v73LiveStop('⏱️ 14 dakika doldu, oturum kapatıldı.'); } }
+  function setButtons(running){ $('v73Start').disabled=running; $('v73Mute').disabled=!running; $('v73Stop').disabled=!running; document.querySelectorAll('#v73Topics button,#v73Speed,#v73Voice').forEach(b=>b.disabled=running); }
+  function connect(){
+    const model=LIVE_MODELS[L.modelIdx]; L.setup=false;
+    setStatus('Bağlanıyor…','');
+    const ws=new WebSocket(WS_URL+encodeURIComponent(getKey())); ws.binaryType='arraybuffer'; L.ws=ws;
+    ws.onopen=()=>{ ws.send(JSON.stringify({setup:{
+      model:'models/'+model,
+      generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:($('v73Voice')||{}).value||'Kore'}}}},
+      systemInstruction:{parts:[{text:systemText()}]},
+      inputAudioTranscription:{}, outputAudioTranscription:{}
+    }})); };
+    ws.onmessage=ev=>{
+      let msg; try{ msg=JSON.parse(typeof ev.data==='string'?ev.data:new TextDecoder().decode(ev.data)); }catch(e){ return; }
+      if(msg.setupComplete){ L.setup=true; onReady(); return; }
+      if(msg.goAway){ setStatus('Sunucu oturumu birazdan kapatacak…','talk'); }
+      const sc=msg.serverContent; if(!sc) return;
+      if(sc.interrupted){ stopPlayback(); finish('ai'); }
+      if(sc.inputTranscription&&sc.inputTranscription.text) appendTx('user',sc.inputTranscription.text);
+      if(sc.outputTranscription&&sc.outputTranscription.text) appendTx('ai',sc.outputTranscription.text);
+      const parts=(sc.modelTurn&&sc.modelTurn.parts)||[];
+      for(const p of parts){ if(p.inlineData&&p.inlineData.data&&/audio/.test(p.inlineData.mimeType||'audio')) playPcm(p.inlineData.data); }
+      if(sc.turnComplete){ finish('user'); finish('ai'); }
+    };
+    ws.onerror=()=>{};
+    ws.onclose=ev=>{
+      if(L.closing) return;
+      const reason=ev.reason||'';
+      if(!L.setup&&L.modelIdx<LIVE_MODELS.length-1&&!/API key|API_KEY|permission/i.test(reason)){ L.modelIdx++; connect(); return; }
+      let m='Bağlantı kapandı'+(ev.code?' ('+ev.code+')':'')+(reason?': '+reason:'')+'.';
+      if(/API key|API_KEY/i.test(reason)) m='API anahtarı geçersiz görünüyor. 🔑 API düğmesinden kontrol et.';
+      else if(!L.setup) m='Canlı sohbete bağlanılamadı'+(reason?': '+reason:'')+'. Anahtarın Live API’ye erişimi olmayabilir; Konuşma Koçu ile devam edebilirsin.';
+      v73LiveStop(m,true);
+    };
+  }
+  async function onReady(){
+    try{
+      L.mic=await openMic(pcm=>{ if(!L.muted&&L.setup) send({realtimeInput:{audio:{data:b64FromBytes(new Uint8Array(pcm.buffer)),mimeType:'audio/pcm;rate=16000'}}}); },lv=>{ const el=$('v73Level'); if(el) el.style.width=Math.min(100,Math.round((L.muted?0:lv)*160))+'%'; });
+    }catch(e){ v73LiveStop(micError(e),true); return; }
+    L.t0=Date.now(); L.timer=setInterval(tick,1000); tick();
+    setStatus('Ares başlıyor…','on');
+    send({realtimeInput:{text:'(Start the conversation now: greet Erhan in one short sentence and ask your first question.)'}});
+  }
+  window.v73LiveStart=async function(){
+    if(L.ws) return;
+    if(!getKey()){ setStatus('Önce 🔑 API düğmesinden Gemini anahtarını gir.','err'); try{ window.setKey(); }catch(e){} return; }
+    if(!('WebSocket' in window)){ setStatus('Bu tarayıcı canlı sohbeti desteklemiyor.','err'); return; }
+    try{ if(typeof window.stopVoice==='function') window.stopVoice(); if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+    const AC=window.AudioContext||window.webkitAudioContext;
+    try{ L.playCtx=new AC({sampleRate:24000}); }catch(e){ L.playCtx=new AC(); }
+    try{ await L.playCtx.resume(); }catch(e){}
+    L.playAt=0; L.closing=false; L.muted=false; L.modelIdx=0; L.turns=[]; L.cur={user:null,ai:null};
+    $('v73Chat').innerHTML=''; $('v73After').hidden=true; $('v73Feedback').style.display='none'; $('v73Mute').textContent='🔇 Mikrofonu kapat';
+    setButtons(true); connect();
+  };
+  window.v73LiveMute=function(){ L.muted=!L.muted; $('v73Mute').textContent=L.muted?'🎤 Mikrofonu aç':'🔇 Mikrofonu kapat'; setStatus(L.muted?'Mikrofon kapalı':'Dinliyorum… konuşabilirsin',L.muted?'':'on'); };
+  window.v73LiveStop=function(msg,isErr){
+    L.closing=true;
+    try{ if(L.ws) L.ws.close(); }catch(e){} L.ws=null;
+    try{ L.mic&&L.mic.stop(); }catch(e){} L.mic=null;
+    stopPlayback(); try{ L.playCtx&&L.playCtx.close(); }catch(e){} L.playCtx=null;
+    clearInterval(L.timer); L.timer=null; finish('user'); finish('ai');
+    const lv=$('v73Level'); if(lv) lv.style.width='0';
+    setButtons(false);
+    setStatus(typeof msg==='string'?msg:(L.turns.length?'Sohbet bitti. İstersen değerlendir.':'Hazır'),isErr?'err':'');
+    $('v73After').hidden=!L.turns.some(t=>t.who==='user');
+  };
+  function transcript(){ return L.turns.map(t=>(t.who==='user'?'ERHAN: ':'ARES: ')+t.text).join('\n'); }
+  window.v73LiveEvaluate=async function(){
+    const fb=$('v73Feedback'); fb.style.display='block';
+    if(!L.turns.some(t=>t.who==='user')){ fb.textContent='Önce biraz konuş.'; return; }
+    fb.textContent='Konuşma raporu hazırlanıyor…';
+    const lesson=lessonInfo(); const t=L.topic==='lesson'&&lesson?lesson.no+'. ders: '+lesson.title:(TOPICS.find(x=>x.id===L.topic)||{}).label||'';
+    const emphasis=L.topic==='lesson'&&lesson?`Bu konuşmanın hedefi ${lesson.no}. dersin yapısı: "${lesson.title}". Genel Değerlendirme bölümünde bu yapıyı kaç kez ve ne kadar doğru kullandığını mutlaka belirt. `:'';
+    try{
+      const raw=await window.__aresReport(`You are an encouraging but accurate English speaking coach for an A2-B1 learner. This is the automatic transcript of a LIVE voice conversation, so ignore small transcription glitches, punctuation and capitalization. ${emphasis}Focus on fluency, keeping the conversation going, answering naturally, and important grammar/vocabulary errors. Correct at most THREE important errors, quoting what he said and a better version. Do not claim to measure accent or phonemes. Keep it under 280 words and complete every section. Return ONLY a Turkish user-facing report.
+Use EXACTLY these sections:\n🗣️ Akıcılık: X/10\n🎯 İletişim: X/10\n🧩 Dilbilgisi: X/10\n📚 Kelime & Kalıp Kullanımı: X/10\n⭐ Genel Puan: X/10\n🔧 Önemli Düzeltmeler:\n💡 Daha Doğal Söyleyiş:\n📝 Genel Değerlendirme:`,`Canlı sohbet · Konu: ${t}\n\nTAM KONUŞMA:\n${transcript()}`);
+      const res=String(raw||'').replace(/\*\*/g,'').trim();
+      if(!/Genel Değerlendirme\s*:/i.test(res)) throw Error('Rapor tamamlanamadı. Lütfen tekrar Değerlendir’e bas.');
+      fb.textContent=res; L.lastReport=res;
+      if(L.topic==='lesson'&&lesson&&typeof window.v72MarkLessonSpeakDone==='function') window.v72MarkLessonSpeakDone(lesson.no);
+      const m=res.match(/Genel Puan:\s*(\d+(?:[.,]\d+)?)/i); const sc=m?parseFloat(m[1].replace(',','.')):null;
+      toast(sc!=null&&sc>=8?'🎉 Harika sohbet! Genel puan: '+sc+'/10':'👏 Canlı sohbeti tamamladın!'+(sc!=null?' Genel puan: '+sc+'/10':''));
+    }catch(e){ fb.textContent=window.__aresErr?window.__aresErr(e):String(e.message||e); }
+  };
+  window.v73LiveSave=function(){
+    const now=new Date(); const lines=['ARES – CANLI SOHBET KAYDI','',`Tarih: ${now.toLocaleString('tr-TR')}`,'',transcript(),'','--- DEĞERLENDİRME ---',L.lastReport||'Henüz değerlendirme yapılmadı.'];
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'})); a.download='Ares_canli-sohbet_'+now.toISOString().slice(0,16).replace(/[:T]/g,'-')+'.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  window.v73LiveClear=function(){ L.turns=[]; L.lastReport=''; $('v73Chat').innerHTML=''; $('v73After').hidden=true; $('v73Feedback').style.display='none'; setStatus('Hazır',''); };
+  function toast(t){ const d=document.createElement('div'); d.setAttribute('role','status'); d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:300;background:#17605F;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px #0003;max-width:90vw;text-align:center'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),4000); }
+
+  // ---------- 6) Telaffuz raporu ----------
+  const PRON_SET=[
+    'I think it will rain this afternoon.','Three of my friends live in the north.','I usually walk to work, but yesterday I took the bus.',
+    'Would you like something to drink?','I have been working here for three years.','The weather was very bad last weekend.',
+    'Could you tell me where the station is?','I would rather stay at home tonight.','She thought the theatre was beautiful.',
+    'We visited a village near the river.','I am really looking forward to the weekend.','He wasn’t very happy with the result.',
+    'Can I have the bill, please?','My brother works in a hotel in the city centre.','I have never seen such a big building.'
+  ];
+  const P={rec:null,chunks:[],timer:null,t0:0,src:'set',idx:0,busy:false};
+  const HKEY='ares_pron_history_v1';
+  function pronSources(){
+    const lesson=lessonInfo(); const src=[];
+    if(lesson&&lesson.examples&&lesson.examples.length) src.push({id:'lesson',label:'🎯 '+lesson.no+'. ders cümleleri',list:lesson.examples});
+    src.push({id:'set',label:'⭐ Zor sesler (th, w/v, i/ı)',list:PRON_SET});
+    src.push({id:'own',label:'✏️ Kendi cümlem',list:[]});
+    return src;
+  }
+  function renderPronSrc(){
+    const box=$('v73PronSrc'); if(!box) return; const src=pronSources();
+    if(!src.some(s=>s.id===P.src)) P.src=src[0].id;
+    if(lessonInfo()&&!P._lessonPicked){ P.src='lesson'; P._lessonPicked=true; }
+    box.innerHTML=src.map(s=>`<button type="button" class="pill${s.id===P.src?' active':''}" data-s="${s.id}">${esc(s.label)}</button>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ P.src=b.dataset.s; P.idx=0; renderPronSrc(); fillTarget(); });
+  }
+  function fillTarget(){
+    const s=pronSources().find(x=>x.id===P.src); const ta=$('v73PronTarget'); if(!ta) return;
+    if(!s||!s.list.length){ ta.value=''; ta.focus(); return; }
+    ta.value=s.list[P.idx%s.list.length];
+  }
+  window.v73PronNext=function(){ P.idx++; fillTarget(); $('v73PronResult').innerHTML=''; $('v73PronAudio').innerHTML=''; };
+  window.v73OpenPron=function(sentence){
+    const btn=document.querySelector('#nav button[data-view="pron"]'); if(btn) btn.click();
+    if(sentence){ P.src='own'; renderPronSrc(); $('v73PronTarget').value=sentence; }
+    $('v73PronResult').innerHTML=''; $('v73PronAudio').innerHTML='';
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  function pronStatus(t,err){ const s=$('v73PronStatus'); s.className='v73-status'+(err?' err':''); $('v73PronStatusText').textContent=t; }
+  window.v73PronRecord=async function(){
+    if(P.busy) return;
+    if(P.rec){ return stopRec(); }
+    const target=($('v73PronTarget').value||'').trim();
+    if(!/[a-z]/i.test(target)){ pronStatus('Önce okuyacağın İngilizce cümleyi yaz ya da seç.',true); return; }
+    if(!getKey()){ pronStatus('Önce 🔑 API düğmesinden Gemini anahtarını gir.',true); try{ window.setKey(); }catch(e){} return; }
+    try{ if(typeof window.stopVoice==='function') window.stopVoice(); if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+    P.chunks=[];
+    try{ P.rec=await openMic(pcm=>P.chunks.push(pcm),lv=>{ const el=$('v73PronLevel'); if(el) el.style.width=Math.min(100,Math.round(lv*160))+'%'; }); }
+    catch(e){ P.rec=null; pronStatus(micError(e),true); return; }
+    P.t0=Date.now(); $('v73RecBtn').textContent='⏹️ Durdur'; $('v73PronResult').innerHTML=''; $('v73PronAudio').innerHTML='';
+    pronStatus('🔴 Kayıt yapılıyor… cümleyi şimdi oku.');
+    P.timer=setInterval(()=>{ const s=(Date.now()-P.t0)/1000; pronStatus('🔴 Kayıt yapılıyor… '+Math.floor(s)+' sn'); if(s>=15) stopRec(); },250);
+  };
+  async function stopRec(){
+    clearInterval(P.timer); try{ P.rec&&P.rec.stop(); }catch(e){} P.rec=null; $('v73RecBtn').textContent='⏺️ Kaydı başlat'; const el=$('v73PronLevel'); if(el) el.style.width='0';
+    const samples=P.chunks.reduce((a,c)=>a+c.length,0);
+    if(samples<16000*0.6){ pronStatus('Kayıt çok kısa oldu. Tekrar dene.',true); return; }
+    let peak=0; for(const c of P.chunks) for(let i=0;i<c.length;i+=8){ const a=Math.abs(c[i]); if(a>peak) peak=a; }
+    if(peak<600){ pronStatus('Ses neredeyse hiç gelmedi. Mikrofonun açık mı? Tekrar dene.',true); return; }
+    const wav=wavFromPcm(P.chunks);
+    const url=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));
+    $('v73PronAudio').innerHTML=`<p class="sub" style="margin:8px 0 4px">Kendi sesin:</p><audio controls src="${url}" style="width:100%"></audio>`;
+    await analyse(($('v73PronTarget').value||'').trim(),wav);
+  }
+  async function analyse(target,wav){
+    P.busy=true; pronStatus('Ses analiz ediliyor… (10-20 sn sürebilir)');
+    const k=getKey(); const errs=[];
+    const prompt=`You are a careful English pronunciation assessor for a Turkish adult learner. Listen to the attached recording.
+TARGET SENTENCE (what he tried to read): "${target}"
+Tasks:
+1) "heard": write exactly what you actually hear, word by word (do not auto-correct to the target).
+2) "words": for EVERY word of the target sentence, in order, give {"w": the target word, "s": status, "tip": tip}. status is one of: "ok" (clear and correct), "unclear" (understandable but noticeably mispronounced), "wrong" (sounds like a different word), "missing" (not said). For any status other than "ok", "tip" is ONE short Turkish sentence on how to fix it (e.g. th sesi için dili dişlerin arasına koy, w için dudakları yuvarla, kelime sonundaki ünsüzü yutma, uzun/kısa i farkı, vurgulu hece). For "ok" use "".
+3) "clarity": 0-100 (how easy it is to understand), "fluency": 0-100 (smoothness, natural pauses, rhythm).
+4) "tips": 1-3 short Turkish tips, most important first. "summary": one short encouraging Turkish sentence.
+5) If the audio is silent, too noisy or a different sentence, set "note" to a short Turkish explanation.
+Be honest and specific but not harsh. Do not mark a word wrong only because of a foreign accent if it is clearly understandable.
+Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"fluency":0,"tips":[""],"summary":"","note":""}`;
+    let out=null;
+    for(const model of (window.__aresModels||['gemini-3.8-flash'])){
+      const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),40000);
+      try{
+        const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},signal:ctl.signal,
+          body:JSON.stringify({contents:[{role:'user',parts:[{inlineData:{mimeType:'audio/wav',data:b64FromBytes(wav)}},{text:prompt}]}],generationConfig:{temperature:.2,maxOutputTokens:4096,responseMimeType:'application/json'}})});
+        clearTimeout(tm); const d=await r.json().catch(()=>({}));
+        if(!r.ok){ errs.push(model+': '+(d.error&&d.error.message||r.status)); if(r.status===400&&/API key/i.test(d.error&&d.error.message||'')) break; continue; }
+        const txt=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(p=>p.text||'').join('');
+        const j=JSON.parse(txt.replace(/^```(?:json)?|```$/g,'').trim());
+        if(j&&Array.isArray(j.words)){ out=j; break; }
+        errs.push(model+': boş yanıt');
+      }catch(e){ clearTimeout(tm); errs.push(model+': '+(e.name==='AbortError'?'zaman aşımı':e.message)); }
+    }
+    P.busy=false;
+    if(!out){ pronStatus('Analiz yapılamadı. '+(errs.join(' | ').slice(0,220)),true); return; }
+    pronStatus('Rapor hazır.');
+    renderReport(target,out); saveHistory(target,out);
+  }
+  function renderReport(target,j){
+    const words=j.words||[]; const ok=words.filter(w=>w.s==='ok').length;
+    const wordsHtml=words.map(w=>`<span class="v73-w ${esc(w.s||'ok')}" title="${esc(w.tip||'')}">${esc(w.w)}</span>`).join('');
+    const bad=words.filter(w=>w.s&&w.s!=='ok');
+    const label={unclear:'belirsiz',wrong:'farklı duyuldu',missing:'söylenmedi'};
+    $('v73PronResult').innerHTML=`
+      ${j.note?`<p class="v72-lessonbar">${esc(j.note)}</p>`:''}
+      <div class="v73-score"><div>Anlaşılırlık<b>${Math.round(+j.clarity||0)}</b></div><div>Akıcılık<b>${Math.round(+j.fluency||0)}</b></div><div>Net kelime<b>${ok}/${words.length}</b></div></div>
+      <div class="v73-words">${wordsHtml}</div>
+      <div class="v73-legend">Yeşil: net · Sarı: anlaşılır ama düzeltilmeli · Kırmızı: farklı duyuldu / söylenmedi</div>
+      <p class="sub" style="margin-top:10px"><b>Duyulan:</b> “${esc(j.heard||'')}”</p>
+      ${bad.length?`<ul class="v73-wordtips">${bad.map(w=>`<li><b>${esc(w.w)}</b> <small>(${esc(label[w.s]||w.s)})</small> ${w.tip?'— '+esc(w.tip):''} <button class="pill" type="button" style="padding:2px 10px;margin-left:6px" onclick="speak(${JSON.stringify(String(w.w)).replace(/"/g,'&quot;')})">🔊</button></li>`).join('')}</ul>`:''}
+      ${(j.tips||[]).filter(Boolean).length?`<b style="display:block;margin-top:12px">💡 İpuçları</b><ul class="v73-tips">${j.tips.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+      ${j.summary?`<p style="margin-top:10px">${esc(j.summary)}</p>`:''}
+      <p class="v73-legend" style="margin-top:10px">Not: Bu değerlendirmeyi yapay zekâ kaydını dinleyerek yapar; bir dil laboratuvarı ölçümü değildir, yaklaşık bir geri bildirimdir.</p>
+      <div class="row" style="margin-top:10px"><button class="pill primary" type="button" onclick="v73PronRecord()">⏺️ Tekrar oku</button><button class="pill" type="button" onclick="v73PronNext()">Sonraki cümle →</button></div>`;
+    if((+j.clarity||0)>=85&&bad.length===0) toast('🎉 Çok net bir okuma!');
+  }
+  function saveHistory(target,j){
+    try{
+      const h=JSON.parse(localStorage.getItem(HKEY)||'[]');
+      h.unshift({t:Date.now(),target,clarity:Math.round(+j.clarity||0),fluency:Math.round(+j.fluency||0),bad:(j.words||[]).filter(w=>w.s&&w.s!=='ok').map(w=>String(w.w).toLowerCase().replace(/[^a-z']/g,''))});
+      localStorage.setItem(HKEY,JSON.stringify(h.slice(0,40)));
+    }catch(e){}
+    renderHistory();
+  }
+  function renderHistory(){
+    const box=$('v73PronHistory'); if(!box) return; let h=[]; try{ h=JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){}
+    if(!h.length){ box.innerHTML='<b>📈 Telaffuz geçmişin</b><p class="sub">İlk okumandan sonra burada ortalaman ve en çok zorlandığın kelimeler görünecek.</p>'; return; }
+    const last=h.slice(0,10), avg=Math.round(last.reduce((a,x)=>a+x.clarity,0)/last.length);
+    const cnt={}; h.forEach(x=>(x.bad||[]).forEach(w=>{ if(w) cnt[w]=(cnt[w]||0)+1; }));
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    box.innerHTML=`<b>📈 Telaffuz geçmişin</b><p class="sub">${h.length} okuma · Son ${last.length} okumada ortalama anlaşılırlık: <b>${avg}</b></p>${top.length?`<div class="sub">En çok zorlandığın kelimeler (dokun, dinle):</div><div class="v73-hist-words">${top.map(([w,n])=>`<button type="button" class="pill" onclick="speak('${esc(w).replace(/'/g,"\\'")}')">${esc(w)} <small>×${n}</small></button>`).join('')}</div>`:''}`;
+  }
+
+  // ---------- Bağlantılar ----------
+  function enhanceRepeat(){
+    // Tekrar modundaki hedef cümleye "Telaffuz raporu" düğmesi ekle
+    document.querySelectorAll('[id$="RepTarget"]').forEach(t=>{
+      if(t.dataset.v73) return; t.dataset.v73='1';
+      const b=document.createElement('button'); b.type='button'; b.className='pill'; b.textContent='🗣️ Telaffuz raporu'; b.style.marginLeft='6px';
+      b.onclick=()=>window.v73OpenPron(t.textContent.trim());
+      const bar=t.parentElement&&t.parentElement.querySelector('.speechbar'); if(bar) bar.appendChild(b);
+    });
+  }
+  function init(){
+    renderTopics(); renderPronSrc(); fillTarget(); renderHistory();
+    document.querySelectorAll('#nav button[data-view]').forEach(b=>b.addEventListener('click',()=>{
+      if(b.dataset.view!=='live'&&L.ws) v73LiveStop();
+      if(b.dataset.view==='live') renderTopics();
+      if(b.dataset.view==='pron'){ renderPronSrc(); if(!($('v73PronTarget').value||'').trim()) fillTarget(); }
+    }));
+    new MutationObserver(enhanceRepeat).observe(document.body,{childList:true,subtree:true});
+    // Konuşma Koçu'na canlı sohbet kısayolu
+    const lb=$('v72LessonBar');
+    if(lb&&!$('v73CoachLink')){ const d=document.createElement('div'); d.id='v73CoachLink'; d.className='row'; d.style.margin='0 0 12px'; d.innerHTML='<button class="pill good" type="button" onclick="document.querySelector(\'[data-view=live]\').click()">🎙️ Sesli konuşmak ister misin? Canlı Sohbet’e geç</button>'; lb.insertAdjacentElement('afterend',d); }
+    const v=new URLSearchParams(location.search).get('view');
+    if(v==='live'||v==='pron'){ const b=document.querySelector('#nav button[data-view="'+v+'"]'); if(b) b.click(); }
+    window.addEventListener('pagehide',()=>{ if(L.ws) v73LiveStop(); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0)); else setTimeout(init,0);
+})();
+</script>
+
 </body></html>
