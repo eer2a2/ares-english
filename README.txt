@@ -1,3 +1,9 @@
+ARES ENGLISH v67 — SEVİYELER VE İYİLEŞTİRMELER (2026-12-12)
+- Her derse seviye: A1 (1–3), A2 (4–9, 11–16), B1 (10, 17–30), B2 (31–42). Dersler ekranında seviyeye göre süzme.
+- İlerleme ekranı: toplam tamamlanan ders, günlük seri ve seviye seviye ilerleme; haftalık kutular "bu hafta" olarak etiketlendi.
+- Pratik ekranı: düz buton listesi yerine açıklamalı kartlar (Dikte ve Hızlı cevap eklendi).
+- HATA: speaking.html telefonda sağa taşıyordu (sayfa 1.632 px genişliyordu); düzeltildi.
+
 ARES ENGLISH v66 — YENİ TASARIM (2026-12-12)
 - 42 dersin her birine konu başlığı eklendi (ör. "Edilgen yapı: yapılır, yapıldı"); ders ekranında, Dersler listesinde ve ana ekranda görünür.
 - Telefonda alta sabit sekme çubuğu: Bugün · Dersler · Pratik · İlerleme.

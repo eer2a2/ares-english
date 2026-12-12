@@ -4325,22 +4325,52 @@ viewRepeatCenter = function(){
 };
 
 // v66: ders başlıkları, yeni ana ekran ve ders listesi
+function lessonLevel(no){ const l=(DATA.lessons||[]).find(x=>x.no===Number(no)); return l && l.level ? l.level : ''; }
+const V67_LEVEL_INFO={A1:'Başlangıç',A2:'Temel',B1:'Orta',B2:'Orta üstü'};
+function v67SetLevel(lv){ progress.lessonLevelFilter = lv || ''; saveProgress(progress); render(); }
+function viewStudyPractice(){
+  const due=v66Safe(()=>getDueWords().length,0), mis=v66Safe(()=>progress.mistakes.length,0);
+  const items=[
+    ['🔄','Tekrar et', (due||mis)?`${due} kelime ve ${mis} hata bekliyor`:'Unuttuklarını zamanında tekrar et',"navigate('repeatcenter')",'v66-icon-amber'],
+    ['🎤','Konuşma pratiği','Yapay zekâyla sesli sohbet',"location.href='./speaking.html'",'v66-icon-teal'],
+    ['🧠','Kelime çalış','Ders kelimeleri: kart, eşleştirme, yazma',"navigate('vocabhub')",'v66-icon-teal'],
+    ['🧩','Cümle kur','Karışık kelimelerden doğru cümleyi kur',"navigate('builder')",'v66-icon-amber'],
+    ['🎧','Dinle ve tekrar et','Cümleyi dinle, aynısını sesli söyle',"navigate('shadowing')",'v66-icon-teal'],
+    ['✍️','Dikte','Duyduğunu yaz',"navigate('dictation')",'v66-icon-amber'],
+    ['📝','Test çöz','Genel quiz, zamanlar, fiiller',"navigate('quizcenter')",'v66-icon-teal'],
+    ['⚡','Hızlı cevap','60 saniyede düşünmeden cevap ver',"navigate('fastenglish')",'v66-icon-amber']
+  ];
+  return `<div class="v66-cards v67-practice">${items.map(([ic,t,d,a,c])=>`<button type="button" class="v66-card" onclick="${a}"><span class="v66-icon ${c}" aria-hidden="true">${ic}</span><b>${t}</b><small>${esc(d)}</small></button>`).join('')}</div>`;
+}
+function v67OverallProgress(){
+  const lessons=DATA.lessons||[]; const doneSet=new Set(progress.lessonsDone||[]);
+  const streak=Number(v66Safe(()=>computeStreak(),0))||0;
+  const rows=['A1','A2','B1','B2'].map(lv=>{ const ls=lessons.filter(l=>l.level===lv); const d=ls.filter(l=>doneSet.has(l.no)).length; const pct=Math.round(d/Math.max(1,ls.length)*100);
+    return `<div class="v67-lvrow"><b>${lv}</b><span class="v67-lvname">${V67_LEVEL_INFO[lv]}</span><div class="v66-bar"><span style="width:${pct}%"></span></div><small>${d} / ${ls.length}</small></div>`; }).join('');
+  return `<div class="v67-overview"><div class="v67-big"><b>${doneSet.size}<small> / ${lessons.length}</small></b><span>tamamlanan ders</span></div><div class="v67-big"><b>${streak}</b><span>günlük seri</span></div></div>
+  <div class="card v67-levels-card"><h3 class="section-title" style="margin-top:0">Seviyelere göre</h3>${rows}</div>`;
+}
 function lessonTitle(no){ const l=(DATA.lessons||[]).find(x=>x.no===Number(no)); return l && l.title ? l.title : ''; }
 function v66Safe(fn, fallback){ try{ return fn(); }catch(e){ console.error('v66', e); return fallback; } }
 function v66LessonRow(l, state){
   const pct=v66Safe(()=>lessonMastery(l.no), null);
   const badge = state==='done' ? '<span class="v66-badge v66-done" aria-hidden="true">✓</span>' : `<span class="v66-badge ${state==='now'?'v66-now':''}" aria-hidden="true">${l.no}</span>`;
-  const sub = `${l.no}. Ders · ${l.sentences.length} cümle${pct!==null?` · %${pct}`:''}`;
+  const sub = `${l.no}. Ders · ${l.level?l.level+' · ':''}${l.sentences.length} cümle${pct!==null?` · %${pct}`:''}`;
   return `<button type="button" class="v66-row ${state==='now'?'v66-row-now':''}" onclick="navigate('lesson', ${l.no})">${badge}<span class="v66-row-text"><b>${esc(l.title||l.no+'. Ders')}</b><small>${sub}</small></span><span class="v66-chev" aria-hidden="true">›</span></button>`;
 }
 function viewStudyRoutes(){
   const lessons=DATA.lessons||[]; const doneSet=new Set(progress.lessonsDone||[]);
   const nowNo=v66Safe(()=>getTodayLessonNo(), 1);
   const pct=Math.round(doneSet.size/Math.max(1,lessons.length)*100);
-  const now=lessons.find(l=>l.no===nowNo);
-  const next=lessons.filter(l=>l.no!==nowNo && !doneSet.has(l.no));
-  const done=lessons.filter(l=>l.no!==nowNo && doneSet.has(l.no));
+  const lv=progress.lessonLevelFilter||'';
+  const pass=l=>!lv || l.level===lv;
+  const now=lessons.find(l=>l.no===nowNo && pass(l));
+  const next=lessons.filter(l=>l.no!==nowNo && !doneSet.has(l.no) && pass(l));
+  const done=lessons.filter(l=>l.no!==nowNo && doneSet.has(l.no) && pass(l));
+  const levels=['A1','A2','B1','B2'];
+  const lvChips=`<div class="v66-chips v67-levels" role="group" aria-label="Seviyeye göre süz">${['',...levels].map(x=>`<button type="button" class="pill ${x===lv?'v67-on':''}" aria-pressed="${x===lv}" onclick="v67SetLevel('${x}')">${x?`${x} · ${V67_LEVEL_INFO[x]}`:'Tümü'}</button>`).join('')}</div>`;
   return `<div class="v66-progress"><div class="v66-bar"><span style="width:${pct}%"></span></div><small>${doneSet.size} / ${lessons.length} tamamlandı</small></div>
+  ${lvChips}
   <div class="v66-chips">
     <button type="button" class="pill" onclick="openBeginnerIntro()">A1 · İlk tanışma</button>
     <button type="button" class="pill" onclick="navigate('languagehub')">Language Hub B1</button>
@@ -4369,7 +4399,7 @@ function viewStudyHome(){
   const daily = progress.dailyPlan?.date === todayStr() ? progress.dailyPlan : null;
   const firstVisit = !beginner && !daily && !progress.lessonsDone.length && !progress.placementTest;
   const homeNo = daily?.lessonNo || getTodayLessonNo();
-  let kicker = homeNo+'. Ders';
+  let kicker = homeNo+'. Ders'+(lessonLevel(homeNo)?' · '+lessonLevel(homeNo):'');
   let title = lessonTitle(homeNo) || ('Ders '+homeNo);
   let detail = 'Öğrenme, pratik ve tekrar için günlük oturum.';
   let action = daily?.completed ? "navigate('studyroutes')" : 'startDailyPlan()';
@@ -4494,11 +4524,11 @@ function render(){
   }
   else if(currentView==='studypractice'){
     crumbEl.textContent='Ares English'; titleEl.textContent='Pratik';
-    c.innerHTML = studyLinks([['Tekrar Et', "navigate('repeatcenter')"], ['Kelime Çalış', "navigate('vocabhub')"], ['Cümle Kur', "navigate('builder')"], ['Dinle ve Tekrar Et', "navigate('shadowing')"], ['Konuşma Pratiği', "location.href='./speaking.html'"], ['Test Çöz', "navigate('quizcenter')"]]);
+    c.innerHTML = viewStudyPractice();
   }
   else if(currentView==='studyprogress'){
     crumbEl.textContent='Ares English'; titleEl.textContent='İlerleme';
-    c.innerHTML = studyLinks([['Öğrenme Analizi', "navigate('learningbrain')"], ['Genel Değerlendirme', "navigate('generalassessment')"]]) + viewWeeklySummary();
+    c.innerHTML = v67OverallProgress() + studyLinks([['Öğrenme Analizi', "navigate('learningbrain')"], ['Genel Değerlendirme', "navigate('generalassessment')"]]) + '<h3 class="v66-label">BU HAFTA</h3>' + viewWeeklySummary();
   }
   else if(currentView==='dailyplan'){ crumbEl.textContent='Günlük Akış'; titleEl.textContent='▶️ Today’s Study'; c.innerHTML = viewDailyPlan(); }
   else if(currentView==='languagehub'){ crumbEl.textContent='Coursebook'; titleEl.textContent='📘 Language Hub B1'; c.innerHTML = viewLanguageHub(); }
@@ -4520,7 +4550,7 @@ function render(){
   else if(currentView==='myenglish'){ crumbEl.textContent='Smart Learning'; titleEl.textContent='❤️ My English'; c.innerHTML=viewMyEnglish(); }
   else if(currentView==='weekly'){ crumbEl.textContent='Genel Bakış'; titleEl.textContent='Bu Hafta'; c.innerHTML = viewWeeklySummary(); }
   else if(currentView==='trips'){ crumbEl.textContent='Seyahat'; titleEl.textContent='✈️ My Trips'; c.innerHTML = viewTrips(); }
-  else if(currentView==='lesson'){ const l = DATA.lessons.find(x=>x.no===currentLesson); crumbEl.textContent=currentLesson+'. Ders'; titleEl.textContent = lessonTitle(currentLesson) || (currentLesson+'. Ders'); c.innerHTML = viewLesson(l); scrollToHighlightedSentence(); }
+  else if(currentView==='lesson'){ const l = DATA.lessons.find(x=>x.no===currentLesson); crumbEl.textContent=currentLesson+'. Ders'+(lessonLevel(currentLesson)?' · '+lessonLevel(currentLesson):''); titleEl.textContent = lessonTitle(currentLesson) || (currentLesson+'. Ders'); c.innerHTML = viewLesson(l); scrollToHighlightedSentence(); }
   else if(currentView==='tenses'){ crumbEl.textContent='Gramer'; titleEl.textContent='Tenses (Zamanlar)'; c.innerHTML = viewTenses(); }
   else if(currentView==='prefixsuffix'){ crumbEl.textContent='Gramer'; titleEl.textContent='Prefix / Suffix'; c.innerHTML = viewPrefixSuffix(); }
   else if(currentView==='aciklamalar'){ crumbEl.textContent='Gramer'; titleEl.textContent='Açıklamalar'; c.innerHTML = viewAciklamalar(); }
@@ -4731,7 +4761,7 @@ function viewWeeklySummary(){
   days.forEach(d=>{ const s=progress.dailyStats[d]; if(s){ totalCorrect+=s.correct; totalCount+=s.total; } });
   const acc = totalCount ? Math.round(100*totalCorrect/totalCount) : 0;
   let html = `<div class="stat-grid">
-    <div class="stat"><div class="num">${lessonsThisWeek.length}</div><div class="label">Tamamlanan Ders</div></div>
+    <div class="stat"><div class="num">${lessonsThisWeek.length}</div><div class="label">Bu hafta biten ders</div></div>
     <div class="stat"><div class="num">${wordsThisWeek.length}</div><div class="label">Yeni Öğrenilen Kelime</div></div>
     <div class="stat"><div class="num">${totalCount}</div><div class="label">Çözülen Soru</div></div>
     <div class="stat"><div class="num">${acc}%</div><div class="label">Bu Hafta Başarı</div></div>
