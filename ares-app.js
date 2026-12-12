@@ -4324,6 +4324,41 @@ viewRepeatCenter = function(){
  return base+`<div class="card" style="border-left:4px solid var(--leaf);margin-top:16px"><div class="hint" style="font-weight:900;letter-spacing:.08em">LANGUAGE HUB TRANSFER QUEUE</div><h3 style="margin:5px 0">📘 → 🧠 → 🎙️ Active Review</h3><p class="hint">Language Hub’daki kişisel cümlelerin ve yanlışların burada konuşmaya taşınır. <b>${due.length}</b> due · <b>${active.length}</b> active.</p>${rows||empty}</div>`;
 };
 
+// v66: ders başlıkları, yeni ana ekran ve ders listesi
+function lessonTitle(no){ const l=(DATA.lessons||[]).find(x=>x.no===Number(no)); return l && l.title ? l.title : ''; }
+function v66Safe(fn, fallback){ try{ return fn(); }catch(e){ console.error('v66', e); return fallback; } }
+function v66LessonRow(l, state){
+  const pct=v66Safe(()=>lessonMastery(l.no), null);
+  const badge = state==='done' ? '<span class="v66-badge v66-done" aria-hidden="true">✓</span>' : `<span class="v66-badge ${state==='now'?'v66-now':''}" aria-hidden="true">${l.no}</span>`;
+  const sub = `${l.no}. Ders · ${l.sentences.length} cümle${pct!==null?` · %${pct}`:''}`;
+  return `<button type="button" class="v66-row ${state==='now'?'v66-row-now':''}" onclick="navigate('lesson', ${l.no})">${badge}<span class="v66-row-text"><b>${esc(l.title||l.no+'. Ders')}</b><small>${sub}</small></span><span class="v66-chev" aria-hidden="true">›</span></button>`;
+}
+function viewStudyRoutes(){
+  const lessons=DATA.lessons||[]; const doneSet=new Set(progress.lessonsDone||[]);
+  const nowNo=v66Safe(()=>getTodayLessonNo(), 1);
+  const pct=Math.round(doneSet.size/Math.max(1,lessons.length)*100);
+  const now=lessons.find(l=>l.no===nowNo);
+  const next=lessons.filter(l=>l.no!==nowNo && !doneSet.has(l.no));
+  const done=lessons.filter(l=>l.no!==nowNo && doneSet.has(l.no));
+  return `<div class="v66-progress"><div class="v66-bar"><span style="width:${pct}%"></span></div><small>${doneSet.size} / ${lessons.length} tamamlandı</small></div>
+  <div class="v66-chips">
+    <button type="button" class="pill" onclick="openBeginnerIntro()">A1 · İlk tanışma</button>
+    <button type="button" class="pill" onclick="navigate('languagehub')">Language Hub B1</button>
+    <button type="button" class="pill" onclick="navigate('placementtest')">Seviyemi Bul</button>
+  </div>
+  ${now?`<h3 class="v66-label">DEVAM EDEN</h3><div class="v66-list">${v66LessonRow(now,'now')}</div>`:''}
+  ${next.length?`<h3 class="v66-label">SIRADAKİLER</h3><div class="v66-list">${next.map(l=>v66LessonRow(l,'next')).join('')}</div>`:''}
+  ${done.length?`<h3 class="v66-label">TAMAMLANANLAR</h3><div class="v66-list">${done.map(l=>v66LessonRow(l,'done')).join('')}</div>`:''}`;
+}
+function v66HomeCards(){
+  const due=v66Safe(()=>getDueWords().length, 0);
+  const mistakes=v66Safe(()=>progress.mistakes.length, 0);
+  const reviewText = (due||mistakes) ? `${due} kelime ve ${mistakes} hata seni bekliyor` : 'Şu an bekleyen tekrar yok';
+  return `<div class="v66-cards">
+    <a class="v66-card" href="./speaking.html"><span class="v66-icon v66-icon-teal" aria-hidden="true">🎤</span><b>Bugün 5 dk konuş</b><small>Yapay zekâyla kısa bir sohbet</small></a>
+    <button type="button" class="v66-card" onclick="navigate('repeatcenter')"><span class="v66-icon v66-icon-amber" aria-hidden="true">🔄</span><b>Tekrar</b><small>${reviewText}</small></button>
+  </div>`;
+}
 function studyLinks(items){
   return '<div class="study-links">'+items.map(([label, action]) =>
     `<button type="button" class="pill" onclick="${action}">${label}</button>`).join('')+'</div>';
@@ -4333,12 +4368,14 @@ function viewStudyHome(){
   const beginner = progress.beginnerIntro;
   const daily = progress.dailyPlan?.date === todayStr() ? progress.dailyPlan : null;
   const firstVisit = !beginner && !daily && !progress.lessonsDone.length && !progress.placementTest;
-  let title = 'Ders '+(daily?.lessonNo || getTodayLessonNo());
+  const homeNo = daily?.lessonNo || getTodayLessonNo();
+  let kicker = homeNo+'. Ders';
+  let title = lessonTitle(homeNo) || ('Ders '+homeNo);
   let detail = 'Öğrenme, pratik ve tekrar için günlük oturum.';
   let action = daily?.completed ? "navigate('studyroutes')" : 'startDailyPlan()';
   let button = daily?.completed ? 'Derslere Göz At' : daily ? 'Kaldığım Yerden Devam Et' : 'Bugünkü Çalışmaya Başla';
   if(firstVisit || (beginner && !beginner.completed)){
-    title = 'A1 · İlk tanışma';
+    title = 'A1 · İlk tanışma'; kicker = 'Başlangıç';
     detail = 'Yaklaşık 12 dakika · Dinle → Uygula → Kendin söyle';
     action = 'openBeginnerIntro()';
     button = beginner ? 'Kaldığım Yerden Devam Et' : 'Sıfırdan Başla';
@@ -4346,12 +4383,17 @@ function viewStudyHome(){
     detail = daily.completed ? 'Bugünkü oturumu tamamladın.' :
       `Adım ${Math.max(1,daily.step || 1)} / 8 · ${dpStepLabels()[Math.max(0,(daily.step || 1)-1)] || 'Oturum özeti'}`;
   }
-  return `<section class="study-hero">
+  const streak = Number(v66Safe(()=>computeStreak(), 0))||0;
+  const doneN = (progress.lessonsDone||[]).length, totalN=(DATA.lessons||[]).length||42;
+  const showProgress = !(firstVisit || (beginner && !beginner.completed));
+  return `${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}<section class="study-hero">
     <p class="study-kicker">Bugünkü çalışma</p>
+    <p class="v66-hero-kicker">${esc(kicker)}</p>
     <h2>${esc(title)}</h2><p>${esc(detail)}</p>
+    ${showProgress?`<div class="v66-hero-progress"><div class="v66-bar v66-bar-light"><span style="width:${Math.round(doneN/totalN*100)}%"></span></div><small>${doneN} / ${totalN}</small></div>`:''}
     <button type="button" class="pill study-primary" onclick="${action}">${button}</button>
     ${firstVisit ? '<button type="button" class="pill study-secondary" onclick="navigate(\'placementtest\')">Seviyemi Bul</button>' : ''}
-  </section>`;
+  </section>${showProgress?v66HomeCards():''}`;
 }
 
 function openBeginnerIntro(){
@@ -4448,7 +4490,7 @@ function render(){
   else if(currentView==='beginnerintro'){ crumbEl.textContent='A1'; titleEl.textContent='İlk tanışma'; c.innerHTML = viewBeginnerIntro(); }
   else if(currentView==='studyroutes'){
     crumbEl.textContent='Ares English'; titleEl.textContent='Dersler';
-    c.innerHTML = studyLinks([['A1 · İlk tanışma', 'openBeginnerIntro()'], ['42 Core Lessons · Devam Et', "navigate('lesson', "+getTodayLessonNo()+")"], ['Language Hub B1', "navigate('languagehub')"], ['Seviyemi Bul', "navigate('placementtest')"]]);
+    c.innerHTML = viewStudyRoutes();
   }
   else if(currentView==='studypractice'){
     crumbEl.textContent='Ares English'; titleEl.textContent='Pratik';
@@ -4478,7 +4520,7 @@ function render(){
   else if(currentView==='myenglish'){ crumbEl.textContent='Smart Learning'; titleEl.textContent='❤️ My English'; c.innerHTML=viewMyEnglish(); }
   else if(currentView==='weekly'){ crumbEl.textContent='Genel Bakış'; titleEl.textContent='Bu Hafta'; c.innerHTML = viewWeeklySummary(); }
   else if(currentView==='trips'){ crumbEl.textContent='Seyahat'; titleEl.textContent='✈️ My Trips'; c.innerHTML = viewTrips(); }
-  else if(currentView==='lesson'){ const l = DATA.lessons.find(x=>x.no===currentLesson); crumbEl.textContent='Ders'; titleEl.textContent = currentLesson+'. Ders'; c.innerHTML = viewLesson(l); scrollToHighlightedSentence(); }
+  else if(currentView==='lesson'){ const l = DATA.lessons.find(x=>x.no===currentLesson); crumbEl.textContent=currentLesson+'. Ders'; titleEl.textContent = lessonTitle(currentLesson) || (currentLesson+'. Ders'); c.innerHTML = viewLesson(l); scrollToHighlightedSentence(); }
   else if(currentView==='tenses'){ crumbEl.textContent='Gramer'; titleEl.textContent='Tenses (Zamanlar)'; c.innerHTML = viewTenses(); }
   else if(currentView==='prefixsuffix'){ crumbEl.textContent='Gramer'; titleEl.textContent='Prefix / Suffix'; c.innerHTML = viewPrefixSuffix(); }
   else if(currentView==='aciklamalar'){ crumbEl.textContent='Gramer'; titleEl.textContent='Açıklamalar'; c.innerHTML = viewAciklamalar(); }
@@ -4953,28 +4995,31 @@ function viewLesson(l){
   const done = isDone(l.no);
   const fav = isFavorite(l.no);
   const pct = lessonMastery(l.no);
-  let html = `<div class="lesson-header">
+  let html = `<div class="lesson-header v66-lesson-header">
     <div class="btns">
-      <button class="fav-star" title="Favorilere ekle/çıkar" onclick="toggleFavorite(${l.no})">${fav?'★':'☆'}</button>
-      <button class="pill" onclick="navigate('lesson', ${Math.max(1,l.no-1)})" ${l.no===1?'disabled':''}>‹ Önceki</button>
-      <button class="pill" onclick="navigate('lesson', ${Math.min(DATA.lessons.length,l.no+1)})" ${l.no===DATA.lessons.length?'disabled':''}>Sonraki ›</button>
+      <button class="pill" onclick="navigate('lesson', ${Math.max(1,l.no-1)})" ${l.no===1?'disabled':''} aria-label="Önceki ders">‹ Önceki</button>
+      <button class="pill" onclick="navigate('lesson', ${Math.min(DATA.lessons.length,l.no+1)})" ${l.no===DATA.lessons.length?'disabled':''} aria-label="Sonraki ders">Sonraki ›</button>
+      <button class="pill" aria-pressed="false" onclick="toggleBlur(); this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')==='true'?'false':'true'); this.textContent=this.getAttribute('aria-pressed')==='true'?'👁 Türkçeyi göster':'👁 Türkçeyi gizle'">👁 Türkçeyi gizle</button>
       ${pct!==null?`<span class="badge">Başarı: ${pct}%</span>`:''}
-    </div>
-    <div class="btns">
-      <button class="pill" onclick="toggleBlur()">Türkçeyi Gizle / Göster</button>
-      <button class="pill" onclick="toggleBlurEn()">İngilizceyi Gizle / Göster</button>
-      <button class="pill" onclick="window.print()">🖨️ Yazdır / PDF</button>
-      <button class="pill ${done?'done':''}" onclick="toggleDone(${l.no}); navigate('lesson', ${l.no});">${done?'✓ Tamamlandı':'✓ Dersi Tamamla'}</button>
-      <button class="pill primary" onclick="navigate('lessontest', ${l.no})">📝 Ders Testi</button>
-      <button class="pill primary" onclick="navigate('dashboard')">Ana Sayfaya Dön</button>
+      ${done?'<span class="badge" style="background:var(--leaf);color:#fff">✓ Tamamlandı</span>':''}
+      <details class="v66-more">
+        <summary class="pill" aria-label="Diğer seçenekler">⋯</summary>
+        <div class="v66-more-menu" role="menu">
+          <button type="button" role="menuitem" onclick="toggleFavorite(${l.no})">${fav?'★ Favorilerden çıkar':'☆ Favorilere ekle'}</button>
+          <button type="button" role="menuitem" onclick="toggleBlurEn()">İngilizceyi gizle / göster</button>
+          <button type="button" role="menuitem" onclick="toggleDone(${l.no}); navigate('lesson', ${l.no});">${done?'Tamamlanmadı olarak işaretle':'✓ Dersi tamamla'}</button>
+          <button type="button" role="menuitem" onclick="navigate('lessontest', ${l.no})">📝 Ders testi</button>
+          <button type="button" role="menuitem" onclick="window.print()">🖨️ Yazdır / PDF</button>
+        </div>
+      </details>
     </div>
   </div>
-  <div class="card">
+  <div class="card" id="lesson-study-material">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
         <h3 class="section-title" style="margin:0 0 12px 0;">Cümleler (${l.sentences.length})</h3>
         <button class="pill" style="margin-bottom:12px;" onclick="addLessonSentence(${l.no})">➕ Cümle Ekle</button>
       </div>
-      <table class="data"><thead><tr><th class="idx">#</th><th>İngilizce</th><th>Türkçe</th><th></th></tr></thead><tbody>`;
+      <table class="data v66-sent"><thead><tr><th class="idx">#</th><th>İngilizce</th><th>Türkçe</th><th></th></tr></thead><tbody>`;
   l.sentences.forEach((s,i)=>{
     html += `<tr id="sent-${l.no}-${i}"><td class="idx">${i+1}</td><td class="en blurtarget-en" onclick="this.classList.toggle('blurred')">${spk(s[0])}${esc(s[0])}</td><td class="tr blurtarget" onclick="this.classList.toggle('blurred')">${esc(s[1])}</td><td style="white-space:nowrap;"><button class="spk zor-btn ${isCustomZor(s[0])?'active':''}" title="Zor cümle olarak işaretle" onclick="toggleCustomZor('${escJs(s[0])}','${escJs(s[1])}', this)">⭐</button><button class="spk" title="Cümleyi düzenle" onclick="editSentence(${l.no}, ${i})">✏️</button><button class="spk" title="Cümleyi sil" onclick="deleteLessonSentence(${l.no}, ${i})">🗑️</button></td></tr>`;
   });
@@ -9531,7 +9576,13 @@ function doSearch(q){
 }
 
 // ---------- kapatma ----------
+function updateTabbar(){
+  const map={dashboard:'dashboard',studyroutes:'studyroutes',lesson:'studyroutes',lessontest:'studyroutes',beginnerintro:'studyroutes',placementtest:'studyroutes',studypractice:'studypractice',repeatcenter:'studypractice',vocabhub:'studypractice',flashcards:'studypractice',quizcenter:'studypractice',dictation:'studypractice',builder:'studypractice',shadowing:'studypractice',fastenglish:'studypractice',errorclinic:'studypractice',studyprogress:'studyprogress',learningbrain:'studyprogress',generalassessment:'studyprogress'};
+  let key=map[currentView]; if(!key && /^languagehub/.test(currentView||'')) key='studyroutes';
+  document.querySelectorAll('#ares-tabbar [data-tab]').forEach(b=>{ const on=b.dataset.tab===key; b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+}
 function updateTopActionButton(){
+  try{ updateTabbar(); }catch(e){}
   const back = document.getElementById('app-back-btn');
   if(back) back.hidden = appBackStack.length === 0;
   const btn=document.getElementById('close-app-btn');
