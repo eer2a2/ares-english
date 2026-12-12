@@ -184,6 +184,25 @@
 body.dark #main{background-image:none !important;background-color:transparent !important}
 body.dark .v66-card,body.dark .v66-row,body.dark .v67-big,body.dark .v68-tab:not(.is-on){background:#232c39;border-color:#334055;color:#EDE7DA}
 body.dark .v66-card small,body.dark .v66-row-text small{color:#B7BFCC}
+.v71-overlay{position:fixed;inset:0;z-index:200;background:rgba(19,35,58,.45);display:flex;align-items:center;justify-content:center;padding:20px;animation:v71fade .2s ease}
+.v71-card{width:min(420px,100%);background:var(--card,#fff);color:var(--ink,#13233A);border-radius:24px;padding:28px 24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:v71pop .35s cubic-bezier(.2,1.4,.4,1)}
+body.dark .v71-card{background:#1f2834;color:#EDE7DA}
+.v71-emoji{font-size:56px;line-height:1;margin-bottom:10px}
+.v71-big .v71-emoji{font-size:72px}
+.v71-card h2{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.25}
+.v71-card p{margin:0 0 14px;color:var(--ink-soft,#5B6472);line-height:1.45}
+body.dark .v71-card p{color:#B7BFCC}
+.v71-stats{display:flex;justify-content:center;gap:12px;margin:0 0 16px}
+.v71-stats div{display:flex;flex-direction:column;padding:10px 14px;border-radius:14px;background:#E4F1EF;min-width:90px}
+body.dark .v71-stats div{background:#233a3a}
+.v71-stats b{font-size:20px;color:#17605F}.v71-stats span{font-size:12px;color:var(--ink-soft,#5B6472)}
+.v71-actions{display:flex;flex-direction:column;gap:8px}
+.v71-actions .pill{min-height:46px;justify-content:center}
+.v71-confetti{position:fixed;inset:0;z-index:210;pointer-events:none}
+@keyframes v71pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes v71fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.v71-overlay,.v71-card{animation:none}}
+.v72-speak-card{padding:14px 18px;border-left:3px solid #F2A93B;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .v69-offline-note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));z-index:90;background:#13233A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw}
 .v69-chiprow{display:flex;flex-wrap:wrap;gap:8px}.v69-level{border:0;cursor:pointer;background:#E4F1EF !important;color:#0E4544 !important;font:inherit;font-weight:700}
 .v68-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin-bottom:4px;-webkit-overflow-scrolling:touch}
@@ -421,7 +440,7 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
 .lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
 .lh-station td:last-child{color:#ffdc8c;font-weight:700}
 </style>
-<script src="./ares-app.js?v=20261212-v69"></script>
+<script src="./ares-app.js?v=20261212-v72"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';
@@ -1216,7 +1235,7 @@ const _guidedViewLessonTest=viewLessonTest;
 viewLessonTest=function(lessonNo){
  const l=DATA.lessons.find(x=>x.no===lessonNo);if(!l)return '<div class="card">Ders bulunamadı.</div>';
  if(lessonTestState.lesson===lessonNo&&lessonTestState.questions.length&&lessonTestState.index>=lessonTestState.questions.length){
-   const total=lessonTestState.questions.length,pct=total?Math.round(100*lessonTestState.correct/total):0;const f=flowState(lessonNo);f.test=true;if(!isDone(lessonNo)){progress.lessonsDone.push(lessonNo);progress.lessonDoneDates[lessonNo]=todayStr()}saveProgress(progress);renderLessonList();
+   const total=lessonTestState.questions.length,pct=total?Math.round(100*lessonTestState.correct/total):0;const f=flowState(lessonNo);f.test=true;const __wasDone=isDone(lessonNo);if(!__wasDone){progress.lessonsDone.push(lessonNo);progress.lessonDoneDates[lessonNo]=todayStr()}saveProgress(progress);renderLessonList();if(!lessonTestState._v71){lessonTestState._v71=true;setTimeout(()=>{try{if(!__wasDone)v71LessonCompleted(lessonNo,pct);else if(pct>=80)aresCelebrate({emoji:'⭐',title:'Test bitti: %'+pct+' başarı!',message:'Bu dersi gerçekten oturttun.'});}catch(e){}},250);}
    return `<div class="quiz-box card"><h3 class="section-title" style="margin-top:0">Test Bitti 🎉</h3><div class="score-row"><div class="score-item"><b>${lessonTestState.correct}</b>Doğru</div><div class="score-item"><b>${total}</b>Toplam</div><div class="score-item"><b>${pct}%</b>Başarı</div></div><div class="lesson-complete-note"><b>✓ ${lessonNo}. ders tamamlandı.</b><br>Yanlışların varsa Yanlış Havuzu'nda tekrar çalışabilirsin.</div><div class="btns" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="pill primary" onclick="restartLessonTest(${lessonNo})">Yeni Test</button><button class="pill" onclick="navigate('mistakes')">Yanlış Havuzu</button><button class="pill" onclick="navigate('lesson',${lessonNo})">Derse Dön</button></div></div>`;
  }
  return _guidedViewLessonTest(lessonNo);
