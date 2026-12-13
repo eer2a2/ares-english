@@ -4508,7 +4508,7 @@ function viewStudyHome(){
   const showProgress = !(firstVisit || (beginner && !beginner.completed));
   const pt=progress.placementTest;
   const lvChip = pt && pt.cefr ? `<button type="button" class="v66-streak v69-level" onclick="navigate('placementtest')">🎯 Seviyen: ${esc(pt.cefr)}</button>` : '';
-  return `${v74TalkCard()}${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="study-hero">
+  return `${v74TalkCard()}${window.aresReminderCard?window.aresReminderCard():''}${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="study-hero">
     <p class="study-kicker">Bugünkü çalışma</p>
     <p class="v66-hero-kicker">${esc(kicker)}</p>
     <h2>${esc(title)}</h2><p>${esc(detail)}</p>
