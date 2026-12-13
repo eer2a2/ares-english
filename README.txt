@@ -1,3 +1,8 @@
+ARES ENGLISH v74.2 — BUGÜNKÜ KONUŞMA MİKROFON (2026-12-13)
+- iPhone: ses tanıma nesnesi bir kez oluşturulup her cümlede yeniden kullanılıyor; dinleme dokunduğun anda (beklemeden)
+  başlıyor. Çalışırken başka cümlenin mikrofonuna basılırsa eski dinleme bitince yenisi başlıyor.
+- Bölüm başlığında sürüm etiketi (v74.2); ana ekran kartı önbelleği atlamak için ?v=74-2 ile açılıyor.
+
 ARES ENGLISH v74.1 — BUGÜNKÜ KONUŞMA MİKROFON DÜZELTMESİ (2026-12-13)
 - HATA: iPhone'da ilk cümleden sonra mikrofon "Dinliyorum"da takılıyor, söylenen yazıya dökülmüyor, Kontrol tepki vermiyordu.
   Sebep: önceki ses tanıma tam kapanmadan yenisi başlatılıyordu; iOS Safari bu durumda yeni tanımayı askıda bırakıyor.
