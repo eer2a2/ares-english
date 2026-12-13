@@ -1,3 +1,14 @@
+ARES ENGLISH v76 — GÜNLÜK ÇALIŞMA HATIRLATMASI (2026-12-13)
+- Menü › 🔔 Günlük hatırlatma ve ana ekrandaki "Her gün hatırlatayım mı?" kartı: saat seçilir, Web Push açılır.
+  iPhone'da uygulama ana ekrana eklenip oradan açılmalı (iOS 16.4+). Yönetici bildirimleriyle aynı service worker
+  ve VAPID anahtarı kullanılır; push etiketi ayrı (ares-daily-reminder), tıklayınca Bugünkü Konuşma açılır.
+- O gün çalışıldıysa bildirim gelmez: sahne bitince ya da ana uygulamada ilerleme değişince sunucuya bildirilir.
+  Bildirim metninde sıradaki sahnenin adı geçer.
+- Sunucu (supabase/): study_reminders tablosu, ares_reminder_save / ares_reminder_ping fonksiyonları,
+  daily-reminder Edge Function'ı (verify_jwt kapalı, VAPID_PRIVATE_KEY gizli değeri gerekir) ve
+  her 10 dakikada bir çalışan pg_cron görevi. Sunucu kurulmadan uygulama "henüz kurulmadı" der.
+- Sunucusuz yedek: aynı pencereden günlük tekrar eden, alarmlı takvim etkinliği (.ics) eklenebilir.
+
 ARES ENGLISH v75 — 12 SAHNE, DOĞAL SES, CANLI SERBEST KONUŞMA (2026-12-13)
 - 12 sahne (assets/sahneler.js): Kafe, Yol sorma, Mağaza, Market, Restoran, Otel, Tanışma, Eczane, Tren,
   Havalimanında bagaj, Pasaport kontrolü, Dil okulunda ilk gün. Her birinde diyalog (Türkçesiyle), 5 kalıp,
