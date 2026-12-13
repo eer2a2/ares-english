@@ -1,3 +1,21 @@
+ARES ENGLISH v74 — BUGÜNKÜ KONUŞMA (2026-12-13)
+- 🎬 Bugünkü Konuşma (speaking.html → ilk sekme, ?view=sahne): bir sahne dört adımda ilerler.
+  1 Dinle: kısa diyalog, her satırın Türkçesiyle; satıra dokununca tekrar okunur, "Hepsini dinle" sırayla okur.
+  2 Kalıplar: sahnenin 5 kalıbı; dinle → sesli söyle → kontrol (6 kelimeye kadar tam eşleşme gerekir).
+  3 Yardımlı konuş: barista konuşur, görev Türkçe yazılı. İpucu düğmesi önce cümlenin başını, sonra tamamını verir.
+    "🇹🇷 Türkçe söyle": ne demek istediğini Türkçe söylersin, Gemini İngilizcesini verir (anahtar yoksa hedef cümle gösterilir).
+    İki yanlış denemeden sonra cümlenin tamamı açılır ve "Bu sefer geç" çıkar.
+  4 Serbest konuş: ipuçları kapalı. API anahtarı varsa barista Gemini ile gerçekten konuşur ve araya bir sürpriz koyar
+    (yulaf sütü bitmiş, kart makinesi bozuk…). Anahtar yoksa sürprizli ikinci bir senaryo ipucusuz oynanır.
+  Sonuç: en fazla 3 düzeltme (Gemini değerlendirmesi + zorlanılan cümleler), her birini bir kez sesli söyleme.
+- Ertesi gün: düzeltmeler "Isınma" adımı olarak sahneden önce gelir; bir cümle iki kez doğru söylenince listeden düşer
+  (ares_sahne_v1). Düzeltmeler ayrıca ares_v36 köprüsüyle ana uygulamanın Tekrar listesine aktarılır.
+- Sahneyi bir kez yapınca sonraki seferlerde doğrudan 3. adımdan başlanır; "Baştan, dinleyerek" ile ilk adımlara dönülebilir.
+- Ana ekranın en üstünde "🎬 Bugünkü konuşma · 10 dk" kartı; bekleyen ısınma cümlesi varsa onu söyler.
+  Eski "Bugün 5 dk konuş" kartı "Serbest sohbet" oldu ve Canlı Sohbet'i açar.
+- İlk sürümde tek sahne var: ☕ Kafede sipariş. Yeni sahne eklemek için speaking.html içindeki SCENES nesnesine
+  aynı yapıda bir kayıt ekleyip SCENE_ORDER'a yazmak yeterli.
+
 ARES ENGLISH v73 — CANLI SOHBET VE TELAFFUZ RAPORU (2026-12-12)
 - 🎙️ Canlı Sohbet (speaking.html → Canlı Sohbet): Gemini Live API ile gerçek zamanlı sesli sohbet. Konuşursun, Ares sesli
   cevap verir, sözünü kesebilirsin. Konu seçimi (serbest, günlük, iş, seyahat, restoran/otel/doktor/iş görüşmesi rolleri),
