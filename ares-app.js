@@ -4478,9 +4478,10 @@ function v74TalkCard(){
   let st={}; try{ st=JSON.parse(localStorage.getItem('ares_sahne_v1')||'{}')||{}; }catch(e){}
   const d=new Date(), t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const due=(Array.isArray(st.review)?st.review:[]).filter(r=>r&&r.date<t&&(r.ok||0)<2).length;
+  const nx=st.next&&st.next.title?st.next:{icon:'☕',title:'Kafede sipariş'};
   const doneToday=st.last===t;
-  const sub=doneToday?'✓ Bugün konuştun · istersen bir tur daha':due?`☕ Kafede sipariş · önce dünden ${Math.min(3,due)} cümle`:'☕ Kafede sipariş · dinle, öğren, konuş';
-  return `<a class="v74-talk" href="./speaking.html?view=sahne&v=74-3"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma · 10 dk</b><small>${sub}</small></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
+  const sub=doneToday?`✓ Bugün konuştun · sıradaki: ${nx.icon} ${nx.title}`:due?`${nx.icon} ${nx.title} · önce ${Math.min(3,due)} ısınma cümlesi`:`${nx.icon} ${nx.title} · dinle, öğren, konuş`;
+  return `<a class="v74-talk" href="./speaking.html?view=sahne&v=75"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma · 10 dk</b><small>${esc(sub)}</small></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
 }
 
 function viewStudyHome(){

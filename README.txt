@@ -1,3 +1,22 @@
+ARES ENGLISH v75 — 12 SAHNE, DOĞAL SES, CANLI SERBEST KONUŞMA (2026-12-13)
+- 12 sahne (assets/sahneler.js): Kafe, Yol sorma, Mağaza, Market, Restoran, Otel, Tanışma, Eczane, Tren,
+  Havalimanında bagaj, Pasaport kontrolü, Dil okulunda ilk gün. Her birinde diyalog (Türkçesiyle), 5 kalıp,
+  5 yardımlı ve 5 ipucusuz tur, serbest konuşma için 4 sürpriz, karşı tarafın rolü ve Gemini sesi.
+- Günün sahnesi sırayla döner (hiç yapılmamış ilk sahne, sonra en uzun süredir yapılmayan); ana ekranda
+  "Başka bir sahne seç" ile istenen sahne açılır. speaking.html?view=sahne&scene=hotel doğrudan açar.
+  Ana ekran kartı sıradaki sahneyi gösterir.
+- Doğal ses: karşı tarafın replikleri Gemini TTS (gemini-3.1-flash-tts-preview, yedek gemini-2.5-flash-preview-tts)
+  ile okunur ve Cache Storage'da (ares-tts-v1) saklanır; ikinci seferde anında çalar. Sahne açılınca karşı tarafın
+  replikleri arka planda indirilir. Anahtar yoksa, istek 4,5 sn'den uzun sürerse ya da kota dolarsa (10 dk ara)
+  cihazın en iyi İngilizce sesi seçilir (Premium/Enhanced/Siri/Google sesleri önce, eğlence sesleri hariç).
+- 4. adım (Serbest) anahtar varsa Gemini Live ile gerçek zamanlı: karşı taraf sahnenin sesiyle anında konuşur,
+  sözü kesilebilir, sürpriz ekler; konuşma yazıya dökülür; vedalaşınca "Düzeltmeleri gör" çıkar (en fazla 7 dk).
+  Canlı bağlantı kurulamazsa yazılı moda geçer (hafif model önce, daha hızlı).
+- Canlı sohbetten sonra mikrofon "kaydet → Gemini yazıya döker" yöntemiyle çalışır (iPhone'da ses tanıma
+  yeniden açılamadığı için). Susunca kendiliğinden durur.
+- Eşleştirmede rakamlar yazıya çevrilir ("43" = "forty three"); anahtar kelimelerde "a|b" alternatifi desteklenir.
+- Değerlendirme, ipucu ve çeviri istemleri sahneye göre; mikrofon teşhis notu kaldırıldı.
+
 ARES ENGLISH v74.3 — BUGÜNKÜ KONUŞMA MİKROFON (2026-12-13)
 - iPhone Safari'de ses tanıma oturumu bir kez bittikten sonra yeni oturum başlıyor ama hiç sonuç göndermiyor.
   Artık İngilizce için tek, sürekli bir oturum açılıyor ve sahne boyunca açık kalıyor; "Söyle" yalnızca hangi kutuya
