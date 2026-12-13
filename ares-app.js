@@ -4480,7 +4480,7 @@ function v74TalkCard(){
   const due=(Array.isArray(st.review)?st.review:[]).filter(r=>r&&r.date<t&&(r.ok||0)<2).length;
   const doneToday=st.last===t;
   const sub=doneToday?'✓ Bugün konuştun · istersen bir tur daha':due?`☕ Kafede sipariş · önce dünden ${Math.min(3,due)} cümle`:'☕ Kafede sipariş · dinle, öğren, konuş';
-  return `<a class="v74-talk" href="./speaking.html?view=sahne&v=74-2"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma · 10 dk</b><small>${sub}</small></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
+  return `<a class="v74-talk" href="./speaking.html?view=sahne&v=74-3"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma · 10 dk</b><small>${sub}</small></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
 }
 
 function viewStudyHome(){

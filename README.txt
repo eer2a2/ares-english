@@ -1,3 +1,10 @@
+ARES ENGLISH v74.3 — BUGÜNKÜ KONUŞMA MİKROFON (2026-12-13)
+- iPhone Safari'de ses tanıma oturumu bir kez bittikten sonra yeni oturum başlıyor ama hiç sonuç göndermiyor.
+  Artık İngilizce için tek, sürekli bir oturum açılıyor ve sahne boyunca açık kalıyor; "Söyle" yalnızca hangi kutuya
+  yazılacağını seçiyor. Susunca cümle kapanıyor ve kontrol ediliyor. Hedef yokken gelen sesler (hoparlör) yok sayılıyor.
+- Oturum, sahne ana ekranına dönünce, başka sekmeye geçince ve sayfadan çıkınca kapanıyor.
+- Durum satırında küçük gri bir olay listesi var (başladı · ses · sonuç · bitti / hata) — sorun olursa ekran görüntüsünden teşhis için.
+
 ARES ENGLISH v74.2 — BUGÜNKÜ KONUŞMA MİKROFON (2026-12-13)
 - iPhone: ses tanıma nesnesi bir kez oluşturulup her cümlede yeniden kullanılıyor; dinleme dokunduğun anda (beklemeden)
   başlıyor. Çalışırken başka cümlenin mikrofonuna basılırsa eski dinleme bitince yenisi başlıyor.
