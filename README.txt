@@ -1,3 +1,11 @@
+ARES ENGLISH v74.1 — BUGÜNKÜ KONUŞMA MİKROFON DÜZELTMESİ (2026-12-13)
+- HATA: iPhone'da ilk cümleden sonra mikrofon "Dinliyorum"da takılıyor, söylenen yazıya dökülmüyor, Kontrol tepki vermiyordu.
+  Sebep: önceki ses tanıma tam kapanmadan yenisi başlatılıyordu; iOS Safari bu durumda yeni tanımayı askıda bırakıyor.
+- Bugünkü Konuşma artık kendi mikrofonunu kullanıyor: önce eskisini kapatıp bitmesini bekliyor, sonra başlatıyor.
+  Konuşman bitince kendiliğinden duruyor ve söylediğini otomatik kontrol ediyor (serbest sohbette Gönder'e sen basarsın).
+  Mikrofon 4 sn içinde başlamazsa "Tekrar dokun" diyor; dinlerken düğmeye tekrar basmak dinlemeyi bitiriyor.
+- Mikrofon izni yoksa iPhone için nereden açılacağı yazıyor.
+
 ARES ENGLISH v74 — BUGÜNKÜ KONUŞMA (2026-12-13)
 - 🎬 Bugünkü Konuşma (speaking.html → ilk sekme, ?view=sahne): bir sahne dört adımda ilerler.
   1 Dinle: kısa diyalog, her satırın Türkçesiyle; satıra dokununca tekrar okunur, "Hepsini dinle" sırayla okur.
