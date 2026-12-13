@@ -29,7 +29,7 @@
 <a class="navlink" href="./sentence-builder.html">🧩 Bağlaçla Cümle Kur</a><button class="active" data-view="sahne">🎬 Bugünkü Konuşma</button><button data-view="mission">🎯 Bugünkü Görev</button><button data-view="coach">🎤 Konuşma Koçu</button><button data-view="live">🎙️ Canlı Sohbet</button><button data-view="pron">🗣️ Telaffuz</button><button data-view="quick">⚡ Hızlı Cevap</button><button data-view="role">🎭 Senaryolar</button><button data-view="languagehub">📘 Language Hub Konuşma</button><button data-view="friends" id="friendsNavButton" style="display:none">👥 Arkadaşlarımla Konuş</button><button data-view="abroad" class="v72-hidden-nav" aria-hidden="true" tabindex="-1">🌍 Yurt Dışı</button><button data-view="surprise">🎲 Sürpriz Soru</button><button data-view="mistakes">🧠 Hatalarım</button><button data-view="progress">📈 İlerleme</button></div><a class="home-return" href="./index.html">🏠 Ares English Ana Sayfa</a></aside>
 <main class="main">
 
-<section class="view active" id="sahne"><div class="top"><div><h1>🎬 Bugünkü Konuşma</h1><div class="sub">Dinle → kalıpları al → yardımla konuş → tek başına konuş</div></div><button class="pill" onclick="setKey()">🔑 API</button></div><div id="v74Body"></div></section>
+<section class="view active" id="sahne"><div class="top"><div><h1>🎬 Bugünkü Konuşma</h1><div class="sub">Dinle → kalıpları al → yardımla konuş → tek başına konuş · <small>v74.2</small></div></div><button class="pill" onclick="setKey()">🔑 API</button></div><div id="v74Body"></div></section>
 
 <section class="view" id="mission"><div class="top"><div><h1>🎯 Bugünkü Görev</h1><div class="sub">15 dakikalık yoğun konuşma antrenmanı</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
 <div class="grid"><div class="card"><div class="tiny">BUGÜNÜN KALIBI</div><div class="prompt" id="dailyChunk">Let me think…</div><div class="sub" id="dailyFocusHint">Bu kalıbı bugün en az 3 farklı cevapta kullan.</div></div><div class="stat"><b id="todayTurns">0</b>Bugünkü konuşma turu</div><div class="stat"><b id="todayMinutes">0</b>Yaklaşık dakika</div></div>
@@ -2749,8 +2749,8 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   }
   // Mikrofonu sessizce kapat (kontrol yapmadan)
   function micStop(){
-    micClear(); const r=MIC.rec; MIC.rec=null;
-    if(r){ r.onresult=null; r.onend=null; r.onerror=null; try{ r.abort(); }catch(e){} }
+    micClear(); pending=null; const r=MIC.rec; MIC.rec=null;
+    if(r){ try{ r.abort(); }catch(e){} }
     if(MIC.btnId){ micUI(false,null); }
     MIC.btnId=''; MIC.stId=''; MIC.outId='';
   }
@@ -2763,39 +2763,32 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     if(outId==='v74TrText') return window.v74Translate();
     if(outId==='v74Ans'&&S&&!S.ai) return window.v74Check();   // serbest sohbette yarım cümle gitmesin diye Gönder'e sen basarsın
   }
-  window.v74Mic=async function(outId,btnId,stId,lang){
-    const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-    // Aynı düğmeye tekrar basmak = bitir
-    if(MIC.rec&&MIC.btnId===btnId){
-      MIC.stopping=true; const r=MIC.rec; try{ r.stop(); }catch(e){}
-      MIC.timers.push(setTimeout(()=>{ if(MIC.rec===r){ r.onend&&r.onend(); } },1500));
-      return;
-    }
-    if(!R){ alert('Bu tarayıcı ses tanımayı desteklemiyor. Cümleyi yazabilirsin.'); return; }
-    // Önceki dinlemeyi tamamen kapat
-    const prevBtn=MIC.btnId; micClear();
-    if(prevBtn){ const pb=$(prevBtn); if(pb){ pb.classList.remove('mic-live'); pb.textContent=pb.dataset.label||'🎤 Konuş'; } }
-    await killRec();
-    try{ window.stopVoice&&window.stopVoice(); }catch(e){}
-    try{ playToken++; speechSynthesis.cancel(); }catch(e){}
+  // v74.2: iPhone için tek tanıma nesnesi, tekrar tekrar kullanılır; start() doğrudan dokunuşun içinde çağrılır
+  // (bekleme yok). Çalışırken başka düğmeye basılırsa önce eski dinleme biter, sonra yenisi başlar.
+  const RECS={}; let pending=null;
+  function getRec(lang){
+    const R=window.SpeechRecognition||window.webkitSpeechRecognition; if(!R) return null;
+    if(!RECS[lang]){ const r=new R(); r.lang=lang; r.continuous=false; r.interimResults=true; r.maxAlternatives=1; RECS[lang]=r; }
+    return RECS[lang];
+  }
+  function micRunning(){ return !!MIC.rec; }
+  function beginListen(outId,btnId,stId,lang){
     const b=$(btnId), out=$(outId); if(!b||!out) return;
+    const r=getRec(lang||'en-US'); if(!r){ alert('Bu tarayıcı ses tanımayı desteklemiyor. Cümleyi yazabilirsin.'); return; }
     if(!b.dataset.label) b.dataset.label=b.textContent;
-    MIC.btnId=btnId; MIC.stId=stId||''; MIC.outId=outId; MIC.started=false; MIC.stopping=false;
+    MIC.btnId=btnId; MIC.stId=stId||''; MIC.outId=outId; MIC.started=false; MIC.rec=r;
     out.value='';
-    micUI(true,'Hazırlanıyor…');
-    await wait(250); // iOS: hoparlörden mikrofona geçiş için kısa bekleme
-    if(MIC.btnId!==btnId) return;
-    const r=new R(); MIC.rec=r;
-    r.lang=lang||'en-US'; r.continuous=false; r.interimResults=true; r.maxAlternatives=1;
-    let errMsg='';
-    const begun=()=>{ if(MIC.rec===r&&!MIC.started){ MIC.started=true; micUI(true,'Dinliyorum… konuşman bitince kendiliğinden durur.'); } };
+    let errMsg='', gotText=false;
+    micUI(true,'Dinliyorum… konuşman bitince kendiliğinden durur.');
+    const begun=()=>{ if(MIC.rec===r) MIC.started=true; };
     r.onstart=begun; r.onaudiostart=begun;
-    r.onresult=e=>{ if(MIC.rec!==r) return; begun(); out.value=Array.from(e.results).map(x=>x[0]&&x[0].transcript||'').join(' ').replace(/\s+/g,' ').trim(); };
+    r.onresult=e=>{ if(MIC.rec!==r) return; begun(); const t=Array.from(e.results).map(x=>x[0]&&x[0].transcript||'').join(' ').replace(/\s+/g,' ').trim(); if(t){ out.value=t; gotText=true; } };
     r.onerror=e=>{
       if(e.error==='not-allowed'||e.error==='service-not-allowed') errMsg='Mikrofon izni gerekiyor. iPhone’da: Ayarlar › Safari › Mikrofon › İzin Ver.';
       else if(e.error==='audio-capture') errMsg='Mikrofon kullanılamıyor.';
       else if(e.error==='network') errMsg='Ses tanıma için internet gerekiyor.';
       else if(e.error==='no-speech') errMsg='Seni duyamadım. Tekrar dokunup konuş.';
+      else if(e.error&&e.error!=='aborted') errMsg='Mikrofon hatası ('+e.error+'). Tekrar dokun.';
     };
     r.onend=()=>{
       if(MIC.rec!==r) return;
@@ -2803,12 +2796,37 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
       const text=(out.value||'').trim();
       micUI(false, text?'':(errMsg||'Seni duyamadım. Tekrar dokunup konuş.'));
       MIC.btnId=''; MIC.stId=''; MIC.outId='';
+      if(pending){ const p=pending; pending=null; beginListen(p[0],p[1],p[2],p[3]); return; }
       if(text) autoCheck(outId);
     };
-    // Başlamazsa 4 sn sonra vazgeç; en fazla 15 sn dinle
-    MIC.timers.push(setTimeout(()=>{ if(MIC.rec===r&&!MIC.started){ errMsg='Mikrofon başlamadı. Tekrar dokun.'; try{ r.abort(); }catch(e){} setTimeout(()=>{ if(MIC.rec===r) r.onend(); },800); } },4000));
+    MIC.timers.push(setTimeout(()=>{ if(MIC.rec===r&&!MIC.started){ errMsg='Mikrofon başlamadı. Tekrar dokun.'; try{ r.abort(); }catch(e){} setTimeout(()=>{ if(MIC.rec===r) r.onend(); },1000); } },5000));
     MIC.timers.push(setTimeout(()=>{ if(MIC.rec===r){ try{ r.stop(); }catch(e){} setTimeout(()=>{ if(MIC.rec===r) r.onend(); },1500); } },15000));
-    try{ r.start(); }catch(e){ MIC.rec=null; micClear(); micUI(false,'Mikrofon başlatılamadı. Tekrar dokun.'); MIC.btnId=''; }
+    try{ r.start(); }
+    catch(e){
+      // Hâlâ çalışıyor görünüyorsa durdurup bittiğinde yeniden dene
+      pending=[outId,btnId,stId,lang]; MIC.rec=r; try{ r.abort(); }catch(_){}
+      setTimeout(()=>{ if(MIC.rec===r) r.onend(); },1000);
+    }
+  }
+  window.v74Mic=function(outId,btnId,stId,lang){
+    // Aynı düğme: dinlemeyi bitir
+    if(micRunning()&&MIC.btnId===btnId){
+      const r=MIC.rec; try{ r.stop(); }catch(e){}
+      MIC.timers.push(setTimeout(()=>{ if(MIC.rec===r) r.onend(); },1500));
+      return;
+    }
+    try{ playToken++; speechSynthesis.cancel(); }catch(e){}
+    try{ window.stopVoice&&window.stopVoice(); }catch(e){}
+    // Başka bir dinleme sürüyorsa: onu bitir, bitince yenisini başlat
+    if(micRunning()){
+      const r=MIC.rec, ob=MIC.btnId&&$(MIC.btnId); if(ob){ ob.classList.remove('mic-live'); ob.textContent=ob.dataset.label||'🎤 Konuş'; }
+      pending=[outId,btnId,stId,lang]; const nb=$(btnId); if(nb){ if(!nb.dataset.label) nb.dataset.label=nb.textContent; nb.textContent='…'; }
+      const o=$(MIC.outId); if(o) o.value='';
+      try{ r.abort(); }catch(e){}
+      setTimeout(()=>{ if(MIC.rec===r) r.onend(); },1000);
+      return;
+    }
+    beginListen(outId,btnId,stId,lang);
   };
   function stopMic(){ micStop(); }
 
