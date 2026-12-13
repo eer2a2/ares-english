@@ -4397,7 +4397,7 @@ function v66HomeCards(){
   const mistakes=v66Safe(()=>progress.mistakes.length, 0);
   const reviewText = (due||mistakes) ? `${due} kelime ve ${mistakes} hata seni bekliyor` : 'Şu an bekleyen tekrar yok';
   return `<div class="v66-cards">
-    <a class="v66-card" href="./speaking.html"><span class="v66-icon v66-icon-teal" aria-hidden="true">🎤</span><b>Bugün 5 dk konuş</b><small>Yapay zekâyla kısa bir sohbet</small></a>
+    <a class="v66-card" href="./speaking.html?view=live"><span class="v66-icon v66-icon-teal" aria-hidden="true">🎙️</span><b>Serbest sohbet</b><small>İstediğin konuda sesli konuş</small></a>
     <button type="button" class="v66-card" onclick="navigate('repeatcenter')"><span class="v66-icon v66-icon-amber" aria-hidden="true">🔄</span><b>Tekrar</b><small>${reviewText}</small></button>
   </div>`;
 }
@@ -4473,6 +4473,16 @@ function studyLinks(items){
     `<button type="button" class="pill" onclick="${action}">${label}</button>`).join('')+'</div>';
 }
 
+// ---------- v74: Bugünkü Konuşma kısayolu (ana ekranın en üstü)
+function v74TalkCard(){
+  let st={}; try{ st=JSON.parse(localStorage.getItem('ares_sahne_v1')||'{}')||{}; }catch(e){}
+  const d=new Date(), t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const due=(Array.isArray(st.review)?st.review:[]).filter(r=>r&&r.date<t&&(r.ok||0)<2).length;
+  const doneToday=st.last===t;
+  const sub=doneToday?'✓ Bugün konuştun · istersen bir tur daha':due?`☕ Kafede sipariş · önce dünden ${Math.min(3,due)} cümle`:'☕ Kafede sipariş · dinle, öğren, konuş';
+  return `<a class="v74-talk" href="./speaking.html?view=sahne"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma · 10 dk</b><small>${sub}</small></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
+}
+
 function viewStudyHome(){
   const beginner = progress.beginnerIntro;
   const daily = progress.dailyPlan?.date === todayStr() ? progress.dailyPlan : null;
@@ -4497,7 +4507,7 @@ function viewStudyHome(){
   const showProgress = !(firstVisit || (beginner && !beginner.completed));
   const pt=progress.placementTest;
   const lvChip = pt && pt.cefr ? `<button type="button" class="v66-streak v69-level" onclick="navigate('placementtest')">🎯 Seviyen: ${esc(pt.cefr)}</button>` : '';
-  return `${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="study-hero">
+  return `${v74TalkCard()}${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="study-hero">
     <p class="study-kicker">Bugünkü çalışma</p>
     <p class="v66-hero-kicker">${esc(kicker)}</p>
     <h2>${esc(title)}</h2><p>${esc(detail)}</p>
