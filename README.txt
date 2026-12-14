@@ -1,3 +1,8 @@
+ARES ENGLISH v77 — ARKADAŞ FOTOĞRAFLARI (2026-12-14)
+- Arkadaşlarımla Konuş: her arkadaşın fotoğrafı ayrı saklanır (state.friendPhotos). Önceden tek bir fotoğraf vardı ve
+  her eklenen öncekinin üzerine yazıyor, herkeste aynı görünüyordu. Fotoğrafsız arkadaşta bayrak görünür; fotoğrafı
+  kaldırma düğmesi ve arkadaş listesinde küçük fotoğraflar eklendi. Diğer senaryolardaki genel fotoğraf aynen çalışır.
+
 ARES ENGLISH v76 — GÜNLÜK ÇALIŞMA HATIRLATMASI (2026-12-13)
 - Menü › 🔔 Günlük hatırlatma ve ana ekrandaki "Her gün hatırlatayım mı?" kartı: saat seçilir, Web Push açılır.
   iPhone'da uygulama ana ekrana eklenip oradan açılmalı (iOS 16.4+). Yönetici bildirimleriyle aynı service worker
