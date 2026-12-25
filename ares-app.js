@@ -4488,13 +4488,13 @@ function v78ShareDueWords(){
 }
 window.addEventListener('pageshow',e=>{ if(e.persisted){ try{ v78ApplyWordResults(); syncAresSpeakingLearning(); render(); }catch(err){} } });
 function v74TalkCard(){
-  const P=window.ARES_PROGRAM; if(!P) return `<a class="v74-talk" href="./speaking.html?view=sahne&v=78"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma</b></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
+  const P=window.ARES_PROGRAM; if(!P) return `<a class="v74-talk" href="./speaking.html?view=sahne&v=79"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma</b></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
   v66Safe(()=>v78ShareDueWords(),0);
   const i=P.info(), t=i.today;
-  const title=i.finished?'🏆 60 günü tamamladın':i.doneToday?'✓ Bugün tamam':`Gün ${i.n} / ${i.total}`;
-  const sub=i.finished?'Sahnelerle konuşmaya devam et':i.doneToday?`Yarın Gün ${i.n}: ${t.title}`:`${t.title} · ${i.cur?'kaldığın yerden devam et':'30 dk, yoğun günde 10 dk'}`;
-  const cta=i.finished||i.doneToday?'Ekstra çalış':i.cur?'Devam et':'Başla';
-  return `<a class="v74-talk v78-talk" href="./speaking.html?view=sahne&v=78"><span class="v74-talk-ico" aria-hidden="true">${t.icon||'🎬'}</span><span class="v78-talk-txt"><b>${title}</b><small>${esc(sub)}</small><span class="v78-talk-bar" aria-hidden="true"><i style="width:${i.pct}%"></i></span></span><span class="v78-talk-cta">${cta} ▶</span></a>`;
+  const title=i.finished?'🏆 60 günü tamamladın':i.doneToday?(i.lessonDone?'✓ Bugün tamam':'✓ Konuşma tamam'):`Gün ${i.n} / ${i.total}`;
+  const sub=i.finished?'Sahnelerle konuşmaya devam et':i.doneToday?(i.lessonDone?`Yarın Gün ${i.n}: ${t.title}`:'Konuşma tamam · 10 dk ders kaldı'):`${t.title} · ${i.cur?'kaldığın yerden devam et':i.lessonDone?'✓ ders tamam, sıra konuşmada':'10 dk ders + 30 dk konuşma'}`;
+  const cta=i.doneToday&&!i.lessonDone?'Dersi yap':i.finished||i.doneToday?'Ekstra çalış':i.cur?'Devam et':'Başla';
+  return `<a class="v74-talk v78-talk" href="./speaking.html?view=sahne&v=79"><span class="v74-talk-ico" aria-hidden="true">${t.icon||'🎬'}</span><span class="v78-talk-txt"><b>${title}</b><small>${esc(sub)}</small><span class="v78-talk-bar" aria-hidden="true"><i style="width:${i.pct}%"></i></span></span><span class="v78-talk-cta">${cta} ▶</span></a>`;
 }
 
 function viewStudyHome(){
