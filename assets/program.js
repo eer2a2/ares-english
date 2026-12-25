@@ -87,7 +87,9 @@
     const finished=done>=TOTAL, doneToday=last===t, n=Math.min(TOTAL,done+1);
     const cur=p.cur&&p.cur.n===n&&p.cur.d===t&&!doneToday?p.cur:null;
     const gap=last&&!doneToday?Math.max(0,Math.round((new Date(t+'T12:00:00')-new Date(last+'T12:00:00'))/864e5)-1):0;
-    return {total:TOTAL,done,n,last,doneToday,finished,streak:s,gap,cur,today:plan(n),pct:Math.round(done/TOTAL*100),
+    // Günlük ders: konuşma bittiyse o günün dersi, bitmediyse sıradaki günün dersi. Atlanan dersler ayrıca açılabilir.
+    const ls=p.lessons||{}, lessonN=doneToday||finished?Math.max(1,done):n, missed=[]; for(let i=1;i<lessonN;i++) if(!ls[i]) missed.push(i);
+    return {lessonN,lessonDone:!!ls[lessonN],missed,total:TOTAL,done,n,last,doneToday,finished,streak:s,gap,cur,today:plan(n),pct:Math.round(done/TOTAL*100),
       minutes:p.days.reduce((a,x)=>a+(x.min||0),0),wait:p.wait||'long'};
   }
   window.ARES_PROGRAM={TOTAL,ORDER,ROUNDS,plan,info,norm,variants:V};
