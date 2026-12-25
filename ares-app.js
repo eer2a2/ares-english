@@ -4473,15 +4473,28 @@ function studyLinks(items){
     `<button type="button" class="pill" onclick="${action}">${label}</button>`).join('')+'</div>';
 }
 
-// ---------- v74: Bugünkü Konuşma kısayolu (ana ekranın en üstü)
+// ---------- v78: 60 günlük konuşma programı kartı (ana ekranın en üstü)
+// Günü gelen kelimeler konuşma sayfasına bırakılır; oradaki sonuçlar açılışta tekrar takvimine işlenir.
+function v78ApplyWordResults(){
+  let r=[]; try{ r=JSON.parse(localStorage.getItem('ares_prog_wordres_v1')||'[]')||[]; }catch(e){}
+  if(!Array.isArray(r)||!r.length) return;
+  r.forEach(x=>{ if(x&&x.k&&progress.wordSR[x.k]) scheduleWord(x.k,!!x.ok); });
+  localStorage.removeItem('ares_prog_wordres_v1');
+  saveProgress(progress);
+  try{ localStorage.setItem('ares_sync_dirty_at_v1',String(Date.now())); }catch(e){}
+}
+function v78ShareDueWords(){
+  try{ localStorage.setItem('ares_prog_words_v1',JSON.stringify({d:todayStr(),words:getDueWords().slice(0,12).map(w=>({en:w.en,tr:w.tr}))})); }catch(e){}
+}
+window.addEventListener('pageshow',e=>{ if(e.persisted){ try{ v78ApplyWordResults(); syncAresSpeakingLearning(); render(); }catch(err){} } });
 function v74TalkCard(){
-  let st={}; try{ st=JSON.parse(localStorage.getItem('ares_sahne_v1')||'{}')||{}; }catch(e){}
-  const d=new Date(), t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const due=(Array.isArray(st.review)?st.review:[]).filter(r=>r&&r.date<t&&(r.ok||0)<2).length;
-  const nx=st.next&&st.next.title?st.next:{icon:'☕',title:'Kafede sipariş'};
-  const doneToday=st.last===t;
-  const sub=doneToday?`✓ Bugün konuştun · sıradaki: ${nx.icon} ${nx.title}`:due?`${nx.icon} ${nx.title} · önce ${Math.min(3,due)} ısınma cümlesi`:`${nx.icon} ${nx.title} · dinle, öğren, konuş`;
-  return `<a class="v74-talk" href="./speaking.html?view=sahne&v=75"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma · 10 dk</b><small>${esc(sub)}</small></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
+  const P=window.ARES_PROGRAM; if(!P) return `<a class="v74-talk" href="./speaking.html?view=sahne&v=78"><span class="v74-talk-ico" aria-hidden="true">🎬</span><span><b>Bugünkü konuşma</b></span><span class="v74-talk-go" aria-hidden="true">▶</span></a>`;
+  v66Safe(()=>v78ShareDueWords(),0);
+  const i=P.info(), t=i.today;
+  const title=i.finished?'🏆 60 günü tamamladın':i.doneToday?'✓ Bugün tamam':`Gün ${i.n} / ${i.total}`;
+  const sub=i.finished?'Sahnelerle konuşmaya devam et':i.doneToday?`Yarın Gün ${i.n}: ${t.title}`:`${t.title} · ${i.cur?'kaldığın yerden devam et':'30 dk, yoğun günde 10 dk'}`;
+  const cta=i.finished||i.doneToday?'Ekstra çalış':i.cur?'Devam et':'Başla';
+  return `<a class="v74-talk v78-talk" href="./speaking.html?view=sahne&v=78"><span class="v74-talk-ico" aria-hidden="true">${t.icon||'🎬'}</span><span class="v78-talk-txt"><b>${title}</b><small>${esc(sub)}</small><span class="v78-talk-bar" aria-hidden="true"><i style="width:${i.pct}%"></i></span></span><span class="v78-talk-cta">${cta} ▶</span></a>`;
 }
 
 function viewStudyHome(){
@@ -4493,7 +4506,7 @@ function viewStudyHome(){
   let title = lessonTitle(homeNo) || ('Ders '+homeNo);
   let detail = 'Öğrenme, pratik ve tekrar için günlük oturum.';
   let action = daily?.completed ? "navigate('studyroutes')" : 'startDailyPlan()';
-  let button = daily?.completed ? 'Derslere Göz At' : daily ? 'Kaldığım Yerden Devam Et' : 'Bugünkü Çalışmaya Başla';
+  let button = daily?.completed ? 'Derslere Göz At' : daily ? 'Kaldığım Yerden Devam Et' : 'Derse Başla';
   if(firstVisit || (beginner && !beginner.completed)){
     title = 'A1 · İlk tanışma'; kicker = 'Başlangıç';
     detail = 'Yaklaşık 12 dakika · Dinle → Uygula → Kendin söyle';
@@ -4508,8 +4521,9 @@ function viewStudyHome(){
   const showProgress = !(firstVisit || (beginner && !beginner.completed));
   const pt=progress.placementTest;
   const lvChip = pt && pt.cefr ? `<button type="button" class="v66-streak v69-level" onclick="navigate('placementtest')">🎯 Seviyen: ${esc(pt.cefr)}</button>` : '';
-  return `${v74TalkCard()}${window.aresReminderCard?window.aresReminderCard():''}${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="study-hero">
-    <p class="study-kicker">Bugünkü çalışma</p>
+  const heroCls = showProgress ? 'study-hero v78-extra' : 'study-hero';
+  return `${v74TalkCard()}${window.aresReminderCard?window.aresReminderCard():''}${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="${heroCls}">
+    <p class="study-kicker">${showProgress?'İsteğe bağlı · Ders çalışması':'Bugünkü çalışma'}</p>
     <p class="v66-hero-kicker">${esc(kicker)}</p>
     <h2>${esc(title)}</h2><p>${esc(detail)}</p>
     ${showProgress?`<div class="v66-hero-progress"><div class="v66-bar v66-bar-light"><span style="width:${Math.round(doneN/totalN*100)}%"></span></div><small>${doneN} / ${totalN}</small></div>`:''}
@@ -9748,6 +9762,7 @@ function closeStudyApp(){
 
 // ---------- init ----------
 try{syncAresSpeakingLearning();}catch(e){console.error('Ares Speaking sync failed',e);}
+try{v78ApplyWordResults();}catch(e){console.error('Program words',e);}
 applyDark();
 recordVisit();
 renderLessonList();
@@ -9780,7 +9795,7 @@ document.addEventListener('click', function(e){
   const RELOAD_GUARD='ares_sync_reloaded_v1';
   const SYNC_EXACT=new Set([
     'ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal',
-    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1'
+    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1'
   ]);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;
