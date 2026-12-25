@@ -113,6 +113,9 @@
 .study-hero,.study-lesson{margin:12px 0 24px;padding:clamp(20px,5vw,44px);border-radius:22px}
 .study-hero{background:linear-gradient(120deg,#16394a,#146b69);color:#fff}
 .v74-talk{display:flex;align-items:center;gap:14px;margin:12px 0 10px;padding:16px 18px;border-radius:20px;background:#FDE9BF;color:#13233A!important;text-decoration:none!important;border:1px solid #f2d48f;box-shadow:0 6px 18px #6b4a0614}
+.v78-talk{flex-wrap:wrap}.v78-talk .v78-talk-txt{flex:1 1 170px;min-width:0}.v78-talk b{font-size:24px!important}.v78-talk-bar{display:block;height:8px;border-radius:8px;background:#fff8e8;overflow:hidden;margin-top:8px}.v78-talk-bar i{display:block;height:100%;background:#17605F;border-radius:8px}
+.v78-talk-cta{flex:1 1 auto;text-align:center;background:#17605F;color:#fff;font-weight:800;font-size:17px;padding:12px 18px;border-radius:14px;white-space:nowrap}
+.study-hero.v78-extra{padding:18px 20px;background:#17605F}.study-hero.v78-extra h2{font-size:21px;margin:4px 0 6px}.study-hero.v78-extra p{margin:0 0 6px}
 .v74-talk:hover{filter:brightness(.98)}
 .v74-talk .v74-talk-ico{font-size:34px;line-height:1}
 .v74-talk b{display:block;font-size:19px}
@@ -447,13 +450,15 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
 .lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
 .lh-station td:last-child{color:#ffdc8c;font-weight:700}
 </style>
-<script src="./ares-app.js?v=20261213-v76"></script>
+<script src="./assets/sahneler.js?v=75"></script>
+<script src="./assets/program.js?v=78"></script>
+<script src="./ares-app.js?v=20261225-v78"></script>
 <script src="./assets/hatirlatma.js?v=76"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';
   const DIRTY_KEY='ares_sync_dirty_at_v1', LAST_KEY='ares_sync_last_at_v1', RELOAD_GUARD='ares_sync_reloaded_v1';
-  const SYNC_EXACT=new Set(['ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal','ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1']);
+  const SYNC_EXACT=new Set(['ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal','ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1']);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;
   let busy=false;
