@@ -24,7 +24,7 @@
 .home-return:hover{background:#ffffff1c}
 @media(min-width:821px){.side{display:flex;flex-direction:column}.nav{flex:1;overflow:auto}.home-return{margin-top:auto}}
 
-</style></head><body>
+</style><script src="./assets/hub.js?v=83"></script></head><body>
 <div class="app"><aside class="side"><div class="brand"><h1>🐾 Ares Speaking</h1><p>Az ezber, çok konuşma</p></div><div class="nav" id="nav">
 <a class="navlink" href="./sentence-builder.html">🧩 Bağlaçla Cümle Kur</a><button class="active" data-view="sahne">🎬 Bugünkü Konuşma</button><button data-view="mission">🎯 Bugünkü Görev</button><button data-view="coach">🎤 Konuşma Koçu</button><button data-view="live">🎙️ Canlı Sohbet</button><button data-view="pron">🗣️ Telaffuz</button><button data-view="quick">⚡ Hızlı Cevap</button><button data-view="role">🎭 Senaryolar</button><button data-view="languagehub">📘 Language Hub Konuşma</button><button data-view="friends" id="friendsNavButton" style="display:none">👥 Arkadaşlarımla Konuş</button><button data-view="abroad" class="v72-hidden-nav" aria-hidden="true" tabindex="-1">🌍 Yurt Dışı</button><button data-view="surprise">🎲 Sürpriz Soru</button><button data-view="mistakes">🧠 Hatalarım</button><button data-view="progress">📈 İlerleme</button></div><a class="home-return" href="./index.html">🏠 Ares English Ana Sayfa</a></aside>
 <main class="main">
@@ -89,7 +89,7 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v82</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v83</div>
 </main></div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
@@ -746,6 +746,9 @@ const COURSEBOOK_LESSONS={
  '1.4':{title:'1.4 · Hello Again',place:'café',relation:'friend you have not seen for a while',goal:'Greet an old friend, exchange personal news, keep the conversation natural and finish politely.',starter:n=>`Erhan! What a nice surprise! Long time, no see. How are you doing?`},
  'review':{title:'Unit 1 · Speaking Challenge',place:'real-life conversation',relation:'friend',goal:'Combine greetings, question forms, frequency expressions and personality language. Keep the conversation going naturally for several turns.',starter:n=>`Hey Erhan! It’s great to see you. How’s it going? What have you been up to lately?`}
 };
+// v83: 2-12. ünitelerin konuşma konuları assets/hub.js içinden gelir (önceden hepsi 1.1'i açıyordu)
+if(window.ARES_HUB)Object.assign(COURSEBOOK_LESSONS,window.ARES_HUB.speaking);
+COURSEBOOK_LESSONS['1-review']=COURSEBOOK_LESSONS['review'];
 let coursebookLesson=null,coursebookPerson='Yuna';
 let friendTopic='catchup';
 const FRIEND_TOPICS={catchup:{label:'Günlük sohbet',place:'a café',goal:'Catch up naturally, ask how your friend is doing and share recent news.',starter:n=>`Hey Erhan! It's ${n}. How have you been lately?`},malta:{label:'Malta anıları',place:'Malta',goal:'Talk about memories from Malta, English classes and friends. Ask one question at a time.',starter:n=>`Hey Erhan! Do you ever miss our days in Malta?`},travel:{label:'Seyahat',place:'an online call',goal:'Discuss past trips and future travel ideas, ask natural follow-up questions.',starter:n=>`Hey Erhan! Have you travelled anywhere interesting recently?`},plans:{label:'Hafta sonu planları',place:'a friendly chat',goal:'Talk about weekend plans and invite your friend to do something.',starter:n=>`Hey Erhan! Do you have any plans for the weekend?`}};
@@ -756,7 +759,7 @@ window.openFriendsHome=()=>{if(!window.ARES_FRIENDS_ALLOWED){alert("Bu bölüm i
 renderFriendPeople();
 
 function coursebookPersonButtons(){return COURSEBOOK_PEOPLE.map(p=>`<button class="pill ${p.name===coursebookPerson?'good':''}" onclick="selectCoursebookPerson('${p.name.replace(/'/g,"\\'")}')">${p.flag} ${esc(p.name)}</button>`).join('')}
-function coursebookBar(){const l=COURSEBOOK_LESSONS[coursebookLesson];if(coursebookTeacherMode)return `<div class="card" style="border-left:4px solid var(--gold)"><div class="row" style="justify-content:space-between"><div><div class="tiny">👩‍🏫 THERESA · TEACHER CHECK</div><b>${esc(l.title)}</b><div class="sub">🇲🇹 Theresa, Erhan'ın bu dersteki konuşmasını kontrol ediyor.</div></div><button class="pill" onclick="openLanguageHubHome()">← Dersler</button></div></div>`;return `<div class="card" style="border-left:4px solid var(--gold)"><div class="row" style="justify-content:space-between"><div><div class="tiny">📘 LANGUAGE HUB B1 · UNIT 1</div><b>${esc(l.title)}</b></div><button class="pill" onclick="openLanguageHubHome()">← Dersler</button></div><p class="sub" style="margin:10px 0 6px">Konuşma partnerini seç:</p><div class="row">${coursebookPersonButtons()}</div><div style="margin-top:10px"><button class="pill" onclick="launchTheresaCheck('${coursebookLesson}')">👩‍🏫 Theresa ile Kontrol</button></div></div>`}
+function coursebookBar(){const l=COURSEBOOK_LESSONS[coursebookLesson];if(coursebookTeacherMode)return `<div class="card" style="border-left:4px solid var(--gold)"><div class="row" style="justify-content:space-between"><div><div class="tiny">👩‍🏫 THERESA · TEACHER CHECK</div><b>${esc(l.title)}</b><div class="sub">🇲🇹 Theresa, Erhan'ın bu dersteki konuşmasını kontrol ediyor.</div></div><button class="pill" onclick="openLanguageHubHome()">← Dersler</button></div></div>`;return `<div class="card" style="border-left:4px solid var(--gold)"><div class="row" style="justify-content:space-between"><div><div class="tiny">📘 LANGUAGE HUB B1 · ÜNİTE ${parseInt(coursebookLesson,10)||1}</div><b>${esc(l.title)}</b></div><button class="pill" onclick="openLanguageHubHome()">← Dersler</button></div><p class="sub" style="margin:10px 0 6px">Konuşma partnerini seç:</p><div class="row">${coursebookPersonButtons()}</div><div style="margin-top:10px"><button class="pill" onclick="launchTheresaCheck('${coursebookLesson}')">👩‍🏫 Theresa ile Kontrol</button></div></div>`}
 window.selectCoursebookPerson=name=>{coursebookPerson=name;launchCoursebookLesson(coursebookLesson,name)};
 window.openLanguageHubHome=()=>{stopVoice();coursebookTeacherMode=false;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));$('languagehub').classList.add('active');document.querySelector('#nav button[data-view="languagehub"]')?.classList.add('active')};
 window.launchCoursebookLesson=(lesson,personName)=>{
@@ -776,13 +779,13 @@ window.launchTheresaCheck=(lesson)=>{
   '1.3':`Hi Erhan. Let’s check your personality language. How would you describe yourself, and why?`,
   '1.4':`Hi Erhan! Long time, no see. Imagine we meet again in a café. Greet me naturally and tell me what’s new with you.`,
   'review':`Hi Erhan. This is your Unit 1 speaking check. We’ll have a natural conversation using greetings, questions, frequency expressions and personality language. How have you been?`};
- state.role={cat:'Theresa · Language Hub B1 · '+l.title,place:'English lesson',role:'Theresa, Erhan’s Maltese English teacher',p:'Teacher check: '+l.goal,starter:starters[coursebookLesson]||starters['1.1'],theresa:true};state.roleChat=[];save();
+ state.role={cat:'Theresa · Language Hub B1 · '+l.title,place:'English lesson',role:'Theresa, Erhan’s Maltese English teacher',p:'Teacher check: '+l.goal,starter:starters[coursebookLesson]||l.starter('Theresa'),theresa:true};state.roleChat=[];save();
  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));$('role').classList.add('active');document.querySelector('#nav button[data-view="languagehub"]')?.classList.add('active');
  $('rolePageTitle').textContent='👩‍🏫 Theresa · '+l.title;$('rolePageSub').textContent='🇲🇹 Teacher Check · Theresa seni Erhan olarak değerlendiriyor.';$('roleControlCard').style.display='none';$('coursebookRoleBar').innerHTML=coursebookBar();renderScenario('role');
  const meta=$('roleMeta');if(meta)meta.textContent='👩‍🏫 Theresa · Language Hub B1 · '+l.title;setTimeout(()=>$('roleText')?.focus(),100);
 };
 function exitCoursebookMode(){coursebookTeacherMode=false;coursebookLesson=null;$('rolePageTitle').textContent='🎭 Role Play';$('rolePageSub').textContent='Konu seç, Ares karşıdaki kişi olsun.';$('roleControlCard').style.display='block';$('coursebookRoleBar').innerHTML='';renderRoleTopics();renderScenario('role')}
-function openCoursebookSpeaking(){const q=new URLSearchParams(location.search);if(q.get('coursebook')!=='language-hub-b1')return false;launchCoursebookLesson(q.get('lesson')||'1.1');return true}
+function openCoursebookSpeaking(){const q=new URLSearchParams(location.search);if(q.get('coursebook')!=='language-hub-b1')return false;(q.get('teacher')==='theresa'?launchTheresaCheck:launchCoursebookLesson)(q.get('lesson')||'1.1');return true}
 $('emojiGrid').innerHTML=emojis.map(e=>`<button onclick="setEmoji('${e}')">${e}</button>`).join('');if(!state.role)state.role=roles[0];if(!state.abroad)state.abroad=abroad[0];renderRoleTopics();renderAbroadTopics();renderScenario('role');renderScenario('abroad');newSurprise();renderMistakes();updateDailyFocus();updateStats();openCoursebookSpeaking();
 })();
 </script>
@@ -3008,6 +3011,10 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   const LS=window.ARES_LESSONS||null;
   function gErr(ids){ if(!P||!LS) return; ids=ids.filter(id=>LS.G[id]); if(ids.length) pSave(p=>{ p.gerr=p.gerr||{}; ids.forEach(id=>{ p.gerr[id]=(p.gerr[id]||0)+1; }); }); }
   // Bugünün dersi yapıldıysa Ares o yapıyı ve kelimeleri kullandıracak sorular sorar
+  // v83: Language Hub ünitesi günün sahnesine bağlanır
+  const HB=window.ARES_HUB||null;
+  function hubFocus(){ return HB&&inProg()?HB.focus(S.sceneId):''; }
+  function hubCard(id){ const f=HB&&HB.forScene(id); return f?`<p class="sub" style="margin-top:12px">📘 Kitaptaki ilgili ünite: <b>${esc(f.title)}</b>${f.last===today()?' · ✓ bugün hatırladın':` <a class="pill" style="display:inline-block;text-decoration:none" href="./index.html?view=hub&unit=${f.unit}">⚡ Hatırla · 5 dk</a>`}</p>`:''; }
   function lessonFocus(){
     if(!LS||!inProg()) return ''; const p=P.norm(load().prog); if(!p.lessons||!p.lessons[S.prog.n]) return '';
     const l=LS.lesson(S.prog.n);
@@ -3097,7 +3104,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
       </div>${LS&&!pi.cur?lessonCard(pi):''}<div class="card"><div class="v79-part"><b>🎙️ Konuşma</b><span>30 dk</span></div><div class="v74-scene"><div class="v74-ico" aria-hidden="true">${sc.icon}</div><div><div class="v74-big">${esc(t.title)}</div><div class="sub">${t.round>1?esc(t.place)+' · ':''}${esc(t.goal)}</div></div></div>
       <ul class="v78-list"><li><b>🔁 Tekrar</b><span>${nWarm?nWarm+' kart · ':''}5 dk</span></li><li><b>🎧 ${t.round>1?'Kalıpları hatırla, 3 yeni kalıp öğren':'Dinle ve kalıpları öğren'}</b><span>10 dk</span></li><li><b>🎙️ Ares’le konuş</b><span>10 dk</span></li><li><b>🎯 İkinci tur ve rapor</b><span>5 dk</span></li></ul>
       <div class="v74-actions">${pi.cur?`<button class="pill primary" type="button" onclick="v78Start('${pi.cur.mode}',true)">▶️ Devam et: ${names[pi.cur.step]||'konuşma'}</button><button class="pill" type="button" onclick="v78Start('full')">↺ Baştan</button>`:`<button class="pill primary" type="button" onclick="v78Start('full')">▶️ Başla · 30 dk</button>`}<button class="pill" type="button" onclick="v78Start('short')">⚡ Yoğun gün · 10 dk</button></div>
-      <label class="v78-wait">Ares cevap verirken <select data-v78wait onchange="v78SetWait(this.value)"><option value="long">Sabırlı: düşünmemi beklesin</option><option value="normal">Normal</option></select></label>
+      <label class="v78-wait">Ares cevap verirken <select data-v78wait onchange="v78SetWait(this.value)"><option value="long">Sabırlı: düşünmemi beklesin</option><option value="normal">Normal</option></select></label>${hubCard(t.scene)}
       ${hasKey()?'':'<p class="sub" style="margin-top:10px">💡 API anahtarı olmadan da çalışır. Anahtar eklersen Ares seninle canlı konuşur, hatalarını hatırlar ve rapor verir. <button class="pill" type="button" onclick="setKey()">🔑 API</button></p>'}</div>`;
     body(card+(pi.finished||pi.doneToday||pi.cur?lessonCard(pi):'')+`<div class="card"><div class="tiny">SERBEST ÇALIŞMA</div><div class="v75-scenes">${free}</div></div>`);
     syncWait(); saveNext();
@@ -3424,7 +3431,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     return `You are ${sc.role}. This is a live spoken role-play with Erhan, a Turkish adult learning English (about A2 level). Stay in your role the whole time; never say that this is practice and never mention AI.
 Speak slowly and clearly, with simple everyday words and a warm, natural tone. Keep every turn SHORT: one or two short sentences, then let him answer.
 ${v?`TODAY'S SITUATION (this replaces your normal routine): ${v.situation}`:`The situation: ${sc.flow}.
-At a natural moment, add this small complication: ${S.twist}.`}${S.pass===2?'\nHe has just done this conversation once. Do the SAME situation again with nearly the same questions, a little more briefly, so he can say it better this time.':''}${mem?'\n'+mem:''}${lessonFocus()}
+At a natural moment, add this small complication: ${S.twist}.`}${S.pass===2?'\nHe has just done this conversation once. Do the SAME situation again with nearly the same questions, a little more briefly, so he can say it better this time.':''}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
 Never correct his English and never explain grammar. If you don't understand him, politely ask him to say it again. If he is silent or stuck, ask a simple yes/no question. If he speaks Turkish, answer in simple English as if you did not understand Turkish.
 When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.prog.mode==='full'?'8–10':'6–8'} of his turns), say a short, natural goodbye.`;
   }
@@ -3527,7 +3534,7 @@ When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.pro
     const sc=scene(), v=variant(), mem=window.__aresMemory(5,true);
     const system=`You are ${sc.role}. The other person is a Turkish beginner (A1–A2) practising spoken English in a role-play.
 Rules: reply in 1–2 SHORT, simple sentences (max 18 words). Speak naturally. Never correct their English and never explain grammar.
-${v?`Today's situation: ${v.situation}`:`The situation: ${sc.flow}. At a natural moment, add this small complication: ${S.twist}.`}${mem?'\n'+mem:''}${lessonFocus()}
+${v?`Today's situation: ${v.situation}`:`The situation: ${sc.flow}. At a natural moment, add this small complication: ${S.twist}.`}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
 If they seem lost, ask a simpler yes/no question.
 When the situation is finished and you have said goodbye (or after their 7th reply), end your message with the token [END].`;
     return quickText(system,S.aiMsgs.map(m=>({role:m.role,parts:[{text:m.text}]})),120);

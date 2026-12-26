@@ -2545,7 +2545,7 @@ function viewLanguageHub(){
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
         <div><div class="hint" style="font-weight:800;letter-spacing:.08em;color:var(--ink)">UNIT ${u[0]}</div><h3 style="margin:5px 0 7px;font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.05">${u[1]}</h3><div class="hint" style="color:var(--ink);opacity:.78">${u[2]}</div></div>
       </div>
-      ${`<div style="margin-top:auto;padding-top:16px"><button class="pill primary" onclick="navigate('languagehubunit${i+1}')">Üniteyi Aç →</button></div>`}
+      ${`<div style="margin-top:auto;padding-top:16px"><button class="pill primary" onclick="navigate('languagehubunit${i+1}')">Üniteyi Aç →</button>${ARES_HUB.hasRecall(i+1)?`<button class="pill" style="margin:8px 0 0 8px" onclick="navigate('languagehubunit${i+1}',null,90)">⚡ Hatırla</button>`:''}</div>`}
     </div>
   </div>`).join('');
   return `<div class="card" style="border-left:4px solid var(--accent);background:linear-gradient(135deg,var(--card),var(--paper-dark))">
@@ -2906,12 +2906,13 @@ function lhUnitLessons(unit, lessons){
    return `<button type="button" class="pill ${selected ? 'primary' : ''}" aria-pressed="${selected}" onclick="navigate('${view}', null, ${index})">${esc(title)}</button>`;
  }).join('');
  const menu = `<nav class="card" aria-label="Ünite bölümleri">
-   <div class="row" style="flex-wrap:wrap;gap:8px">${buttons}</div>
+   <div class="row" style="flex-wrap:wrap;gap:8px">${buttons}${ARES_HUB.hasRecall(unit)?`<button type="button" class="pill ${currentHubSection===90?'primary':''}" aria-pressed="${currentHubSection===90}" onclick="navigate('${view}', null, 90)">⚡ Hatırla · 5 dk</button>`:''}</div>
  </nav>`;
+ if(currentHubSection===90 && ARES_HUB.hasRecall(unit)) return menu + ARES_HUB.recallView(unit);
  const section = lessons[currentHubSection];
  if(!section) return menu + lhActivePanel(unit);
  const next = lessons[currentHubSection + 1];
- const nextButton = next ? `<div class="row"><button type="button" class="pill primary" onclick="navigate('${view}', null, ${currentHubSection + 1})">Sonraki · ${esc(next[0])} →</button></div>` : '';
+ const nextButton = next && !ARES_HUB.L[unit+"."+(currentHubSection+1)] ? `<div class="row"><button type="button" class="pill primary" onclick="navigate('${view}', null, ${currentHubSection + 1})">Sonraki · ${esc(next[0])} →</button></div>` : '';
  return menu + section[1]() + lhLessonPractice(unit, currentHubSection) + nextButton;
 }
 function viewLanguageHubUnit1(){
@@ -3936,33 +3937,10 @@ function viewLanguageHubUnit4(){
 function viewLanguageHubUnit5(){
  const speakBtns=(lesson)=>`<div class="row" style="margin-top:14px"><button class="pill primary" onclick="lhFriendSpeak('${lesson}')">🗣️ Arkadaşlarla Pratik</button><button class="pill" onclick="lhTheresa('${lesson}')">👩‍🏫 Theresa ile Kontrol</button></div>`;
  return lhUnitLessons(5, [
-   ["5.1 WORK", () => `${lhSectionHead('lh-51','💼','5.1 WORK','Talk about the pros and cons of different jobs and say how they help society.')}
- <div class="card"><b>🎯 Lesson Goal</b><p>Farklı mesleklerin iyi ve zor taraflarını anlatmak ve topluma nasıl katkı sağladıklarını söylemek.</p><b>Vocabulary · Work collocations</b><p class="hint" style="line-height:1.8">work shifts · earn a salary · earn a bonus · get/take a day off · work long hours · be self-employed · run a company · work for a company · be well-paid / badly paid · get promoted</p></div>
- <div class="card"><b>🧩 Grammar · can, could, be able to</b><p><b>can</b> → şimdiki yetenek/olasılık: I can choose my hours.<br><b>could</b> → geçmişte genel yetenek: I could choose when I wanted to work.<br><b>was/were able to</b> → geçmişte belirli bir durumda başarabildiğin şey: My manager was able to take an afternoon off.</p></div>
- <div class="card"><b>📖 Reading idea · What makes people happy at work?</b><p class="hint">Metindeki farklı çalışanlar; çalışma saatleri, özel beceriler, maaş/bonus, bağımsızlık, rahat yönetici ve aileye zaman ayırabilme gibi faktörlerin iş memnuniyetini nasıl etkilediğini karşılaştırıyor.</p></div>
- ${lhExerciseBlock('✍️ PRACTICE','İş dili ve yetenek yapılarını uygula.',lhMC('51a','When I was younger, I ___ work night shifts.',['could','can yesterday','am able'],'could')+lhMC('51b','Which phrase means you work for yourself?',['be self-employed','earn a shift','take a salary'],'be self-employed')+lhMC('51c','I ___ take tomorrow afternoon off.',['can','could last year tomorrow','salary'],'can'))}
- ${lhPersonal('51','🧠 KENDİ HAYATINA UYARLA','Yaptığın veya yapmak istediğin bir işi anlat. En iyi iki tarafı, en zor tarafı ve bu işin insanlara nasıl yardımcı olduğunu yaz.')}
- ${speakBtns('5.1')}`],
-   ["5.2 FLIP-FLOPRENEURS", () => `${lhSectionHead('lh-52','🩴','5.2 FLIP-FLOPRENEURS','Decide on the rules for a workplace or classroom.')}
- <div class="card"><b>📖 Reading idea · A different workplace</b><p class="hint">Ders, Sri Lanka’daki flip-flop üretimi üzerinden bir işyerindeki kuralları ve insanların çalışma koşullarını tartışıyor. Odak; zorunluluk, gereklilik, izin ve yasakları doğru ifade etmek.</p></div>
- <div class="card"><b>🧩 Grammar · Obligation, necessity and permission</b><p><b>must / have to</b> → zorunluluk<br><b>don’t have to</b> → gerekli değil<br><b>can / be allowed to</b> → izin<br><b>can’t / mustn’t</b> → izin yok / yasak</p><p class="hint">Önemli fark: <b>don’t have to</b> “yapmak zorunda değilsin”; <b>mustn’t</b> “yapmamalısın / yasak” anlamına gelir.</p></div>
- <div class="card"><b>🧠 Vocabulary · Adjectives to describe workplaces</b><p class="hint" style="line-height:1.8">reliable · flexible · traditional · unusual · popular · colourful · comfortable · important</p></div>
- ${lhExerciseBlock('🏢 RULE CHECK','İşyeri kurallarını doğru ifade et.',lhMC('52a','Employees ___ wear an ID card. It is compulsory.',['have to','don’t have to','might'],'have to')+lhMC('52b','You ___ work on Sunday. It is optional.',['don’t have to','mustn’t','have to'],'don’t have to')+lhMC('52c','Smoking is forbidden here. You ___.',['mustn’t smoke','don’t have to smoke','can smoke'],'mustn’t smoke'))}
- ${lhPersonal('52','🏢 SENİN İDEAL İŞYERİN','İdeal işyerin için 5 kural yaz: çalışanlar ne yapmak zorunda, ne yapmak zorunda değil ve nelere izinli?')}
- ${speakBtns('5.2')}`],
-   ["5.3 DON’T CALL US", () => `${lhSectionHead('lh-53','🎙️','5.3 DON’T CALL US','Answer questions on topics in which you are an expert.')}
- <div class="card"><b>🎧 Listening idea · Expert interviews</b><p class="hint">Ders, bir kişinin iyi bildiği bir konuda röportaj sorularına cevap vermesine odaklanıyor. Dinlerken ana fikir, örnek ve konuşmacının gerçekten ne demek istediğini çıkarma pratiği var.</p></div>
- <div class="card"><b>🧩 Grammar · Present perfect with for and since</b><p><b>for</b> + süre: I’ve worked here <b>for five years</b>.<br><b>since</b> + başlangıç noktası: I’ve worked here <b>since 2021</b>.</p><p class="hint">Geçmişte başlayıp şimdiye kadar devam eden durumlar için present perfect kullanılır.</p></div>
- <div class="card"><b>🔗 Vocabulary · work + preposition</b><p class="hint" style="line-height:1.8">work at a place · work for a company/person · work in an industry/department · work on a project · work with people/technology</p></div>
- ${lhExerciseBlock('⏳ FOR / SINCE CHECK','Süre ve başlangıç noktasını ayır.',lhMC('53a','I have worked here ___ 2022.',['since','for','at'],'since')+lhMC('53b','She has worked in marketing ___ three years.',['for','since','on'],'for')+lhMC('53c','He works ___ a software company.',['for','since','of'],'for'))}
- ${lhPersonal('53','🎓 SEN HANGİ KONUDA UZMANSIN?','İyi bildiğin bir konu seç. Ne kadar zamandır bununla ilgilendiğini ve bu konuda öğrendiğin üç şeyi İngilizce yaz.')}
- ${speakBtns('5.3')}`],
-   ["5.4 CAFÉ HUB — THE CAT", () => `${lhSectionHead('lh-54','🐈','5.4 CAFÉ HUB — THE CAT','Give information about your work experience in a job interview.')}
- <div class="card"><b>💬 Functional Language · Job interview</b><p class="hint" style="line-height:1.9"><b>Experience:</b> I’m currently working as… · I have experience of… · I worked there for…<br><b>Strengths:</b> I’m good at… · I’m organised / reliable / flexible.<br><b>Weakness:</b> I sometimes… but I’m working on it.<br><b>Clarify:</b> Sorry, could you repeat the question? · Do you mean…?</p></div>
- <div class="card"><b>🗣️ Interview structure</b><p class="hint">1) current situation → 2) previous experience → 3) strengths with an example → 4) one realistic weakness → 5) why you are a good candidate.</p></div>
- ${lhExerciseBlock('🤝 INTERVIEW CHECK','İş görüşmesinde en doğal cevabı seç.',lhMC('54a','Tell me about your work experience.',['I have worked in customer service for three years.','I work yesterday three years.','Customer service yes.'],'I have worked in customer service for three years.')+lhMC('54b','Could you tell me about your strengths?',["I’m organised and I work well with people.","My strength was tomorrow.","Yes, strength."],"I’m organised and I work well with people.")+lhMC('54c','You did not understand the question.',['Could you repeat the question, please?','Repeat!','I no understand question.'],'Could you repeat the question, please?'))}
- ${lhPersonal('54','📝 GERÇEK İŞ GÖRÜŞMESİ HAZIRLIĞI','Kendin için kısa bir job interview cevabı hazırla: mevcut durumun, deneyimin, iki güçlü yönün ve geliştirmek istediğin bir yönün.')}
- ${speakBtns('5.4')}`],
+   ["5.1 WORK", () => ARES_HUB.lessonView("5.1")],
+   ["5.2 FLIP-FLOPRENEURS", () => ARES_HUB.lessonView("5.2")],
+   ["5.3 DON’T CALL US", () => ARES_HUB.lessonView("5.3")],
+   ["5.4 CAFÉ HUB — THE CAT", () => ARES_HUB.lessonView("5.4")],
    ["Unit Review", () => `${lhSectionHead('lh-5review','🏁','UNIT 5 REVIEW','Vocabulary + Grammar + Functional Language')}
  ${lhExerciseBlock('🧪 MIXED REVIEW','Unit 5’in ana yapılarını karışık test et.',lhMC('5r1','When I was a child, I ___ speak two languages.',['could','can now yesterday','salary'],'could')+lhMC('5r2','You ___ wear a helmet here. It is compulsory.',['have to','don’t have to','might'],'have to')+lhMC('5r3','I have worked here ___ six months.',['for','since','at'],'for')+lhMC('5r4','She has lived here ___ 2024.',['since','for','with'],'since')+lhMC('5r5','Which is natural in an interview?',["I’m good at solving problems.","I good solve problem.","Good at I problems."],"I’m good at solving problems."))}
  <div class="card" style="background:var(--paper-dark)"><b>🌍 Final Mission — Your Work Profile</b><ol style="line-height:1.8"><li>Bir mesleğin artılarını ve eksilerini anlat.</li><li>İdeal işyerin için üç kural koy.</li><li>Bir becerini <i>can/could/be able to</i> ile anlat.</li><li><i>for/since</i> kullanarak deneyiminden bahset.</li><li>Theresa ile kısa bir iş görüşmesi yap.</li></ol>${speakBtns('5-review')}</div>`]
@@ -3973,33 +3951,10 @@ function viewLanguageHubUnit5(){
 function viewLanguageHubUnit6(){
  const speakBtns=(lesson)=>`<div class="card" style="background:linear-gradient(135deg,var(--paper-dark),var(--card))"><b>🎙️ Speaking</b><p class="hint">Önce kendi cümlelerinle konuş, sonra Theresa ile ders hedefini kontrol et.</p><div class="row"><button class="pill primary" onclick="location.href='speaking.html?coursebook=language-hub-b1&lesson=${lesson}'">Practice with Friends →</button><button class="pill" onclick="location.href='speaking.html?coursebook=language-hub-b1&lesson=${lesson}&teacher=theresa'">Check with Theresa →</button></div></div>`;
  return lhUnitLessons(6, [
-   ["6.1 HEALTH MYTHS", () => `${lhSectionHead('lh-61','🩺','6.1 HEALTH MYTHS','Give a presentation on health dos and don’ts.')}
- <div class="card"><b>🧠 Lesson focus</b><p class="hint">Sağlıkla ilgili yaygın inanışları değerlendir, günlük sağlık tavsiyeleri ver ve küçük rahatsızlıkları doğru kelimelerle anlat.</p></div>
- <div class="card"><b>🧩 Grammar · Quantifiers</b><p><b>too much</b> + sayılamayan isim → too much sugar<br><b>too many</b> + çoğul isim → too many sweets<br><b>not enough</b> + isim → not enough water / not enough vegetables</p></div>
- <div class="card"><b>🤒 Vocabulary · Minor illnesses</b><p class="hint" style="line-height:1.8">a cold · a cough · a headache · a sore throat · a stomach ache · toothache · a temperature · feel sick</p></div>
- ${lhExerciseBlock('✍️ HEALTH CHECK','Miktar ifadelerini ve sağlık kelimelerini uygula.',lhMC('61a','You drink ___ coffee.',['too much','too many','not many enough'],'too much')+lhMC('61b','There are ___ unhealthy snacks in my diet.',['too many','too much','not enough much'],'too many')+lhMC('61c','I don’t drink ___ water.',['enough','too many','many enough'],'enough'))}
- ${lhPersonal('61','🧠 KENDİ HAYATINA UYARLA','Sağlıklı kalmak için yaptığın 3 şeyi ve değiştirmek istediğin 2 alışkanlığı İngilizce yaz.')}
- ${speakBtns('6.1')}`],
-   ["6.2 KEEP FIT!", () => `${lhSectionHead('lh-62','🏃','6.2 KEEP FIT!','Plan an exercise event for your local community.')}
- <div class="card"><b>📖 Reading idea · Different ways to exercise</b><p class="hint">Ders; eğlenceli egzersiz fikirlerini, topluluk etkinliklerini ve insanların aktif kalmasını sağlayan farklı yolları karşılaştırıyor.</p></div>
- <div class="card"><b>🧩 Grammar · -ing forms</b><p><b>Verb + -ing:</b> I enjoy <b>running</b>.<br><b>-ing as subject:</b> <b>Walking</b> is good exercise.<br><b>Preposition + -ing:</b> I’m interested in <b>trying</b> yoga.</p></div>
- <div class="card"><b>🏋️ Vocabulary · Ways of exercising</b><p class="hint" style="line-height:1.8">go jogging · go for a walk · work out · join a gym · play a team sport · do yoga · run a marathon</p></div>
- ${lhExerciseBlock('🏃 FITNESS CHECK','-ing yapılarını ve egzersiz ifadelerini uygula.',lhMC('62a','I enjoy ___ in the park.',['running','run','to ran'],'running')+lhMC('62b','___ regularly is good for your health.',['Walking','Walk','Walked'],'Walking')+lhMC('62c','Which is natural?',['do yoga','play yoga','make yoga'],'do yoga'))}
- ${lhPersonal('62','📅 SENİN ETKİNLİĞİN','Mahallende/şehrinde yapılabilecek bir egzersiz etkinliği planla: etkinlik, yer, saat, kimler katılabilir ve neden eğlenceli?')}
- ${speakBtns('6.2')}`],
-   ["6.3 WE MAY NEVER “MEAT” AGAIN", () => `${lhSectionHead('lh-63','🥗','6.3 WE MAY NEVER “MEAT” AGAIN','Encourage people to make a lifestyle change.')}
- <div class="card"><b>📖 Reading idea · A fresh start</b><p class="hint">Ders, et tüketimini azaltma ve vegan/vejetaryen yaşam gibi değişiklikleri; sağlık, çevre ve kişisel alışkanlıklar açısından tartışıyor.</p></div>
- <div class="card"><b>🧩 Grammar · Present perfect with just, already and yet</b><p><b>just</b> → çok kısa süre önce: I’ve <b>just</b> eaten.<br><b>already</b> → beklenenden önce: I’ve <b>already</b> tried it.<br><b>yet</b> → soru/olumsuzda, genellikle sonda: Have you tried it <b>yet</b>? / I haven’t tried it <b>yet</b>.</p></div>
- <div class="card"><b>🥑 Vocabulary · Food groups</b><p class="hint" style="line-height:1.8">fruit · vegetables · grains · dairy · meat · fish · nuts · beans / pulses</p></div>
- ${lhExerciseBlock('🥗 LIFESTYLE CHECK','just / already / yet kullanımını seç.',lhMC('63a','I’ve ___ had lunch, so I’m not hungry.',['just','yet','since'],'just')+lhMC('63b','Have you tried vegan food ___?',['yet','already yesterday','just ago'],'yet')+lhMC('63c','She has ___ joined a gym.',['already','yet not','for'],'already'))}
- ${lhPersonal('63','🌱 BİR DEĞİŞİKLİK SEÇ','Hayatında yapmak istediğin bir sağlıklı değişikliği yaz. Neden istediğini ve başlamak için atacağın 3 adımı anlat.')}
- ${speakBtns('6.3')}`],
-   ["6.4 CAFÉ HUB — PAINFUL EXPERIENCE", () => `${lhSectionHead('lh-64','💊','6.4 CAFÉ HUB — PAINFUL EXPERIENCE','Talk about your symptoms at a pharmacy.')}
- <div class="card"><b>💬 Functional Language · At a pharmacy</b><p class="hint" style="line-height:1.9"><b>Pharmacist:</b> Are you OK? · What are your symptoms? · Do you have anything for a sore throat?<br><b>Customer:</b> I’ve got a sore throat. · It’s very painful. · My nose is blocked. · I don’t feel very well.<br><b>Advice:</b> I suggest these tablets. · Take one every four hours. · You could try…</p></div>
- <div class="card"><b>🗣️ Survival pattern</b><p class="hint"><b>Explain → Add detail → Ask for help</b><br>“I’ve got a bad cough. I’ve had it for three days. Do you have anything for it?”</p></div>
- ${lhExerciseBlock('💊 PHARMACY CHECK','Eczanede en doğal ifadeyi seç.',lhMC('64a','The pharmacist asks about your problem.',['I’ve got a sore throat.','I am sore throat.','My throat got is.'],"I’ve got a sore throat.")+lhMC('64b','You want medicine.',['Do you have anything for a cough?','Have you cough thing?','Give cough.'],'Do you have anything for a cough?')+lhMC('64c','Which is natural advice?',['Take one tablet every four hours.','Take one tablet every four hour ago.','Taking one tablet yesterday.'],'Take one tablet every four hours.'))}
- ${lhPersonal('64','📝 ECZANE SENARYON','Bir rahatsızlık seç. Belirtilerini, ne kadar süredir devam ettiğini ve eczacıdan ne isteyeceğini 3–4 cümleyle yaz.')}
- ${speakBtns('6.4')}`],
+   ["6.1 HEALTH MYTHS", () => ARES_HUB.lessonView("6.1")],
+   ["6.2 KEEP FIT!", () => ARES_HUB.lessonView("6.2")],
+   ["6.3 WE MAY NEVER “MEAT” AGAIN", () => ARES_HUB.lessonView("6.3")],
+   ["6.4 CAFÉ HUB — PAINFUL EXPERIENCE", () => ARES_HUB.lessonView("6.4")],
    ["Unit Review", () => `${lhSectionHead('lh-6review','🏁','UNIT 6 REVIEW','Vocabulary + Grammar + Functional Language')}
  ${lhExerciseBlock('🧪 MIXED REVIEW','Unit 6’nın ana yapılarını karışık test et.',lhMC('6r1','There is ___ sugar in this drink.',['too much','too many','not many'],'too much')+lhMC('6r2','I enjoy ___ after work.',['jogging','jog','jogged'],'jogging')+lhMC('6r3','I’ve ___ finished my workout.',['just','yet','for'],'just')+lhMC('6r4','Have you eaten dinner ___?',['yet','just ago','since'],'yet')+lhMC('6r5','At a pharmacy, which is natural?',["I’ve got a headache.","I am headache.","I have headache me."],"I’ve got a headache."))}
  <div class="card" style="background:var(--paper-dark)"><b>🌍 Final Mission — Health Coach</b><ol style="line-height:1.8"><li>3 health dos and don’ts ver.</li><li>Bir egzersiz etkinliği planla.</li><li><i>just/already/yet</i> ile yaşam tarzındaki değişikliklerden bahset.</li><li>Bir eczane role-play’i yap.</li><li>Theresa’dan Unit 6 değerlendirmesi al.</li></ol>${speakBtns('6-review')}</div>`]
@@ -9835,7 +9790,9 @@ if(bootParams.get('from')==='speaking' && bootParams.get('return')==='dailyplan'
 }else{
   // v72: konuşma sayfasındaki alt sekme çubuğu index.html?view=… ile doğrudan ilgili ekranı açar
   const bootView=bootParams.get('view');
-  navigate(['studyroutes','studypractice','studyprogress'].includes(bootView)?bootView:'dashboard');
+  const bootUnit=Number(bootParams.get('unit'));
+  if(bootView==='hub' && ARES_HUB.hasRecall(bootUnit)) navigate('languagehubunit'+bootUnit,null,90);
+  else navigate(['studyroutes','studypractice','studyprogress'].includes(bootView)?bootView:'dashboard');
 }
 updateDueBadge();
 setTimeout(()=>{ try{ v71CheckStreak(); }catch(e){} }, 1500);
@@ -9856,7 +9813,7 @@ document.addEventListener('click', function(e){
   const RELOAD_GUARD='ares_sync_reloaded_v1';
   const SYNC_EXACT=new Set([
     'ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal',
-    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1'
+    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1'
   ]);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;
