@@ -1,3 +1,5 @@
+window.ARES_RULES=window.ARES_RULES||"\n\nAlways: the user's country is officially called Türkiye. When you mean it, say and write 'Türkiye', never 'Turkey' (the bird 'turkey' is fine). Accept both if the user says either. Use only English (Latin letters); never write or speak Japanese, Chinese, Korean or any other script.";
+window.aresTx=window.aresTx||function(t){ return String(t||'').replace(/[^\p{Script=Latin}\p{N}\p{P}\p{S}\s]/gu,'').replace(/[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]/g,''); };
 
 const DATA = window.ARES_DATA;
 
@@ -771,7 +773,7 @@ async function geminiGenerate(system, contents, maxTokens, temperature, signal, 
   const apiKey=restoreApiKeyPersistent(); if(!apiKey) throw new Error('NO_API_KEY');
   const model=modelOverride || await resolveGeminiModel(apiKey, signal);
   const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent';
-  const response=await fetch(url,{method:'POST',signal,headers:geminiHeaders(apiKey),body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{maxOutputTokens:maxTokens||600,temperature:temperature??0.7}})});
+  const response=await fetch(url,{method:'POST',signal,headers:geminiHeaders(apiKey),body:JSON.stringify({systemInstruction:{parts:[{text:system+window.ARES_RULES}]},contents,generationConfig:{maxOutputTokens:maxTokens||600,temperature:temperature??0.7}})});
   if(!response.ok){ const errText=await response.text(); if(response.status===404) _geminiResolvedModel=null; throw new Error('API_ERROR: '+response.status+' MODEL='+model+' '+errText); }
   const data=await response.json(); const cand=(data.candidates&&data.candidates[0])||null; const parts=(cand&&cand.content&&cand.content.parts)||[];
   const text=parts.map(p=>p.text||'').join('').trim(); if(!text) throw new Error('EMPTY_RESPONSE'); return text;
@@ -819,7 +821,7 @@ async function callClaudeAPIChat(system, messages, maxTokens){
     parts:[{text:m.text}]
   }));
   const payload = JSON.stringify({
-    systemInstruction:{parts:[{text:system}]},
+    systemInstruction:{parts:[{text:system+window.ARES_RULES}]},
     contents,
     generationConfig:{maxOutputTokens:maxTokens||400, temperature:0.7}
   });
@@ -1016,13 +1018,7 @@ function speakAIReply(text){
   // Do not read the Turkish correction aloud; speak only the natural English reply.
   const english = String(text).split(/📝\s*Düzeltme:/i)[0].trim();
   if(!english) return;
-  try{
-    window.speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(english);
-    u.lang='en-US';
-    u.rate=0.92;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+  ARES_TTS.say(english, 0.95);
 }
 function setAIVoiceButton(){
   const btn=document.getElementById('ai-voice-btn');
@@ -1737,7 +1733,7 @@ function viewStoryTopic(id,t){
 let essentialProState={id:null,mode:'learn',idx:0,cat:'Tümü'};
 const ESSENTIAL_100 = [{"cat": "Sohbeti Başlatma", "en": "How’s it going?", "tr": "nasıl gidiyor?"}, {"cat": "Sohbeti Başlatma", "en": "How have you been?", "tr": "nasılsın / nasıl gidiyor?"}, {"cat": "Sohbeti Başlatma", "en": "What have you been up to?", "tr": "son zamanlarda neler yapıyorsun?"}, {"cat": "Sohbeti Başlatma", "en": "How was your day?", "tr": "günün nasıldı?"}, {"cat": "Sohbeti Başlatma", "en": "What are you up to?", "tr": "ne yapıyorsun / ne var ne yok?"}, {"cat": "Sohbeti Başlatma", "en": "How did it go?", "tr": "nasıl geçti?"}, {"cat": "Sohbeti Başlatma", "en": "What do you think?", "tr": "sen ne düşünüyorsun?"}, {"cat": "Sohbeti Başlatma", "en": "What about you?", "tr": "peki ya sen?"}, {"cat": "Sohbeti Başlatma", "en": "Tell me more.", "tr": "biraz daha anlat."}, {"cat": "Sohbeti Başlatma", "en": "Really? How come?", "tr": "gerçekten mi? nasıl yani / neden?"}, {"cat": "Cevaba Başlama", "en": "To be honest, ...", "tr": "dürüst olmak gerekirse..."}, {"cat": "Cevaba Başlama", "en": "I think...", "tr": "bence / düşünüyorum ki..."}, {"cat": "Cevaba Başlama", "en": "I guess...", "tr": "sanırım..."}, {"cat": "Cevaba Başlama", "en": "I’d say...", "tr": "ben ... derdim."}, {"cat": "Cevaba Başlama", "en": "For me, ...", "tr": "benim için / bana göre..."}, {"cat": "Cevaba Başlama", "en": "As far as I know, ...", "tr": "bildiğim kadarıyla..."}, {"cat": "Cevaba Başlama", "en": "If you ask me, ...", "tr": "bana sorarsan..."}, {"cat": "Cevaba Başlama", "en": "The way I see it, ...", "tr": "benim gördüğüm kadarıyla..."}, {"cat": "Cevaba Başlama", "en": "It seems to me that...", "tr": "bana öyle geliyor ki..."}, {"cat": "Cevaba Başlama", "en": "The main reason is...", "tr": "asıl sebep..."}, {"cat": "Zaman Kazanma", "en": "Let me think for a second.", "tr": "bir saniye düşüneyim."}, {"cat": "Zaman Kazanma", "en": "That’s a good question.", "tr": "bu iyi bir soru."}, {"cat": "Zaman Kazanma", "en": "Give me a second.", "tr": "bir saniye ver."}, {"cat": "Zaman Kazanma", "en": "I’m not sure, but...", "tr": "emin değilim ama..."}, {"cat": "Zaman Kazanma", "en": "It depends.", "tr": "duruma göre / değişir."}, {"cat": "Zaman Kazanma", "en": "How can I put it?", "tr": "nasıl desem?"}, {"cat": "Zaman Kazanma", "en": "Let me see...", "tr": "bir bakayım / düşüneyim..."}, {"cat": "Zaman Kazanma", "en": "If I had to choose, ...", "tr": "seçmek zorunda olsaydım..."}, {"cat": "Zaman Kazanma", "en": "I’ve never really thought about it.", "tr": "bunu daha önce pek düşünmedim."}, {"cat": "Zaman Kazanma", "en": "Come to think of it, ...", "tr": "düşününce / şimdi düşününce..."}, {"cat": "Sohbeti Sürdürme", "en": "I know what you mean.", "tr": "ne demek istediğini anlıyorum."}, {"cat": "Sohbeti Sürdürme", "en": "I see what you mean.", "tr": "ne demek istediğini anlıyorum."}, {"cat": "Sohbeti Sürdürme", "en": "That makes sense.", "tr": "bu mantıklı."}, {"cat": "Sohbeti Sürdürme", "en": "That’s a good point.", "tr": "bu iyi bir nokta."}, {"cat": "Sohbeti Sürdürme", "en": "Exactly.", "tr": "aynen / tam olarak."}, {"cat": "Sohbeti Sürdürme", "en": "That’s exactly what I mean.", "tr": "tam olarak demek istediğim bu."}, {"cat": "Sohbeti Sürdürme", "en": "I hadn’t thought about that.", "tr": "bunu düşünmemiştim."}, {"cat": "Sohbeti Sürdürme", "en": "You know what I mean?", "tr": "ne demek istediğimi anlıyorsun, değil mi?"}, {"cat": "Sohbeti Sürdürme", "en": "It’s hard to explain.", "tr": "açıklaması zor."}, {"cat": "Sohbeti Sürdürme", "en": "What I mean is...", "tr": "demek istediğim şu ki..."}, {"cat": "Katılma & Karşı Görüş", "en": "I totally agree.", "tr": "tamamen katılıyorum."}, {"cat": "Katılma & Karşı Görüş", "en": "I couldn’t agree more.", "tr": "daha fazla katılamazdım / kesinlikle katılıyorum."}, {"cat": "Katılma & Karşı Görüş", "en": "I see your point, but...", "tr": "ne demek istediğini anlıyorum ama..."}, {"cat": "Katılma & Karşı Görüş", "en": "That’s true, but...", "tr": "bu doğru ama..."}, {"cat": "Katılma & Karşı Görüş", "en": "I’m not sure I agree.", "tr": "katıldığımdan emin değilim."}, {"cat": "Katılma & Karşı Görüş", "en": "I don’t think so.", "tr": "ben öyle düşünmüyorum."}, {"cat": "Katılma & Karşı Görüş", "en": "You may be right, but...", "tr": "haklı olabilirsin ama..."}, {"cat": "Katılma & Karşı Görüş", "en": "I’m not convinced.", "tr": "ikna olmuş değilim."}, {"cat": "Katılma & Karşı Görüş", "en": "I agree up to a point.", "tr": "bir noktaya kadar katılıyorum."}, {"cat": "Katılma & Karşı Görüş", "en": "I get your point, but...", "tr": "ne demek istediğini anlıyorum ama..."}, {"cat": "Tercih & Karar", "en": "I prefer...", "tr": "... tercih ederim."}, {"cat": "Tercih & Karar", "en": "I’d rather...", "tr": "... yapmayı tercih ederim."}, {"cat": "Tercih & Karar", "en": "I’d go with...", "tr": "... seçerdim."}, {"cat": "Tercih & Karar", "en": "I’d probably choose...", "tr": "muhtemelen ... seçerdim."}, {"cat": "Tercih & Karar", "en": "I’m more into...", "tr": "... daha çok seviyorum / ilgimi çekiyor."}, {"cat": "Tercih & Karar", "en": "I’m not really into it.", "tr": "pek bana göre değil."}, {"cat": "Tercih & Karar", "en": "I don’t mind.", "tr": "benim için fark etmez."}, {"cat": "Tercih & Karar", "en": "Either one is fine with me.", "tr": "ikisi de bana uyar."}, {"cat": "Tercih & Karar", "en": "It’s up to you.", "tr": "sana kalmış."}, {"cat": "Tercih & Karar", "en": "It depends on my mood.", "tr": "ruh halime bağlı."}, {"cat": "Tepki & Duygular", "en": "That sounds great.", "tr": "kulağa harika geliyor."}, {"cat": "Tepki & Duygular", "en": "I’m glad to hear that.", "tr": "bunu duyduğuma sevindim."}, {"cat": "Tepki & Duygular", "en": "I’m sorry to hear that.", "tr": "bunu duyduğuma üzüldüm."}, {"cat": "Tepki & Duygular", "en": "No way!", "tr": "yok artık! / olamaz!"}, {"cat": "Tepki & Duygular", "en": "That’s surprising.", "tr": "bu şaşırtıcı."}, {"cat": "Tepki & Duygular", "en": "That must be difficult.", "tr": "bu zor olmalı."}, {"cat": "Tepki & Duygular", "en": "I’m looking forward to it.", "tr": "dört gözle bekliyorum."}, {"cat": "Tepki & Duygular", "en": "I’m a bit nervous about it.", "tr": "bu konuda biraz gerginim."}, {"cat": "Tepki & Duygular", "en": "It was worth it.", "tr": "buna değdi."}, {"cat": "Tepki & Duygular", "en": "I’m used to it.", "tr": "buna alışığım."}, {"cat": "Anlamadığında & Düzeltme", "en": "Could you say that again?", "tr": "bunu tekrar söyler misin?"}, {"cat": "Anlamadığında & Düzeltme", "en": "Could you speak a little slower?", "tr": "biraz daha yavaş konuşabilir misin?"}, {"cat": "Anlamadığında & Düzeltme", "en": "What do you mean?", "tr": "ne demek istiyorsun?"}, {"cat": "Anlamadığında & Düzeltme", "en": "I’m not sure I understand.", "tr": "anladığımdan emin değilim."}, {"cat": "Anlamadığında & Düzeltme", "en": "What does that mean?", "tr": "bu ne demek?"}, {"cat": "Anlamadığında & Düzeltme", "en": "Could you explain that?", "tr": "bunu açıklayabilir misin?"}, {"cat": "Anlamadığında & Düzeltme", "en": "Did you mean...?", "tr": "... demek mi istedin?"}, {"cat": "Anlamadığında & Düzeltme", "en": "That’s not what I meant.", "tr": "demek istediğim o değildi."}, {"cat": "Anlamadığında & Düzeltme", "en": "I didn’t mean it like that.", "tr": "onu o şekilde demek istemedim."}, {"cat": "Anlamadığında & Düzeltme", "en": "Let me say that again.", "tr": "tekrar söyleyeyim."}, {"cat": "Günlük Doğal İfadeler", "en": "No worries.", "tr": "sorun değil."}, {"cat": "Günlük Doğal İfadeler", "en": "It doesn’t really matter.", "tr": "pek önemli değil / fark etmez."}, {"cat": "Günlük Doğal İfadeler", "en": "Sounds good to me.", "tr": "bana uyar / kulağa iyi geliyor."}, {"cat": "Günlük Doğal İfadeler", "en": "I have no idea.", "tr": "hiçbir fikrim yok."}, {"cat": "Günlük Doğal İfadeler", "en": "I’m just kidding.", "tr": "sadece şaka yapıyorum."}, {"cat": "Günlük Doğal İfadeler", "en": "It slipped my mind.", "tr": "aklımdan çıktı / unuttum."}, {"cat": "Günlük Doğal İfadeler", "en": "It happens.", "tr": "olur böyle şeyler."}, {"cat": "Günlük Doğal İfadeler", "en": "Fair enough.", "tr": "tamam, makul / haklısın."}, {"cat": "Günlük Doğal İfadeler", "en": "That works for me.", "tr": "bana uyar."}, {"cat": "Günlük Doğal İfadeler", "en": "Let’s call it a day.", "tr": "bugünlük bu kadar yeter."}, {"cat": "Sosyal & Planlama", "en": "Are you free later?", "tr": "sonra müsait misin?"}, {"cat": "Sosyal & Planlama", "en": "Let’s catch up soon.", "tr": "yakında buluşup konuşalım."}, {"cat": "Sosyal & Planlama", "en": "Something came up.", "tr": "bir iş çıktı."}, {"cat": "Sosyal & Planlama", "en": "I’m running a bit late.", "tr": "biraz gecikiyorum."}, {"cat": "Sosyal & Planlama", "en": "What time works for you?", "tr": "saat kaç sana uyar?"}, {"cat": "Sosyal & Planlama", "en": "I’ll let you know.", "tr": "sana haber veririm."}, {"cat": "Sosyal & Planlama", "en": "I’ll get back to you.", "tr": "sana geri dönerim / haber veririm."}, {"cat": "Sosyal & Planlama", "en": "I’m on my way.", "tr": "yoldayım."}, {"cat": "Sosyal & Planlama", "en": "Take your time.", "tr": "acele etme / rahat ol."}, {"cat": "Sosyal & Planlama", "en": "Keep me posted.", "tr": "beni haberdar et."}];
 const ESSENTIAL_CATEGORIES=['Tümü',...Array.from(new Set(ESSENTIAL_100.map(x=>x.cat)))];
-function essentialKey(en){return String(en||'').toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();}
+function essentialKey(en){return String(en||'').toLowerCase().replace(/t[üu]rk[iıi̇]+ye/g,'turkey').replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();}
 const ESSENTIAL_LEGACY_KEYS=new Set(["How's it going?", "Long time no see!", "What have you been up to?", "How do you know each other?", "What do you do for a living?", "How was your day?", "What are you up to today?", "How have you been?", "Nice to meet you.", "Keep in touch!", "Let me think for a second.", "That's a good question.", "I'm not sure, but...", "I'd say...", "It depends.", "Give me a moment.", "How can I put it?", "What I mean is...", "Let me see...", "If I had to choose...", "Could you speak a bit slower, please?", "Could you repeat that, please?", "What do you mean by that?", "I don't understand.", "Could you say that again?", "I'm not sure I understand.", "What does that mean?", "How do you say this in English?", "Could you explain that?", "Did you mean...?", "In my opinion, ...", "To be honest, ...", "If you ask me, ...", "As far as I'm concerned, ...", "I think...", "I guess...", "It seems to me that...", "From my point of view, ...", "The way I see it, ...", "As far as I know, ...", "I agree with you.", "I don't think so.", "That makes sense.", "I'm not sure about that.", "I totally agree.", "I see your point, but...", "That's true, but...", "I'm not sure I agree.", "I disagree because...", "You may be right, but...", "I prefer...", "I'd rather...", "My first choice would be...", "I'm more into...", "Either one is fine with me.", "I don't mind.", "It depends on my mood.", "I'd go with...", "Both sound good, but...", "I'd probably choose...", "Could you do me a favor?", "Would you mind helping me?", "Do you need any help?", "Is it okay if I use this?", "Could you give me a hand?", "Let me know if you need anything.", "Thanks in advance!", "Could you help me with this?", "Would it be possible to...?", "Can I ask you something?", "That sounds like a great idea!", "That's great!", "I'm glad to hear that.", "I'm sorry to hear that.", "No way!", "Really? Tell me more.", "That must be difficult.", "I'm really looking forward to it.", "I'm a bit nervous about it.", "It slipped my mind.", "Are you free this weekend?", "Let's catch up soon.", "Something has come up.", "Can we reschedule for another time?", "I'm running a bit late.", "It depends on my schedule.", "Let's call it a day.", "I have to run now.", "What time works for you?", "I'll get back to you later.", "How much does this cost?", "Where can I buy a ticket?", "Could I have the bill, please?", "I'd like to check in.", "I have a reservation.", "How do I get to the city center?", "Is this seat taken?", "Could you show me on the map?", "I'm just looking, thanks.", "Could I get this to go?"].map(essentialKey));
 const ESSENTIAL_META=Object.fromEntries(ESSENTIAL_100.map(x=>[essentialKey(x.en),x]));
 function ensureEssential100(t){
@@ -1913,15 +1909,86 @@ function esc(s){
 function escJs(s){
   return (s===undefined||s===null?'':String(s)).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
 }
+// Ders cümleleri: doğal Gemini sesi (önbellekli, Ares Speaking ile ortak); yoksa cihazın en iyi İngilizce sesi
+const ARES_TTS=(function(){
+  const API='https://generativelanguage.googleapis.com/v1beta/models/';
+  const MODELS=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
+  const CACHE='ares-tts-v1', VOICE='Kore';
+  const mem=new Map(); let offUntil=0, mIdx=0, AC=null, cur=null, tok=0;
+  const ckey=(v,t)=>'https://ares-tts.invalid/'+v+'/'+encodeURIComponent(t);
+  function key(){ try{ return restoreApiKeyPersistent()||''; }catch(e){ return ''; } }
+  function actx(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; try{ AC=new C({sampleRate:24000}); }catch(e){ AC=new C(); } } if(AC.state==='suspended') AC.resume().catch(()=>{}); }catch(e){} return AC; }
+  function b64(b){ const s=atob(b),u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+  async function bytes(text,slow){
+    const v=slow?VOICE+'-slow':VOICE, id=v+'|'+text;
+    if(mem.has(id)) return mem.get(id);
+    try{ if('caches' in window){ const c=await caches.open(CACHE); const r=await c.match(ckey(v,text)); if(r){ const u=new Uint8Array(await r.arrayBuffer()); mem.set(id,u); return u; } } }catch(e){}
+    const k=key(); if(!k||Date.now()<offUntil||!navigator.onLine) return null;
+    const p=(async()=>{
+      for(let i=mIdx;i<MODELS.length;i++){
+        try{
+          const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
+          const how=slow?'Say this slowly and very clearly, like a patient English teacher, with small pauses between words: ':'Say this naturally and clearly, like a friendly English teacher: ';
+          const r=await fetch(API+MODELS[i]+':generateContent',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},
+            body:JSON.stringify({contents:[{parts:[{text:how+text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}}})});
+          clearTimeout(tm);
+          if(r.status===429){ offUntil=Date.now()+10*60*1000; return null; }
+          if(!r.ok){ if(r.status===404||r.status===400){ mIdx=i+1; continue; } return null; }
+          const d=await r.json().catch(()=>({}));
+          const part=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts||[]).find(x=>x.inlineData&&x.inlineData.data);
+          if(!part) return null;
+          const u=b64(part.inlineData.data);
+          try{ if('caches' in window){ const c=await caches.open(CACHE); await c.put(ckey(v,text),new Response(u)); } }catch(e){}
+          mem.set(id,u); return u;
+        }catch(e){ return null; }
+      }
+      return null;
+    })();
+    mem.set(id,p); const u=await p; if(!u) mem.delete(id); return u;
+  }
+  function stop(){ tok++; if(cur){ try{ cur.stop(); }catch(e){} cur=null; } try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} }
+  function play(u8,t){
+    const c=actx(); if(!c||t!==tok) return false;
+    try{
+      const n=u8.length>>1, dv=new DataView(u8.buffer,u8.byteOffset,n*2), f=new Float32Array(n);
+      for(let i=0;i<n;i++) f[i]=dv.getInt16(i*2,true)/32768;
+      const b=c.createBuffer(1,n,24000); b.getChannelData(0).set(f);
+      const s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); cur=s; s.onended=()=>{ if(cur===s) cur=null; }; s.start(); return true;
+    }catch(e){ return false; }
+  }
+  function bestVoice(){
+    const v=((window.speechSynthesis&&speechSynthesis.getVoices&&speechSynthesis.getVoices())||[]).filter(x=>/^en[-_]/i.test(x.lang));
+    if(!v.length) return null;
+    const sc=x=>{ const n=x.name||''; let s=0;
+      if(/premium|enhanced|neural|natural|siri/i.test(n)) s+=10;
+      if(/google|samantha|ava|allison|zoe|evan|nathan|aaron|nicky|serena|daniel|karen|moira/i.test(n)) s+=5;
+      if(/US/i.test(x.lang)) s+=2; else if(/GB/i.test(x.lang)) s+=1;
+      if(/compact|novelty|bad news|bells|bubbles|whisper|zarvox|trinoids|albert|cellos|organ|jester|superstar|boing|wobble|good news|hysterical|junior|ralph|fred|kathy/i.test(n)) s-=20;
+      return s; };
+    return v.sort((a,b)=>sc(b)-sc(a))[0];
+  }
+  function device(text,rate){
+    try{ if(!('speechSynthesis' in window)) return; const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
+      const vo=bestVoice(); if(vo){ u.voice=vo; u.lang=vo.lang; } speechSynthesis.speak(u); }catch(e){}
+  }
+  async function say(text,rate){
+    text=String(text||'').replace(/…/g,'').trim(); if(!text) return;
+    stop(); const t=tok; actx();
+    const slow=(rate||1)<0.9;
+    if(key()&&Date.now()>=offUntil){
+      const u=await Promise.race([bytes(text,slow),new Promise(r=>setTimeout(()=>r('slow'),4500))]);
+      if(t!==tok) return;
+      if(u&&u!=='slow'&&play(u,t)) return;
+    }
+    if(t!==tok) return;
+    device(text,rate||1);
+  }
+  return {say,stop};
+})();
+window.aresSay=ARES_TTS.say;
 function speak(text){
-  try{
-    if(!('speechSynthesis' in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    u.rate = progress.speechRate || 1;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+  if(!text) return;
+  ARES_TTS.say(text, progress.speechRate || 1);
 }
 function toggleSpeechRate(){
   progress.speechRate = progress.speechRate>=1 ? 0.65 : 1;
@@ -1933,17 +2000,11 @@ function spk(text){
   return `<button class="spk" title="Dinle" onclick="event.stopPropagation(); speak('${escJs(text)}')">🔊</button><button class="spk" title="Yavaş dinle" onclick="event.stopPropagation(); speakRate('${escJs(text)}', 0.5)">🐢</button><button class="spk mic" title="Telaffuz pratiği (mikrofon)" onclick="event.stopPropagation(); practicePronunciation('${escJs(text)}', this)">🎤</button>`;
 }
 function speakRate(text, rate){
-  try{
-    if(!('speechSynthesis' in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+  if(!text) return;
+  ARES_TTS.say(text, rate);
 }
 function normalizePracticeText(s, opts={}){
-  let x=(s||'').normalize('NFKC').toLowerCase()
+  let x=(s||'').normalize('NFKC').toLowerCase().replace(/t[üu]rk[iıi̇]+ye/g,'turkey')
     .replace(/[\u2018\u2019\u0060\u00b4]/g, "'")
     .replace(/[\u201c\u201d]/g, '"');
   if(opts.ignorePunctuation!==false) x=x.replace(/[^a-z0-9\s]/g,' ');
@@ -4225,7 +4286,7 @@ const LH_BUILDER_TASKS={
 11:{focus:'Passive + adjective to infinitive / nature',tr:'Bu bölge her yıl binlerce turist tarafından ziyaret edilir.',ans:'This area is visited by thousands of tourists every year.',words:'important / plastic / reduce / it / to / is',wordsAns:'It is important to reduce plastic.',free:'Doğa veya plastik kirliliği hakkında cause/effect içeren kendi cümleni yaz.'},
 12:{focus:'Reported speech + past perfect + opinions',tr:'O, haberlerin güvenilir olmadığını söyledi.',ans:'He said that the news was not reliable.',words:'film / had / started / we / before / arrived / the',wordsAns:'The film had started before we arrived.',free:'TV, internet haberi veya reklamlar hakkında In my view / Personally, I think ile kendi görüşünü yaz.'}
 };
-function lhNormSentence(x){return String(x||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();}
+function lhNormSentence(x){return String(x||'').toLowerCase().replace(/t[üu]rk[iıi̇]+ye/g,'turkey').replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();}
 function lhBuilderField(unit,n,label,prompt,placeholder){return `<div style="margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)"><b>${n}. ${label}</b><p class="hint" style="margin:7px 0 10px">${prompt}</p><textarea id="lhb-${unit}-${n}" rows="2" placeholder="${placeholder}" style="width:100%"></textarea><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="pill" onclick="lhBuilderCheck(${unit},${n})">✓ Kontrol Et</button></div><div id="lhb-fb-${unit}-${n}" style="margin-top:8px"></div></div>`;}
 function lhBuilderUI(unit){const t=LH_BUILDER_TASKS[unit];return `<h4 style="margin-bottom:6px">🧱 Sentence Builder · Unit ${unit}</h4><p class="hint"><b>Odak:</b> ${t.focus}. Önce kendin üret; sonra kontrol et.</p>${lhBuilderField(unit,1,'Türkçeden İngilizceye',t.tr,'İngilizce cümleni yaz...')}${lhBuilderField(unit,2,'Kelimelerle cümle kur',`<b>${t.words}</b>`,'Doğru sırayla cümleyi yaz...')}${lhBuilderField(unit,3,'Kendi cümlen',t.free,'Kendi gerçek cümleni yaz...')}<div class="row" style="margin-top:12px"><button class="pill primary" onclick="lhFriendSpeak('${unit}-builder');lhMarkSpeaking(${unit})">🎙️ Bu Cümleleri Speaking’de Kullan</button></div>`;}
 function lhBuilderCheck(unit,n){const t=LH_BUILDER_TASKS[unit], inp=document.getElementById(`lhb-${unit}-${n}`), fb=document.getElementById(`lhb-fb-${unit}-${n}`);if(!inp||!fb)return;const val=inp.value.trim();if(!val){fb.innerHTML='<span style="color:var(--danger)">Önce cümleni yaz.</span>';return;}if(n===3){const personal=lhStoreGet('ares_lh_personal',{});personal[String(unit)+'builder-free']=val;lhStoreSet('ares_lh_personal',personal);fb.innerHTML='<span style="color:var(--leaf);font-weight:800">✓ Kaydedildi.</span> <span class="hint">Şimdi bu cümleyi sesli kullan.</span>';return;}const correct=n===1?t.ans:t.wordsAns;const ok=lhNormSentence(val)===lhNormSentence(correct);if(ok){fb.innerHTML='<span style="color:var(--leaf);font-weight:800">✓ Doğru</span>';lhRecordResult(String(unit)+'builder'+n,true,correct,val);}else{fb.innerHTML=`<div style="color:var(--danger);font-weight:800">✗ Bir kez daha dene.</div><div style="margin-top:5px"><span class="hint">Doğru model:</span> <b>${correct}</b></div>`;lhRecordResult(String(unit)+'builder'+n,false,correct,val);}}
@@ -6472,7 +6533,7 @@ function colSpeakSay(text){
   if(!text||!('speechSynthesis' in window))return;
   try{
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.9; speechSynthesis.speak(u);
+    ARES_TTS.say(text, .95);
   }catch(e){}
 }
 function colSpeakParseJSON(raw){
@@ -8148,7 +8209,7 @@ const PLACEMENT_TIERS = [
     { q:"I ___ a student.", opts:["am","is","are","be"], a:0 },
     { q:"She ___ happy today.", opts:["am","is","are","isn't"], a:1 },
     { q:"___ you tired?", opts:["Is","Am","Are","Do"], a:2 },
-    { q:"We ___ from Turkey.", opts:["is","am","are","be"], a:2 },
+    { q:"We ___ from Türkiye.", opts:["is","am","are","be"], a:2 },
     { q:"It ___ cold outside.", opts:["am","is","are","were"], a:1 },
     { q:"They ___ my classmates.", opts:["is","am","are","be"], a:2 },
     { q:"My name ___ Erhan.", opts:["am","is","are","do"], a:1 },
@@ -8734,7 +8795,7 @@ function chunkTrainingHeader(){
   const s=chunkTrainingState;
   return `<div class="card hint"><b>🧠 Hafızaya Kazı</b> — kalıbı kategori tahmin ederek değil, gerçek iletişim niyetinden geri çağır: hatırla → tanı → boşluk doldur → üret. Yazımda büyük-küçük harf, noktalama ve apostrof önemsenmez; hedef kalıbı geri çağırman beklenir. Yanlış yaptığın kalıplar sonraki turlarda daha sık gelir. Tur: ${Math.min(s.pos+1,s.queue.length)}/${s.queue.length} · Puan: ${s.score}</div>`;
 }
-function normChunk(x){return (x||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();}
+function normChunk(x){return (x||'').toLowerCase().replace(/t[üu]rk[iıi̇]+ye/g,'turkey').replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();}
 function chunkBlankExample(r){
   const target=normChunk(r.phrase.replace(/\.\.\.$/,''));
   for(const ex of r.examples){

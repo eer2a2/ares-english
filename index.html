@@ -212,7 +212,7 @@ body.dark .v71-stats div{background:#233a3a}
 @keyframes v71fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.v71-overlay,.v71-card{animation:none}}
 .v72-speak-card{padding:14px 18px;border-left:3px solid #F2A93B;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.v69-offline-note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));z-index:90;background:#13233A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw}
+.v69-offline-note{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));pointer-events:none;z-index:90;background:#13233A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw}
 .v69-chiprow{display:flex;flex-wrap:wrap;gap:8px}.v69-level{border:0;cursor:pointer;background:#E4F1EF !important;color:#0E4544 !important;font:inherit;font-weight:700}
 .v68-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin-bottom:4px;-webkit-overflow-scrolling:touch}
 .v68-tab{flex:0 0 auto;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#E3DED2);background:var(--card,#fff);font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -241,6 +241,11 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
   .v66-lesson-header .btns{gap:6px !important}
   .v66-lesson-header .btns .pill{padding:8px 11px !important;font-size:13px !important}
 }
+/* v80: düğme ve etiket sıraları nefes alsın */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row>.pill,.row>button{margin:0}
+span.pill{display:inline-flex;align-items:center;min-height:32px;height:auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#E3DED2);background:var(--paper-dark,#F3EFE6);color:var(--ink,#24313A);font-weight:700;font-size:13px;line-height:1.2;white-space:nowrap}
+body.dark span.pill{background:rgba(255,255,255,.06)}
 </style>
 </head>
 <body data-ares-stage="10">
@@ -266,7 +271,7 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
    try{ const t=Number(localStorage.getItem(APPROVED_KEY)||0); if(!t || Date.now()-t>30*864e5) return false; }catch(e){ return false; }
    const l=document.getElementById("ares-app-lock"); if(l) l.remove();
    const n=document.createElement('div'); n.className='v69-offline-note'; n.setAttribute('role','status'); n.textContent='Çevrimdışı mod: internet gelince ilerlemen eşitlenecek.';
-   document.body.appendChild(n); setTimeout(()=>n.remove(),6000); return true;
+   document.body.appendChild(n); setTimeout(()=>n.remove(),3000); return true;
  }
  if(!window.supabase||typeof window.supabase.createClient!=='function'){
    if(offlineUnlock()) return;
@@ -450,9 +455,9 @@ body.dark .v67-levels .pill.v67-on{background:#FDE9BF !important;color:#13233A !
 .lh-station th,.lh-station td{padding:7px 4px;border-bottom:1px solid #567083}
 .lh-station td:last-child{color:#ffdc8c;font-weight:700}
 </style>
-<script src="./assets/sahneler.js?v=75"></script>
+<script src="./assets/sahneler.js?v=80"></script>
 <script src="./assets/program.js?v=79"></script>
-<script src="./ares-app.js?v=20261225-v79"></script>
+<script src="./ares-app.js?v=20261226-v80"></script>
 <script src="./assets/hatirlatma.js?v=76"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
