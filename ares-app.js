@@ -4281,6 +4281,7 @@ function viewStudyPractice(){
   const due=v66Safe(()=>getDueWords().length,0), mis=v66Safe(()=>progress.mistakes.length,0);
   const items=[
     ['🔄','Tekrar et', (due||mis)?`${due} kelime ve ${mis} hata bekliyor`:'Unuttuklarını zamanında tekrar et',"navigate('repeatcenter')",'v66-icon-amber'],
+    ['📐','Gramer','46 konu: kural, sesli cümle, kısa test',"ARES_GRAMER.home()",'v66-icon-teal'],
     ['🎙️','Canlı sohbet','Telefonla konuşur gibi, anında sesli cevap',"location.href='./speaking.html?view=live'",'v66-icon-teal'],
     ['🗣️','Telaffuz raporu','Cümleyi oku, kelime kelime geri bildirim al',"location.href='./speaking.html?view=pron'",'v66-icon-amber'],
     ['🎤','Konuşma pratiği','Koç, senaryolar, hızlı cevap',"location.href='./speaking.html'",'v66-icon-teal'],
@@ -4332,6 +4333,7 @@ function viewStudyRoutes(){
   ${lvChips}
   <div class="v66-chips">
     <button type="button" class="pill" onclick="openBeginnerIntro()">A1 · İlk tanışma</button>
+    <button type="button" class="pill" onclick="ARES_GRAMER.home()">Gramer konuları</button>
     <button type="button" class="pill" onclick="navigate('languagehub')">Language Hub B1</button>
     <button type="button" class="pill" onclick="navigate('placementtest')">Seviyemi Bul</button>
   </div>
@@ -4605,6 +4607,7 @@ function render(){
   else if(currentView==='weekly'){ crumbEl.textContent='Genel Bakış'; titleEl.textContent='Bu Hafta'; c.innerHTML = viewWeeklySummary(); }
   else if(currentView==='trips'){ crumbEl.textContent='Seyahat'; titleEl.textContent='✈️ My Trips'; c.innerHTML = viewTrips(); }
   else if(currentView==='lesson'){ const l = DATA.lessons.find(x=>x.no===currentLesson); crumbEl.textContent=currentLesson+'. Ders'+(lessonLevel(currentLesson)?' · '+lessonLevel(currentLesson):''); titleEl.textContent = lessonTitle(currentLesson) || (currentLesson+'. Ders'); c.innerHTML = viewLesson(l); scrollToHighlightedSentence(); }
+  else if(currentView==='gramer'){ crumbEl.textContent='Konu konu'; titleEl.textContent='Gramer'; c.innerHTML = ARES_GRAMER.view(); }
   else if(currentView==='tenses'){ crumbEl.textContent='Gramer'; titleEl.textContent='Tenses (Zamanlar)'; c.innerHTML = viewTenses(); }
   else if(currentView==='prefixsuffix'){ crumbEl.textContent='Gramer'; titleEl.textContent='Prefix / Suffix'; c.innerHTML = viewPrefixSuffix(); }
   else if(currentView==='aciklamalar'){ crumbEl.textContent='Gramer'; titleEl.textContent='Açıklamalar'; c.innerHTML = viewAciklamalar(); }
@@ -9678,7 +9681,7 @@ function doSearch(q){
 
 // ---------- kapatma ----------
 function updateTabbar(){
-  const map={dashboard:'dashboard',studyroutes:'studyroutes',lesson:'studyroutes',lessontest:'studyroutes',beginnerintro:'studyroutes',placementtest:'studypractice',studypractice:'studypractice',repeatcenter:'studypractice',vocabhub:'studypractice',flashcards:'studypractice',quizcenter:'studypractice',dictation:'studypractice',builder:'studypractice',shadowing:'studypractice',fastenglish:'studypractice',errorclinic:'studypractice',mistakes:'studypractice',wordbook:'studypractice',myenglish:'studypractice',collocations:'studypractice',chunks:'studypractice',studyprogress:'studyprogress',learningbrain:'studyprogress',generalassessment:'studypractice'};
+  const map={gramer:'studyroutes',tenses:'studyroutes',irregular:'studyroutes',phrasalhome:'studyroutes',dashboard:'dashboard',studyroutes:'studyroutes',lesson:'studyroutes',lessontest:'studyroutes',beginnerintro:'studyroutes',placementtest:'studypractice',studypractice:'studypractice',repeatcenter:'studypractice',vocabhub:'studypractice',flashcards:'studypractice',quizcenter:'studypractice',dictation:'studypractice',builder:'studypractice',shadowing:'studypractice',fastenglish:'studypractice',errorclinic:'studypractice',mistakes:'studypractice',wordbook:'studypractice',myenglish:'studypractice',collocations:'studypractice',chunks:'studypractice',studyprogress:'studyprogress',learningbrain:'studyprogress',generalassessment:'studypractice'};
   let key=map[currentView]; if(!key && /^languagehub/.test(currentView||'')) key='studyroutes';
   document.querySelectorAll('#ares-tabbar [data-tab]').forEach(b=>{ const on=b.dataset.tab===key; b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
 }
@@ -9724,7 +9727,7 @@ if(bootParams.get('from')==='speaking' && bootParams.get('return')==='dailyplan'
   const bootView=bootParams.get('view');
   const bootUnit=Number(bootParams.get('unit'));
   if(bootView==='hub' && ARES_HUB.hasRecall(bootUnit)) navigate('languagehubunit'+bootUnit,null,90);
-  else navigate(['studyroutes','studypractice','studyprogress'].includes(bootView)?bootView:'dashboard');
+  else navigate(['studyroutes','studypractice','studyprogress','gramer'].includes(bootView)?bootView:'dashboard');
 }
 updateDueBadge();
 setTimeout(()=>{ try{ v71CheckStreak(); }catch(e){} }, 1500);
@@ -9745,7 +9748,7 @@ document.addEventListener('click', function(e){
   const RELOAD_GUARD='ares_sync_reloaded_v1';
   const SYNC_EXACT=new Set([
     'ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal',
-    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1'
+    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1'
   ]);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;

@@ -1,3 +1,8 @@
+ARES ENGLISH v87 — GRAMER HARİTASI (2026-12-26)
+- Gramer › Konular: 46 konu (A1 12, A2 19, B1 15), assets/gramer.js. Her konu: kural, 5 cümleyi sesli söyleme, 5 soruluk test.
+  20 konu günlük derslerin içeriğini kullanır, 26 konu yeni yazıldı. 4/5 ile konu tamamlanır. Durum: ares_gramer_v1 (eşitlenir).
+- Konuşma programında 2 ve üzeri hata sayılan konu haritada "Tekrar et" olur, testi geçince sıfırlanır.
+
 ARES ENGLISH v86 — SADE SOL MENÜ (2026-12-26)
 - Menüden kalktı (veriler ve ekranlar duruyor): Gramer Notları, Dikte, Cümle Kur, Gezilerim, Sesli komut, Konu Ekle, Konuşma Refleksi.
 - Kelime Kalıpları ve Kalıp Cümleler, Kelime Defterim sekmelerinde; Phrasal Verbs ve Düzensiz Fiiller, Gramer sekmelerinde.
