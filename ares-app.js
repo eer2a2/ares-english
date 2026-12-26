@@ -4629,10 +4629,10 @@ function render(){
   else if(currentView==='trips'){ crumbEl.textContent='Seyahat'; titleEl.textContent='✈️ My Trips'; c.innerHTML = viewTrips(); }
   else if(currentView==='lesson'){ const l = DATA.lessons.find(x=>x.no===currentLesson); crumbEl.textContent=currentLesson+'. Ders'+(lessonLevel(currentLesson)?' · '+lessonLevel(currentLesson):''); titleEl.textContent = lessonTitle(currentLesson) || (currentLesson+'. Ders'); c.innerHTML = viewLesson(l); scrollToHighlightedSentence(); }
   else if(currentView==='gramer'){ crumbEl.textContent='Konu konu'; titleEl.textContent='Gramer'; c.innerHTML = ARES_GRAMER.view(); }
-  else if(currentView==='tenses'){ crumbEl.textContent='Gramer'; titleEl.textContent='Tenses (Zamanlar)'; c.innerHTML = viewTenses(); }
+  else if(currentView==='tenses'){ crumbEl.textContent='Gramer'; titleEl.textContent='Zamanlar'; c.innerHTML = ARES_ZAMAN.view(); }
   else if(currentView==='prefixsuffix'){ crumbEl.textContent='Gramer'; titleEl.textContent='Prefix / Suffix'; c.innerHTML = viewPrefixSuffix(); }
   else if(currentView==='aciklamalar'){ crumbEl.textContent='Gramer'; titleEl.textContent='Açıklamalar'; c.innerHTML = viewAciklamalar(); }
-  else if(currentView==='irregular'){ crumbEl.textContent='Gramer'; titleEl.textContent='Irregular Verbs'; c.innerHTML = viewIrregular(); }
+  else if(currentView==='irregular'){ crumbEl.textContent='Gramer'; titleEl.textContent='Düzensiz fiiller'; c.innerHTML = ARES_FIIL.view(); }
   else if(currentView==='irregularquiz'){ crumbEl.textContent='Gramer'; titleEl.textContent='Fiil Testi (V1/V2/V3)'; c.innerHTML = viewIrregularQuizPage(); nextIrregularQuiz(); }
   else if(currentView==='yenikelimeler'){ crumbEl.textContent='Kelime Defteri'; titleEl.textContent='Yeni Kelimeler'; c.innerHTML = viewYeniKelimeler(); }
   else if(currentView==='kelimelerim'){ crumbEl.textContent='Kelime Defteri'; titleEl.textContent='Kelimelerim'; c.innerHTML = viewKelimelerim(); }
@@ -9770,7 +9770,7 @@ document.addEventListener('click', function(e){
   const RELOAD_GUARD='ares_sync_reloaded_v1';
   const SYNC_EXACT=new Set([
     'ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal',
-    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1'
+    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1'
   ]);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;
