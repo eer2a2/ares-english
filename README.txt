@@ -1,3 +1,6 @@
+ARES ENGLISH v88 — OKUNUŞ DÜZELTMELERİ (2026-12-26)
+- 85 düzensiz fiilin okunuşu baştan yazıldı (brought: broot, said: sed, found: faund …). Zaman başlıklarındaki Türkçe İ hatası düzeltildi.
+
 ARES ENGLISH v87 — GRAMER HARİTASI (2026-12-26)
 - Gramer › Konular: 46 konu (A1 12, A2 19, B1 15), assets/gramer.js. Her konu: kural, 5 cümleyi sesli söyleme, 5 soruluk test.
   20 konu günlük derslerin içeriğini kullanır, 26 konu yeni yazıldı. 4/5 ile konu tamamlanır. Durum: ares_gramer_v1 (eşitlenir).
