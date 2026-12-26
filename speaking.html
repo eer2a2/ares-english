@@ -89,7 +89,7 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v83</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v84</div>
 </main></div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
@@ -3014,7 +3014,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   // v83: Language Hub ünitesi günün sahnesine bağlanır
   const HB=window.ARES_HUB||null;
   function hubFocus(){ return HB&&inProg()?HB.focus(S.sceneId):''; }
-  function hubCard(id){ const f=HB&&HB.forScene(id); return f?`<p class="sub" style="margin-top:12px">📘 Kitaptaki ilgili ünite: <b>${esc(f.title)}</b>${f.last===today()?' · ✓ bugün hatırladın':` <a class="pill" style="display:inline-block;text-decoration:none" href="./index.html?view=hub&unit=${f.unit}">⚡ Hatırla · 5 dk</a>`}</p>`:''; }
+  function hubCard(id){ const f=HB&&HB.forScene(id); return f?`<p class="sub" style="margin-top:12px">📘 İlgili ünite: <b>${esc(f.title)}</b>${f.last===today()?' · ✓ bugün hatırladın':` <a class="pill" style="display:inline-block;text-decoration:none" href="./index.html?view=hub&unit=${f.unit}">⚡ Hatırla · 5 dk</a>`}</p>`:''; }
   function lessonFocus(){
     if(!LS||!inProg()) return ''; const p=P.norm(load().prog); if(!p.lessons||!p.lessons[S.prog.n]) return '';
     const l=LS.lesson(S.prog.n);

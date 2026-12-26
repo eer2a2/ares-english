@@ -1,3 +1,8 @@
+ARES ENGLISH v84 — ÖZGÜN METİNLER (2026-12-26)
+- Language Hub 1-4. ünitelerde ders kitabından alınmış okuma, dinleme, e-posta, alıştırma ve fotoğraflar çıkarıldı;
+  aynı konu ve gramerle Ares için yazılmış özgün metinler ve alıştırmalar kondu. Kaydedilmiş kişisel cevaplar korunur.
+- Düzeltme: içinde düz kesme işareti olan seçenekler ve dinle düğmeleri çalışmıyordu.
+
 ARES ENGLISH v83 — LANGUAGE HUB: ADIM ADIM DERSLER, HATIRLA MODU (2026-12-26)
 - 5. ve 6. ünite baştan yazıldı (assets/hub.js): 8 ders × 10 kelime, 5 kalıp, gramer, özgün dinleme metni, 9 alıştırma, konuşma.
   Ders beş adım: Kelime, Gramer, Dinle, Alıştır, Konuş. Kalınan adım ares_lh_hub_v1 içinde saklanır ve eşitlenir.

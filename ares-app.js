@@ -2551,7 +2551,7 @@ function viewLanguageHub(){
   return `<div class="card" style="border-left:4px solid var(--accent);background:linear-gradient(135deg,var(--card),var(--paper-dark))">
     <div class="hint" style="font-weight:800;letter-spacing:.08em">LANGUAGE HUB · PRE-INTERMEDIATE</div>
     <h3 style="font-family:var(--serif);font-size:28px;margin:6px 0 8px">Kitaptan gerçek hayata</h3>
-    <p class="hint" style="font-size:14px">Kitaptaki müfredatı Ares pratiğine dönüştür: öğren → kalıpları gör → kendi hayatına uyarla → konuş → tekrar et.</p>
+    <p class="hint" style="font-size:14px">Kursta gördüğün konuları Ares pratiğine dönüştür: öğren → kalıpları gör → kendi hayatına uyarla → konuş → tekrar et.</p>
   </div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">${cards}</div>`;
 }
 function lhSpeak(text){ if(typeof speak==='function') speak(text); else if('speechSynthesis' in window){speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';speechSynthesis.speak(u);} }
@@ -2577,7 +2577,7 @@ function lhCheckText(id,answers){
   const sc=document.getElementById('lh-unit1-score'); if(sc)sc.textContent=lhQuizState.score+' / '+lhQuizState.total;
 }
 function lhResetUnit1(){lhQuizState={score:0,total:0,answered:{}};render();}
-function lhMC(id,q,opts,correct){return `<div id="lhq-${id}" style="padding:14px 0;border-bottom:1px solid var(--paper-dark)"><b>${q}</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${opts.map(o=>`<button class="pill" data-lh-answer="${o.replace(/"/g,'&quot;')}" onclick='lhCheck(${JSON.stringify(id)},${JSON.stringify(o)},${JSON.stringify(correct)})'>${o}</button>`).join('')}</div><div class="lh-feedback hint" style="margin-top:8px;font-weight:700"></div></div>`;}
+function lhMC(id,q,opts,correct){return `<div id="lhq-${id}" style="padding:14px 0;border-bottom:1px solid var(--paper-dark)"><b>${q}</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${opts.map(o=>`<button class="pill" data-lh-answer="${o.replace(/"/g,'&quot;')}" onclick="lhCheck(${esc(JSON.stringify(id))},${esc(JSON.stringify(o))},${esc(JSON.stringify(correct))})">${o}</button>`).join('')}</div><div class="lh-feedback hint" style="margin-top:8px;font-weight:700"></div></div>`;}
 function lhText(id,q,answers,placeholder='Cevabını yaz…'){return `<div style="padding:14px 0;border-bottom:1px solid var(--paper-dark)"><b>${q}</b><input id="lh-input-${id}" class="quiz-input" style="margin-top:10px" placeholder="${placeholder}"><button class="pill primary" onclick='lhCheckText(${JSON.stringify(id)},${esc(JSON.stringify(answers))})'>Kontrol Et</button><div id="lh-fb-${id}" class="hint" style="margin-top:8px;font-weight:700"></div></div>`;}
 function lhExerciseBlock(title,subtitle,html){return `<details class="card" style="margin-top:16px" open><summary style="cursor:pointer;font-weight:800;font-size:18px">${title}</summary><p class="hint">${subtitle}</p>${html}</details>`;}
 function lhSavePersonal(id){
@@ -2609,13 +2609,13 @@ function lhSectionHead(id,icon,title,sub=''){
 const LH_UNIT1_PRACTICE = [
   {
     glossary: [['break the ice','sohbetin başındaki gerginliği azaltmak','I asked about the course to break the ice.'],['politics','siyaset','They rarely discuss politics at work.'],['psychology','psikoloji','She studied psychology at university.'],['religion','din','Religion can be a personal topic.'],['social life','sosyal hayat','My social life is busier at weekends.'],['conversation','sohbet','We had a short conversation after class.'],['relationship','ilişki','They have a good working relationship.'],['successful','başarılı','The conversation was successful.'],['tip','ipucu, tavsiye','She gave me a useful tip.'],['topic','konu','Travel is an easy topic to start with.'],['colleague','iş arkadaşı','A colleague helped me with the report.'],['relative','akraba','Several of my relatives live nearby.'],['stranger','tanımadığın kişi','A stranger asked me for directions.']],
-    dialogue: 'Host: How can we start a conversation with a stranger? Guest: Start with a smile. Say something positive about the place or situation. Then ask a simple question. Host: What else can we ask about? Guest: Ask about other people, but don’t criticise them. You don’t know who they know. Interests and studies are safe topics. Give answers as well as asking questions. Host: When can we ask something personal? Guest: When both people feel more relaxed. At first, don’t discuss sensitive topics like religion or politics.',
-    pairs: [['Where do people often meet for the first time?', 'People often meet at work, in class or through friends.'],['How do you usually start a conversation with someone you have just met?', 'I smile and ask a simple question about the place.'],['What other topics are easy to talk about with new people?', 'I find it easy to talk about hobbies, food and travel.'],['How many relatives do you have? How often do you see them all?', 'I have quite a few relatives. I see most of them on holidays.'],['How many of your colleagues or other students in your class are also your friends?', 'Two of my colleagues are close friends. We sometimes have lunch together.'],['Do you find it easy to talk to strangers? Why or why not?', 'It depends. It’s easier when we have something in common.'],['Write six questions for a new classmate, then add two of your own.', 'Do you come from a large family? What do you do in your free time? Where did you study? What are you studying now? What’s your favourite place? Where did you go last weekend? Do you like travelling alone? Have you ever taken an English course abroad?']],
+    dialogue: 'Host: Today’s message is from Aylin. She starts a new job on Monday, and she’s nervous about small talk. Guest: Don’t worry, Aylin. Before you speak, look around the room. Is there a nice plant? A funny cup? A small comment can start the conversation. Host: And if the other person gives a short answer? Guest: Don’t worry about that. Some people are shy, or just busy. Try again another day. Host: What about names? I always forget them! Guest: Try to remember one new name each day, not ten. And people like it when you really listen to them. Host: And if I have no ideas at all? Guest: You can always mention the weather!',
+    pairs: [['Do you talk to people on the bus or in a lift? What do you say?', 'Sometimes. I usually say something about the weather.'],['What do you talk about with your colleagues at lunch?', 'We talk about food, football and our weekend plans.'],['Who do you talk to when you have a problem?', 'I usually call my brother. He’s a good listener.'],['How did you meet your best friend?', 'We were in the same class. He asked me for a pen!'],['Is it easier for you to talk or to listen? Why?', 'Listening is easier for me, because I’m a bit shy.'],['Write five questions for a new colleague.', 'Where did you work before? How do you get to work? Do you like your new office? Have you met everybody? What do you do after work?']],
     writing: ['Kısa bir About Me profili yaz. İşini veya eğitimini, sevdiğin ve sevmediğin şeyleri, kişiliğini anlat. Kaydetmeden önce grameri, kelime seçimini ve yazımı kontrol et.', 'I’m Deniz and I work in an office. I enjoy reading and taking photos, but I don’t like crowded places. I’m curious and a little quiet at first. I’m learning English so I can meet more people when I travel.']
   },
   {
     glossary: [['blog (isim)','düzenli yazı yayımlanan site','I read a travel blog every week.'],['blog (fiil)','blog yazmak','She blogs about local food.'],['culture','kültür','I like learning about different cultures.'],['subscriber','abone','The channel has thousands of subscribers.'],['keen on','bir şeye meraklı','I’m keen on travelling.'],['every so often','ara sıra','Every so often, I read a cooking blog.'],['book lover','kitap meraklısı','My sister is a book lover.'],['article','makale, yazı','I read an article about travel.'],['follow','takip etmek','I follow two travel blogs.'],['now and again','ara sıra','I watch travel videos now and again.']],
-    dialogue: 'Host: What is Humans of New York about? Guest: It shares portraits and stories from people in New York. Most of the time, Brandon photographs and interviews ordinary New Yorkers. Every so often, he includes someone well known. Host: Why do you think readers enjoy it? Guest: They can learn something unexpected about another person’s life.',
+    dialogue: 'Host: Our guest today is Petra. Petra, tell us about your page, One Bench. Guest: Well, there’s an old bench near my house. Every Saturday, I sit there for an hour. If someone sits next to me, I ask one question. What was the best part of your week? Host: And do people answer? Guest: Most of the time, yes. Now and again, someone stays for the whole hour! I write the answer on my page, but I never use names. Host: Why do people like it? Guest: Because the answers are small and true. Last week, a man said, my soup was perfect.',
     pairs: [['What websites do you visit most often?','I usually visit news websites. I like to know what’s happening around the world.'],['How often do you watch videos in English?','I watch them two or three times a week.'],['Do you ever leave comments online?','Hardly ever. I usually just read what other people write.']],
     writing: ['Dijital alışkanlıklarını 4–5 cümleyle anlat. Üç farklı sıklık ifadesi kullan.','I usually read the news in the morning. I watch travel videos now and again. I hardly ever post comments.']
   },
@@ -2698,53 +2698,52 @@ function lhGlossary(index){
 
 function lhBookPractice11(){
  const grammar = [
-   ['Do / Does / Did + özne + fiilin yalın hâli', 'Does your colleague work here?'],
-   ['Soru sözcüğü + do / does / did + özne + yalın fiil', 'Where did you meet your friend?'],
-   ['Am / Is / Are + özne (+ fiil-ing)', 'Are you enjoying the course?'],
-   ['Was / Were + özne', 'Were you at the same school?'],
-   ['Have / Has + özne + fiilin üçüncü hâli', 'Have you ever started a conversation with a stranger?']
+   ['Do / Does / Did + özne + fiilin yalın hâli', 'Does your sister live near you?'],
+   ['Soru sözcüğü + do / does / did + özne + yalın fiil', 'Where did you buy that jacket?'],
+   ['Am / Is / Are + özne (+ fiil-ing)', 'Are you waiting for someone?'],
+   ['Was / Were + özne', 'Were you at home last night?'],
+   ['Have / Has + özne + fiilin üçüncü hâli', 'Have you ever ridden a horse?']
  ];
  const order = [
-   ['you / do / go / skiing / want / to','Do you want to go skiing?'],
-   ['does / what / do / he / weekends / at','What does he do at weekends?'],
-   ['did / you / meet / where / for coffee','Where did you meet for coffee?'],
-   ['you / tea / are / coffee / or / drinking','Are you drinking tea or coffee?'],
-   ['your / new colleagues / were / at the office','Were your new colleagues at the office?'],
-   ['you / been / have / ever / Mexico / to','Have you ever been to Mexico?'],
-   ['tried / that / she / has / new restaurant','Has she tried that new restaurant?']
+   ['like / you / would / some tea','Would you like some tea?'],
+   ['your / does / what time / start / lesson','What time does your lesson start?'],
+   ['park / did / where / you / the car','Where did you park the car?'],
+   ['raining / it / is / outside','Is it raining outside?'],
+   ['the shops / open / were / yesterday','Were the shops open yesterday?'],
+   ['you / Turkish coffee / tried / have / ever','Have you ever tried Turkish coffee?'],
+   ['your brother / a new flat / has / found','Has your brother found a new flat?']
  ];
  const correct = [
-   ['Why you did choose that topic?', 'Why did you choose that topic?'],
-   ['Have you ever meet a graphologist?', 'Have you ever met a graphologist?'],
-   ['What you are talking about?', 'What are you talking about?'],
-   ['Did they went to the cinema last night?', 'Did they go to the cinema last night?'],
-   ['Where you did put the new keyboard?', 'Where did you put the new keyboard?'],
-   ['What your best friend’s name is?', "What is your best friend’s name?"],
-   ['Did you anything nice last weekend?', 'Did you do anything nice last weekend?']
+   ['Where you do live?', 'Where do you live?'],
+   ['Have you ever eat sushi?', 'Have you ever eaten sushi?'],
+   ['Why she is laughing?', 'Why is she laughing?'],
+   ['Did you saw my keys?', 'Did you see my keys?'],
+   ['When the bus does leave?', 'When does the bus leave?'],
+   ['What your phone number is?', 'What is your phone number?', 'What’s your phone number?'],
+   ['Does he plays the guitar?', 'Does he play the guitar?']
  ];
  const people = [
-   ['Mia and Eva know each other well and spend time together. They are ___.','friends','strangers'],
-   ['Tom gives photography lessons. He is a ___.','teacher','colleague'],
-   ['I’m visiting my mother’s parents this weekend. They are my ___.','grandparents','students'],
-   ['I don’t know the people at the next table. They are ___.','strangers','parents'],
-   ['We work in the same office. We’re ___.','colleagues','students'],
-   ['My aunts, uncles and cousins are my ___.','relatives','teachers']
+   ['Ali and I have been close since primary school. We are ___.','friends','strangers'],
+   ['Defne helps children learn maths at a school. She is a ___.','teacher','customer'],
+   ['My father’s mother and father live in Konya. They are my ___.','grandparents','cousins'],
+   ['I have never seen the man at the bus stop before. He is a ___.','stranger','relative'],
+   ['Burak sits at the next desk in my office. He is my ___.','colleague','neighbour'],
+   ['We had dinner with my aunt, my uncle and my cousins. We had dinner with our ___.','relatives','classmates']
  ];
  const listen = [
-   ['___ something positive about the situation.','say'],['___ about other people.','ask'],
-   ['You don’t know who they ___.','know'],['Ask questions and ___ answers too.','give'],
-   ['When you ___ more relaxed, try a personal question.','feel'],
-   ['Don’t ___ religion or politics with someone you’ve just met.','discuss']
+   ['Before you speak, ___ around the room.','look'],['A small comment can ___ the conversation.','start'],
+   ['If the other person gives a short answer, don’t ___.','worry'],['Try to ___ one new name each day.','remember'],
+   ['People like it when you really ___ to them.','listen'],['You can always ___ the weather!','mention']
  ];
- const textQuestions = (type, rows) => rows.map(([prompt, answer], i) =>
-   lhText('11'+type+(i+1), esc(prompt), [answer.replaceAll('’', "'"), answer])).join('');
- return lhExerciseBlock('Grammar Hub 1.1 · Question forms','Kitaptaki A ve B alıştırmaları.',
+ const textQuestions = (type, rows) => rows.map(([prompt, ...answers], i) =>
+   lhText('11'+type+(i+1), esc(prompt), answers)).join('');
+ return lhExerciseBlock('Grammar · Question forms','Önce kalıba bak, sonra soruları kur.',
    grammar.map(([form, example]) => `<p><strong>${esc(form)}</strong><br>${esc(example)}</p>`).join('') +
    '<h4>A · Kelimeleri sırala</h4>' + textQuestions('ga', order) +
    '<h4>B · Sorudaki hatayı düzelt</h4>' + textQuestions('gb', correct)) +
-   lhExerciseBlock('Vocabulary Hub 1.1 · People','İnsanları ve aralarındaki ilişkiyi tanımla.',
+   lhExerciseBlock('Vocabulary · People','İnsanları ve aralarındaki ilişkiyi tanımla.',
      people.map(([prompt, answer, other], i) => lhMC('11vh'+(i+1), esc(prompt), i%2 ? [other, answer] : [answer, other], answer)).join('')) +
-   lhExerciseBlock('Listening 1.1 · Ayrıntıları yakala','Kelimeler: ask · discuss · feel · give · know · say.',
+   lhExerciseBlock('Listening · Ayrıntıları yakala','Yukarıdaki Ares audioscript’i dinle. Kelimeler: listen · look · mention · remember · start · worry.',
      textQuestions('ld', listen)) +
    lhExerciseBlock('Pronunciation · The alphabet','Harfleri dinle, tekrar et ve partnerine adını harf harf söyle.',
      Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ', letter => `<span style="display:inline-flex;align-items:center;gap:3px;margin:4px">${spk(letter)}<b>${letter}</b></span>`).join(''));
@@ -2779,99 +2778,119 @@ function lhConversationPractice(index){
    <button type="button" class="pill" onclick="lhFriendSpeak('1.${index+1}')">Ares Speaking’de pratik yap →</button>`);
 }
 
+function lhBlogReading12(){
+ return `<article class="card" style="line-height:1.75">
+     <h4>Three small blogs I love</h4>
+     <p>My phone is full of blogs, but I open only three of them every week. None of them is famous. Maybe that is why I like them.</p>
+     <h4>1 · One Shelf</h4>
+     <p>Ece is a <b>book lover</b> with a very small flat, so she has just one shelf. When she buys a new book, she has to give an old one away. She usually writes on Sunday evenings, and she always explains why a book stays or goes. She’s funny and honest.</p>
+     <h4>2 · Last Stop</h4>
+     <p>Marek is a <b>traveller</b>, but he hardly ever takes a plane. Once a month, he gets on a city bus and stays on it until the last stop. Then he takes photos of what he finds there: a tea garden, a football pitch, a sleeping dog. He is a quiet <b>photographer</b>, so there aren’t many words.</p>
+     <h4>3 · Grandma’s Drawer</h4>
+     <p>Nora is a <b>foodie</b> and a real <b>people person</b>. She found her grandmother’s old recipes in a kitchen drawer, and now she cooks one with a neighbour every week. Sometimes the food is terrible, and she shows that too!</p>
+   </article>
+   ${lhExerciseBlock('Reading Check · Ana fikir ve ayrıntılar','Önce hangi blogu okumak istediğini ve nedenini söyle. Sonra her soruya Ece, Marek veya Nora yaz.',
+     [
+       ['Who uses public transport for the blog?', 'Marek'],
+       ['Who cooks with other people?', 'Nora'],
+       ['Who doesn’t have much space at home?', 'Ece'],
+       ['Whose blog has more pictures than words?', 'Marek'],
+       ['Who shows mistakes too?', 'Nora'],
+       ['Who usually writes at the weekend?', 'Ece']
+     ].map(([question, answer], index) => lhText('12br'+(index+1), question, [answer])).join(''))}`;
+}
+
 function lhBookPractice12(){
  const missing = [
-   ['I n___ get bored writing my blog.','never'],
-   ['She’s s_______s late for work.','sometimes'],
-   ['They a_____ watch vlogs in their free time.','always'],
-   ['We’re n______y home before 11.','normally'],
-   ['He o__________y checks his social media accounts at work.','occasionally'],
-   ['I r_____ go online before starting work.','rarely'],
-   ['He o____ visits his relatives in Italy.','often']
+   ['I n____ drink coffee at night. It keeps me awake.','never'],
+   ['We s________ eat out on Fridays, but not every week.','sometimes'],
+   ['He a_____ locks the door twice. He never forgets.','always'],
+   ['They n_______ have lunch at one.','normally'],
+   ['I o___________ take a taxi, maybe twice a year.','occasionally'],
+   ['She r_____ gets angry. She’s very calm.','rarely'],
+   ['My cousins o____ come to see us in summer.','often']
  ];
  const placement = [
-   ['We go on holiday. (once a year)','We go on holiday once a year','Once a year, we go on holiday'],
-   ['They comment on online articles. (now and again)','They comment on online articles now and again','Now and again, they comment on online articles'],
-   ['I read online tips. (every so often)','I read online tips every so often','Every so often, I read online tips'],
-   ['She writes for popular magazines. (most of the time)','She writes for popular magazines most of the time','Most of the time, she writes for popular magazines'],
-   ['He takes his dog to the park. (three times a week)','He takes his dog to the park three times a week','Three times a week, he takes his dog to the park'],
-   ['We play computer games on Saturdays. (always)','We always play computer games on Saturdays','On Saturdays, we always play computer games'],
-   ['We meet up for a coffee on Sunday. (usually)','We usually meet up for a coffee on Sunday','Usually, we meet up for a coffee on Sunday','On Sunday, we usually meet up for a coffee','We meet up for a coffee on Sunday, usually']
+   ['I clean the kitchen. (twice a week)','I clean the kitchen twice a week','Twice a week, I clean the kitchen'],
+   ['We go camping. (every summer)','We go camping every summer','Every summer, we go camping'],
+   ['He cooks for his friends. (now and again)','He cooks for his friends now and again','Now and again, he cooks for his friends'],
+   ['She is late for class. (never)','She is never late for class','She’s never late for class'],
+   ['I work from home. (most of the time)','I work from home most of the time','Most of the time, I work from home'],
+   ['They play football after school. (always)','They always play football after school'],
+   ['I read in bed. (usually)','I usually read in bed','Usually, I read in bed']
  ];
  const types = [
-   ['Someone who likes animals','animal lover'],
-   ['A woman who has three children','mother of three'],
-   ['Someone who is very interested in food','foodie'],
-   ['Someone who enjoys seeing other places','traveller','traveler'],
-   ['Someone who follows or takes part in sports','sports fan'],
-   ['Someone who plays computer games','gamer'],
-   ['Someone who enjoys spending time with others','people person'],
-   ['Someone who loves reading','book lover'],
-   ['Someone who writes online regularly','blogger'],
-   ['Someone who listens to music regularly','music fan']
+   ['She has five cats and helps at an animal shelter.','animal lover'],
+   ['He has three daughters.','father of three'],
+   ['She tries a new restaurant every month.','foodie'],
+   ['He has visited thirty countries.','traveller','traveler'],
+   ['She never misses a match.','sports fan'],
+   ['He plays online with his friends every evening.','gamer'],
+   ['She loves parties and talks to everybody.','people person'],
+   ['He always has a novel in his bag.','book lover'],
+   ['She writes a post on her website every week.','blogger'],
+   ['He goes to a concert almost every month.','music fan']
  ];
  const phrases = [
-   ['I’m a ___ owner. I take it for a walk twice a day.','dog'],
-   ['I’m a big ___ drinker. Cappuccino is my favourite.','coffee'],
-   ['I’m a ___ of two. My wife and I have two daughters.','father'],
-   ['I’m a ___ person. I try not to worry or complain.','positive'],
-   ['I’m a ___ fan. My favourite team is Manchester United.','football']
+   ['I’m a cat ___. Mine is called Pamuk.','owner'],
+   ['I’m a tea ___. I have six glasses a day.','drinker'],
+   ['She’s a mother ___ two boys.','of'],
+   ['He’s a morning ___. He gets up at five.','person'],
+   ['We’re big tennis ___. We watch every match.','fans']
  ];
  const questions = (group, rows) => rows.map(([prompt, ...answers], i) =>
    lhText('12'+group+(i+1), esc((i+1)+'. '+prompt), answers)).join('');
- return lhExerciseBlock('Grammar Hub 1.2 · Frequency words and phrases','Sıklık zarfları ana fiilden önce, be ve can’den sonra gelir. Uzun sıklık ifadeleri çoğunlukla cümle başına veya sonuna gelir.',
-     '<p><i>I often read travel blogs. She is normally online. I can never read his handwriting.</i></p>' +
+ return lhExerciseBlock('Grammar · Frequency words and phrases','Sıklık zarfları ana fiilden önce, be ve can’den sonra gelir. Uzun sıklık ifadeleri çoğunlukla cümle başına veya sonuna gelir.',
+     '<p><i>I often walk to work. He is usually at home. I can never find my keys.</i></p>' +
      '<h4>A · Eksik harfleri tamamla</h4><p>Kelimenin tamamını yaz.</p>' + questions('ga', missing) +
      '<h4>B · Sıklık ifadesini yerleştir</h4><p>Cümlenin tamamını yaz.</p>' + questions('gb', placement)) +
-   lhExerciseBlock('Vocabulary Hub 1.2 · Types of people','Tanımları kişi tipleriyle eşleştir ve kalıpları tamamla.',
-     '<h4>A · Kişi tipini yaz</h4>' + questions('va', types) +
-     '<h4>B · Boşluğu doldur</h4><p>coffee · dog · father · football · positive</p>' + questions('vb', phrases) +
-     '<p><b>Keen on + isim veya -ing:</b> I’m keen on tennis. I’m keen on travelling.<br><b>A keen + isim:</b> I’m a keen traveller.</p>') +
+   lhExerciseBlock('Vocabulary · Types of people','Tanımları kişi tipleriyle eşleştir ve kalıpları tamamla.',
+     '<h4>A · Kişi tipini yaz</h4><p>animal lover · blogger · book lover · father of three · foodie · gamer · music fan · people person · sports fan · traveller</p>' + questions('va', types) +
+     '<h4>B · Boşluğu doldur</h4><p>drinker · fans · of · owner · person</p>' + questions('vb', phrases) +
+     '<p><b>Keen on + isim veya -ing:</b> I’m keen on chess. I’m keen on cooking.<br><b>A keen + isim:</b> She’s a keen swimmer.</p>') +
    lhExerciseBlock('Pronunciation · Using a dictionary','Sözlükte okunuşu, vurguyu, kelime türünü ve anlamı bul.',
-     [['cloud','noun','bulut'],['expedition','noun','keşif gezisi'],['positive','adjective','olumlu'],['rare','adjective','nadir']].map(([word, type, meaning]) =>
+     [['island','noun','ada'],['comfortable','adjective','rahat'],['remember','verb','hatırlamak'],['quiet','adjective','sessiz']].map(([word, type, meaning]) =>
        `<p>${spk(word)} <b>${word}</b> · ${type} · ${meaning}</p>`).join('') +
-     '<p><b>Vurgu:</b> expedition kelimesinde <b>DI</b>, positive kelimesinde <b>POS</b> hecesi vurgulanır.</p>');
+     '<p><b>Vurgu:</b> remember kelimesinde <b>MEM</b>, comfortable kelimesinde <b>COM</b> hecesi vurgulanır. Island kelimesindeki <b>s</b> okunmaz.</p>');
 }
 
 function lhBookPractice14(){
  const greetings = [
-   ['___! My name’s Gaby.','Hello'],
-   ['Nice to ___ you.','meet'],
-   ['Good to meet ___, too.','you'],
-   ['How’s it ___?','going'],
-   ['How are you ___?','doing'],
-   ['___ a nice surprise!','What'],
-   ['___ time, no see.','Long'],
-   ['___ do something soon.','Let’s','Let\'s','Lets']
+   ['___! My name’s Ada.','Hello','Hi'],
+   ['Pleased to ___ you.','meet'],
+   ['Nice to meet you, ___.','too'],
+   ['How are things ___?','going'],
+   ['I haven’t seen you for ___!','ages'],
+   ['What have you been up ___?','to'],
+   ['It was great to ___ you again.','see'],
+   ['Let’s keep in ___.','touch']
  ];
  const situations = [
-   ['Your friend has a job interview tomorrow.','Good luck!','What else?'],
-   ['You have just arrived home with a visitor.','Here we are. This is home.','Come over this weekend.'],
-   ['A friend invites you to visit and you agree.','Will do.','Dream job!'],
-   ['You want your friend to follow you.','Come with me.','I love it here!'],
-   ['You want to hear another detail.','What else?','Good luck!'],
-   ['Your friend describes the job they have always wanted.','Dream job!','Here we are. This is home.']
+   ['Your cousin has an exam tomorrow.','Good luck!','Never mind.'],
+   ['A visitor arrives at your door.','Come in! Make yourself at home.','See you later.'],
+   ['A friend asks you to send a photo and you agree.','Sure, no problem.','Good luck!'],
+   ['You want your friend to see something.','Come and have a look.','I’m fine, thanks.'],
+   ['You want to hear more of the story.','And then what happened?','Sure, no problem.'],
+   ['Your friend has just got a new job.','Congratulations!','And then what happened?']
  ];
- const dialogue = 'Alex: Hey, Sam! It’s great to see you. What a nice surprise! Sam: Long time no see! How’s it going? Alex: Pretty good. Do you want a coffee? Sam: Sure. How about you? Did you have a nice holiday? Alex: Yes, thanks. It was good to see my family.';
+ const dialogue = 'Ada: Is that you, Tom? I can’t believe it! Tom: Ada! I haven’t seen you for ages. What are you doing here? Ada: I work across the street now. What about you? Tom: I’m just waiting for my sister. Have you got time for a quick tea? Ada: I’d love one. Tell me everything!';
  const profiles = [
-   ['Who owns a café?','Sam','Gaby','Neena'],
-   ['Who makes games?','Zac','Sam','Milly'],
-   ['Who is a lawyer?','Neena','Milly','Zac'],
-   ['Who has a clothes shop?','Milly','Gaby','Sam']
+   ['Who works across the street?','Ada','Tom','Tom’s sister'],
+   ['Who is Tom waiting for?','His sister','Ada','A colleague'],
+   ['What are they going to drink?','Tea','Coffee','Water'],
+   ['How do they feel?','Happy and surprised','Bored','Angry']
  ];
- return lhExerciseBlock('Comprehension · Meet the Café Hub characters','Fotoğraflardaki karakterlerden uyarlanan profilleri oku.',
-   '<p><b>Gaby</b> lives in London and likes travelling. <b>Zac</b> makes games. <b>Sam</b> runs a café. <b>Milly</b> has a clothes shop. <b>Neena</b> is a lawyer.</p>' +
-   profiles.map(([prompt, answer, ...others], i) =>
-     lhMC('14cc'+(i+1), prompt, i%2 ? [...others, answer] : [answer, ...others], answer)).join('')) +
-   lhExerciseBlock('Functional language · Selamlaşma ve tanışma','Her cümleyi tamamla.',
+ return lhExerciseBlock('Functional language · Selamlaşma ve tanışma','Her cümleyi tamamla.',
      greetings.map(([prompt, ...answers], i) => lhText('14fl'+(i+1), esc(prompt), answers)).join('')) +
    lhExerciseBlock('Useful phrases · Duruma uygun kalıp','Durumu oku ve uygun ifadeyi seç.',
      situations.map(([prompt, answer, alternative], i) =>
        lhMC('14up'+(i+1), prompt, i%2 ? [alternative, answer] : [answer, alternative], answer)).join('')) +
-   lhExerciseBlock('Pronunciation · Word stress and intonation','Ares diyaloğunu dinle. Ardından metni açıp iki rolü sırayla oku.',
-     spk(dialogue) + `<details><summary>Diyaloğu aç</summary><p>${esc(dialogue)}</p></details>
-     <p>Şaşkınlığı göstermek için <b>GREAT</b> ve <b>SURPRISE</b> kelimelerini belirgin söyle. <i>Do you want a coffee?</i> sorusuyla <i>How’s it going?</i> sorusunun tonunu karşılaştır.</p>`) +
-   lhExerciseBlock('Speaking · Selfie presentation','Kendini 30–45 saniyede tanıt. Nereli olduğunu, işini veya okulunu ve neleri sevdiğini söyle. Bu dersten en az iki kalıp kullan.',
+   lhExerciseBlock('Listening · Beklenmedik karşılaşma','Ares diyaloğunu dinle, soruları cevapla. Ardından metni açıp iki rolü sırayla oku.',
+     spk(dialogue) + `<details><summary>Diyaloğu aç</summary><p>${esc(dialogue)}</p></details>` +
+     profiles.map(([prompt, answer, ...others], i) =>
+       lhMC('14cc'+(i+1), prompt, i%2 ? [...others, answer] : [answer, ...others], answer)).join('') +
+     '<p>Şaşkınlığı göstermek için <b>YOU</b> ve <b>AGES</b> kelimelerini belirgin söyle. <i>Have you got time?</i> ile <i>What about you?</i> sorularının tonunu karşılaştır.</p>') +
+   lhExerciseBlock('Speaking · Kısa tanıtım','Kendini 30–45 saniyede tanıt. Nereli olduğunu, işini veya okulunu ve neleri sevdiğini söyle. Bu dersten en az iki kalıp kullan.',
      lhPersonal('14p-selfie','Sunum notlarım') +
      '<details><summary>Örnek sunum</summary><p>Hi, I’m Deniz. Nice to meet you! I’m originally from İzmir, but I live in Ankara now. I work in an office. I like taking photos and I often listen to podcasts. See you around!</p></details>');
 }
@@ -2887,9 +2906,9 @@ function lhLessonPractice(unit, index){
    ${lhExerciseBlock('Dinleme · Ares audioscript','İlk sefer metni açmadan dinle. İkinci sefer metinle birlikte takip et.',
      spk(material.dialogue)+` <details><summary>Dinleme metnini aç</summary><p>${esc(material.dialogue)}</p></details>`)}
    ${[lhBookPractice11, lhBookPractice12, null, lhBookPractice14][index]?.() || ''}
-   ${index === 1 ? lhExerciseBlock('Listening Check · Humans of New York','Dinleme metni Ares uyarlamasıdır.',
-     lhMC('12hy1','What does the blog share?',['Portraits and personal stories','Restaurant reviews','Sports news'],'Portraits and personal stories') +
-     lhMC('12hy2','Who does Brandon usually interview?',['Only famous people','Ordinary New Yorkers','Only tourists'],'Ordinary New Yorkers')) : ''}
+   ${index === 1 ? lhExerciseBlock('Listening Check · One Bench','Diyaloğu dinle, sonra cevapla.',
+     lhMC('12hy1','What does Petra ask people?',['What was the best part of your week?','Where do you live?','Can I take your photo?'],'What was the best part of your week?') +
+     lhMC('12hy2','How often does she sit on the bench?',['Every day','Once a week','Once a month'],'Once a week')) : ''}
    ${lhExerciseBlock('Work in Pairs · Eşli çalışma','Sırayla soruyu sor ve cevapla. Tek başınaysan önce kendi cevabını yaz veya sesli söyle.',
      material.pairs.map(([question, answer], i) =>
        lhPersonal(`${key}p-pair-${i+1}`, esc(question)) + sample(answer)).join(''))}
@@ -2916,7 +2935,7 @@ function lhUnitLessons(unit, lessons){
  return menu + section[1]() + lhLessonPractice(unit, currentHubSection) + nextButton;
 }
 function viewLanguageHubUnit1(){
- const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick='lhSpeak(${JSON.stringify(en)})'>🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
+ const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick="lhSpeak(${esc(JSON.stringify(en))})">🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
  const speakBtns=(lesson)=>`<div class="row" style="margin-top:14px"><button class="pill primary" onclick="lhFriendSpeak('${lesson}')">🗣️ Arkadaşlarla Pratik</button><button class="pill" onclick="lhTheresa('${lesson}')">👩‍🏫 Theresa ile Kontrol</button></div>`;
  return lhUnitLessons(1, [
    ["1.1 · Breaking the Ice", () => `<div class="card"><h3 class="section-title" style="margin-top:0">1.1 · Breaking the Ice</h3>
@@ -2928,7 +2947,7 @@ function viewLanguageHubUnit1(){
    ${lhSectionHead('lh-11-grammar','🧠','GRAMMAR — Question Forms','Do / Are / Did / Have you ever...? yapılarını ayır ve doğal soru kur.')}
    <div class="cols"><div><b>Present Simple</b><p class="hint"><b>Do you + verb…?</b><br>Do you like coffee?</p><b>Past Simple</b><p class="hint"><b>Did you + verb…?</b><br>Did you enjoy the weekend?</p></div><div><b>Be</b><p class="hint"><b>Are you + adjective/noun…?</b><br>Are you tired?</p><b>Experience</b><p class="hint"><b>Have you ever + V3…?</b><br>Have you ever met a famous person?</p></div></div>
    <div class="card" style="background:var(--paper-dark)"><b>⚠️ Common mistake</b><p class="hint" style="margin-bottom:0">❌ Did you went…? → ✅ Did you go…? &nbsp; · &nbsp; ❌ Have you ever went…? → ✅ Have you ever been/gone…?</p></div>
-   ${lhSectionHead('lh-11-reading','📖','LISTENING & READING — Breaking the Ice','Kitaptaki conversation-tips çalışmasının Ares uyarlaması: önce oku, sonra ana fikir ve detayları kontrol et.')}
+   ${lhSectionHead('lh-11-reading','📖','LISTENING & READING — Breaking the Ice','Yeni tanıştığın biriyle sohbet üzerine: önce oku, sonra ana fikir ve detayları kontrol et.')}
    <div class="card" style="background:var(--paper-dark)"><b>🎧 Ares Listening Script · Meeting someone new</b><p class="hint" style="line-height:1.75">Imagine a psychologist giving advice about first conversations. A good start is to make a positive comment about the place or situation and then ask a simple question. Ask questions, but also give information about yourself so the conversation feels balanced. When both people feel more relaxed, you can move to more personal topics. With someone you have just met, neutral subjects such as work, study, hobbies, travel and the weekend are usually easier than sensitive subjects.</p><button class="pill" onclick='lhSpeak("A good way to start a conversation is to make a positive comment and ask a simple question. Ask questions, but also share something about yourself. When you both feel relaxed, you can talk about more personal topics. Work, study, hobbies, travel and the weekend are useful topics when you meet someone new.")'>🔊 Metni Dinle</button></div>
    ${lhExerciseBlock('🎧 LISTENING CHECK — Conversation Tips','Ana fikir ve detayları kontrol et.',
      lhMC('11l1','What is a good way to start a conversation?',['Make a positive comment and ask a question','Talk only about yourself','Ask a sensitive question'],'Make a positive comment and ask a question')+
@@ -2955,26 +2974,8 @@ function viewLanguageHubUnit1(){
    ${lhSectionHead('lh-12-grammar','🧠','GRAMMAR — Frequency Words & Phrases','Bir şeyi ne sıklıkla yaptığını doğal biçimde anlat.')}
    <div class="cols"><div><h4>Frequency</h4><p class="hint"><b>always → usually → often → sometimes → hardly ever → never</b></p><p class="hint">Ana fiilden önce: <b>I usually study…</b><br><i>be</i>'den sonra: <b>I am often tired.</b></p></div><div><h4>🗓️ Frequency phrases</h4><p class="hint"><b>once/twice/three times a week</b>, <b>every day</b>, <b>now and again</b>, <b>most of the time</b>.</p></div></div>
    ${phrase('I usually study English in the evening.','Genellikle akşamları İngilizce çalışırım.')}${phrase('I go out with my friends once or twice a week.','Arkadaşlarımla haftada bir veya iki kez dışarı çıkarım.')}${phrase('I watch travel videos now and again.','Ara sıra seyahat videoları izlerim.')}
-   ${lhSectionHead('lh-12-reading','📖','READING — Three of the best','Language Hub B1 · 1.2 Blogs and Bloggers · Kitaptaki okuma metni, s. 4–5.')}
-   <article class="card" style="line-height:1.75">
-     <h4>Blogs by Calvin Norton</h4>
-     <p>With over 150 million blogs online, there is something for every type of person from the <b>animal lover</b> to the <b>gamer</b> to the <b>sports fan</b>. But, if you are looking for something a bit different, here are my top three blogs.</p>
-     <h4>1 · Brain Pickings</h4>
-     <p>Maria Popova is a <b>book lover</b>, <b>music fan</b> and <b>writer</b>. Her blog <i>Brain Pickings</i> is a collection of articles about history, news, books and culture. Maria is keen on reading and spends hundreds of hours each month doing research for her blog. It’s an extremely popular blog and many people enjoy Maria’s interesting mix of articles.</p>
-     <h4>2 · The Atlas of Beauty</h4>
-     <p><i>The Atlas of Beauty</i> is a picture blog showing beauty in different cultures. Romanian photographer, <b>blogger</b> and <b>traveller</b> Mihaela Noroc takes pictures of women of all ages, races and nationalities living their everyday lives. It’s a wonderful collection which shows that beauty can be found everywhere.</p>
-     <h4>3 · Emma’s Bucket List</h4>
-     <p>After her father and step-father died, Emma Stewart Rigby decided to live a full and exciting life. Emma, a <b>mother of three</b>, made a list of 246 things to do before she dies and in her blog she writes about her experiences. Emma is a <b>people person</b> and gives lots of friendly advice on life. She’s also a <b>foodie</b>, and her bucket list includes unusual foods or interesting restaurants she plans to try. A great blog for ideas on how to live life to the max!</p>
-   </article>
-   ${lhExerciseBlock('Reading Check · Ana fikir ve ayrıntılar','Önce hangi blogu okumak istediğini ve nedenini söyle. Sonra her soruya Maria, Mihaela veya Emma yaz.',
-     [
-       ['Which blogger travels and photographs people from different places?', 'Mihaela'],
-       ['Which blogger is a mother of three?', 'Emma'],
-       ['Who writes about books, history and culture?', 'Maria'],
-       ['Whose blog attracts many readers?', 'Maria'],
-       ['Whose blog is about trying new experiences?', 'Emma'],
-       ['Who wants to show that beauty can be found everywhere?', 'Mihaela']
-     ].map(([question, answer], index) => lhText('12br'+(index+1), question, [answer])).join(''))}
+   ${lhSectionHead('lh-12-reading','📖','READING — Three small blogs I love','Ares için yazılmış okuma metni. Üç blog, üç farklı insan.')}
+   ${lhBlogReading12()}
    <div id="lh-12-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES — Vocabulary & Frequency','İnsan tiplerini ve sıklık ifadelerini birlikte çalış.',
      lhMC('12a','Someone who really enjoys books is a…',['book lover','foodie','gamer'],'book lover')+
      lhMC('12b','Someone who loves trying and talking about food is a…',['writer','foodie','sports fan'],'foodie')+
@@ -2982,7 +2983,7 @@ function viewLanguageHubUnit1(){
      lhMC('12d','I go swimming two times a week. = I go swimming ___ a week.',['once','twice','three times'],'twice')+
      lhMC('12e','Which is the most natural?',['I usually study English at night.','I study usually English at night.','Usually I English study at night.'],'I usually study English at night.')
    )}
-   <div id="lh-12-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Your online life','Kendi rutinini kitaptaki sıklık diliyle anlat.',
+   <div id="lh-12-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Your online life','Kendi rutinini sıklık ifadeleriyle anlat.',
      lhPersonal('12p1','What type of person are you: traveller, foodie, music fan, gamer, book lover…? Why?')+lhPersonal('12p2','What websites, blogs or videos do you usually follow?')+lhPersonal('12p3','Write three true sentences about your weekly routine using different frequency expressions.'))}
    <div id="lh-12-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-12-speaking-title','🗣️','SPEAKING','Arkadaşlarınla pratik yap veya Theresa ile kontrol et.')} ${speakBtns('1.2')}
  </div>`],
@@ -2995,7 +2996,7 @@ function viewLanguageHubUnit1(){
    ${lhSectionHead('lh-13-grammar','🧠','GRAMMAR — Indefinite Pronouns','everyone / someone / anyone / no one ve thing biçimleri.')}
    <h4>Indefinite pronouns</h4><p class="hint"><b>everyone / someone / anyone / no one</b> ve <b>everything / something / anything / nothing</b>. Bunlarla tekil fiil kullan: <b>Everyone is…</b></p>
    ${phrase('She is sociable and easy to talk to.','O sosyal ve konuşması kolay biridir.')}${phrase('He is good at talking to people.','İnsanlarla konuşmakta iyidir.')}${phrase('Everyone in my class is friendly.','Sınıfımdaki herkes arkadaş canlısı.')}
-   ${lhSectionHead('lh-13-reading','📖','READING — What Can Handwriting Suggest?','Kitaptaki handwriting/personality temasının Ares uyarlaması; previewing ve specific-information pratiği.')}
+   ${lhSectionHead('lh-13-reading','📖','READING — What Can Handwriting Suggest?','El yazısı ve kişilik üzerine kısa metin: önce tahmin et, sonra ayrıntıyı bul.')}
    <div class="card" style="background:var(--paper-dark)"><b>✍️ Handwriting and personality</b><p class="hint" style="line-height:1.75">Some people study handwriting and try to connect writing habits with personality. In popular descriptions, small writing may be linked with careful or hard-working people, wide spaces between words with independence, and easy-to-read signatures with confidence. These ideas can be interesting to discuss, but handwriting is not a reliable scientific test of someone’s personality. The useful language point is learning how to describe people and compare impressions.</p></div>
    ${lhExerciseBlock('📖 READING CHECK — Preview & Detail','Başlık ve anahtar kelimelerden tahmin et, sonra ayrıntıyı bul.',
      lhMC('13r1','What is the text mainly about?',['Ideas linking handwriting and personality','How to write faster','How to become a lawyer'],'Ideas linking handwriting and personality')+
@@ -3018,7 +3019,7 @@ function viewLanguageHubUnit1(){
    ${lhLessonNav('14').replace('🧠 Grammar','💬 Functional Language')}
    ${lhSectionHead('lh-14-vocab','📚','VOCABULARY — Greetings & Introductions','Selamlaşma, yeniden karşılaşma ve vedalaşma ifadeleri.')}
    <div class="cols"><div><h4>👋 Meeting / greeting</h4>${phrase('Nice to meet you.','Tanıştığımıza memnun oldum.')}${phrase("How's it going?",'Nasıl gidiyor?')}${phrase("What's new?",'Ne var ne yok?')}${phrase('Long time, no see.','Uzun zamandır görüşmedik.')}</div><div><h4>👋 Leaving / reconnecting</h4>${phrase('What a nice surprise!','Ne güzel sürpriz!')}${phrase("I've gotta go.",'Gitmem gerekiyor.')}${phrase("Let's do something soon.",'Yakında bir şeyler yapalım.')}${phrase('See you soon.','Yakında görüşürüz.')}</div></div>
-   ${lhSectionHead('lh-14-grammar','💬','FUNCTIONAL LANGUAGE','Duruma göre doğal selamlaşma ve vedalaşma kalıbını seç.')}${lhSectionHead('lh-14-reading','🎬','COMPREHENSION & PRONUNCIATION — Hello Again','Kitaptaki Café Hub mantığını Ares içinde kısa bir karşılaşma diyaloğuna dönüştür.')}
+   ${lhSectionHead('lh-14-grammar','💬','FUNCTIONAL LANGUAGE','Duruma göre doğal selamlaşma ve vedalaşma kalıbını seç.')}${lhSectionHead('lh-14-reading','🎬','COMPREHENSION & PRONUNCIATION — Hello Again','Kısa bir karşılaşma diyaloğu.')}
    <div class="card" style="background:var(--paper-dark)"><b>☕ Café encounter</b><p class="hint" style="line-height:1.75"><b>Sam:</b> Hey, Alex! It’s great to see you. What a nice surprise!<br><b>Alex:</b> I know! Long time, no see. How are you doing?<br><b>Sam:</b> I’m good. How about you?<br><b>Alex:</b> Pretty good. I’ve gotta go in a minute, but let’s do something soon.<br><b>Sam:</b> Definitely. See you soon!</p><button class="pill" onclick='lhSpeak("Hey Alex! It is great to see you. What a nice surprise! Long time, no see. How are you doing? I am good. How about you? Pretty good. I have got to go in a minute, but let us do something soon. Definitely. See you soon!")'>🔊 Diyaloğu Dinle</button></div>
    ${lhExerciseBlock('🎬 COMPREHENSION CHECK — Greeting & Goodbye','Duruma uygun ifadeyi seç.',
      lhMC('14c1','Are Sam and Alex meeting for the first time?',['No, they know each other','Yes, definitely','The dialogue does not say'],'No, they know each other')+
@@ -3062,88 +3063,90 @@ const LH_GLOSSARY_21 = [
 
 function lhForestReading(){
  const scan = [
- ['Bosco Verticale means vertical ___.',['forest']],
- ['The buildings are in ___, Italy.',['Milan','Milano']],
- ['Nearly ___ trees grow on the balconies.',['900','nine hundred']],
- ['The plants reduce noise from ___ and people in the street.',['traffic','the traffic']],
- ['The buildings are near the city’s services and ___.',['transport']],
- ['The architects want to build another forest city in China and ___.',['the Netherlands','Netherlands']]
+ ['The building used to be a car ___.',['park']],
+ ['There are ___ gardens on the roof.',['forty','40']],
+ ['Every family pays ___ euros a month.',['ten','10']],
+ ['In summer, the top floor is ___ degrees cooler.',['four','4']],
+ ['The gardeners collect ___ in big tanks.',['rainwater','rain water']],
+ ['There is a waiting list of two ___.',['years']]
  ];
  const detail = [
- ['Which four problems does the writer mention?','Noise, pollution, summer heat and crowded green spaces.'],
- ['How do the buildings help with those problems?','Trees cool the flats in summer, help keep the air clean and reduce street noise. The balconies add green space.'],
- ['What is the main drawback?','They are extremely expensive to build.'],
- ['Does the writer think forest cities are a good idea?','Yes. The writer thinks cleaner, cooler and quieter cities will be worth the cost.']
+ ['What was wrong with the area before?','It was grey, noisy and very hot in summer, and there was almost nowhere for children to play.'],
+ ['How does the roof garden help the people in the building?','The flats are cooler, people grow vegetables, and neighbours know each other now.'],
+ ['What is the main problem?','There isn’t enough space for everybody, and carrying soil to the roof was quite expensive.'],
+ ['Does the writer like the idea?','Yes. The writer thinks every flat roof could be a garden.']
  ];
  return `<article class="card" style="line-height:1.75">
- <p>Where in the world can you live on the top floor of a 111-metre high-rise building, near the centre of a lively city, but still have breakfast under a tree on your balcony? Sounds almost impossible! Well, not if you live in the Bosco Verticale (vertical forest) buildings in Milan, Italy. Architect Stefano Boeri has created a completely new approach to designing buildings.</p>
- <p>Like many big cities, Milan is noisy and polluted. It’s hot in the summer and in the city centre the green spaces are often quite crowded. But Boeri’s team have found a very green answer to these problems.</p>
- <p>Nearly 900 trees grow high above Milan on the balconies of modern buildings. The trees keep the apartments cool in summer and warm in winter. They also produce oxygen, which keeps the air clean. The buildings are so quiet because the trees and plants stop the noise from the people and traffic in the streets below.</p>
- <p>Bosco Verticale is really convenient for the city’s shops, services and transport, it’s attractive, and it’s environmentally friendly. So, will there be more buildings like this in the future? Well, possibly. The architects want to build a new forest city in China and the Netherlands, but there is one more problem to solve. Buildings like this are extremely expensive. At 65 million euros, Bosco Verticale cost 5 per cent more to build than a normal high-rise building. But if we want to live in cool, quiet cities with clean air, it will be worth the cost.</p></article>` +
- lhExerciseBlock('Reading B · Scan','Metinden doğru kelimeyi veya sayıyı bul.',
+ <h4>Tomatoes on the sixth floor</h4>
+ <p>From the street, it looks like an ordinary old car park. But take the lift to the roof and the doors open onto something completely different: forty small gardens, a long wooden table and a lot of bees.</p>
+ <p>Ten years ago, this part of the city was grey and noisy. It was extremely hot in summer, and there was almost nowhere for children to play. Then the car park closed. A group of neighbours asked the owner a simple question. Can we use the roof?</p>
+ <p>Today, each family has its own garden and pays ten euros a month. They grow tomatoes, beans and herbs, and they collect rainwater in big tanks. The plants help the building too. In July, the top floor is four degrees cooler than before.</p>
+ <p>“The vegetables are nice,” says Hana, who lives on the third floor, “but the best thing is the table. I didn’t know my neighbours before. Now we eat together every Thursday.”</p>
+ <p>It isn’t perfect. Carrying the soil up there was quite expensive, and there is a waiting list of two years. But look at any city from a plane. You will see hundreds of flat, empty roofs. Why not make them green?</p></article>` +
+ lhExerciseBlock('Reading · Scan','Metinden doğru kelimeyi veya sayıyı bul.',
    scan.map(([prompt, answers], i)=>lhText('21scan'+(i+1),esc(prompt),answers)).join('')) +
- lhExerciseBlock('Reading C · Detail','Kendi cevabını kaydet, ardından örneği aç.',
+ lhExerciseBlock('Reading · Detail','Kendi cevabını kaydet, ardından örneği aç.',
    detail.map(([question,answer],i)=>lhPersonal('21p-detail-'+i,question)+
      `<details><summary>Örnek cevap</summary><p>${esc(answer)}</p></details>`).join(''));
 }
 
 function lhPractice21(){
  const order = [
- ['have / they / completely / new / a / designed / building / apartment','They have designed a completely new apartment building'],
- ['this / extremely / area / expensive / an / is','This is an extremely expensive area'],
- ['is / park / on / Sundays / crowded / so / the','The park is so crowded on Sundays','On Sundays, the park is so crowded'],
- ['cars / move / slowly / city / the / in / very','Cars move very slowly in the city','In the city, cars move very slowly'],
- ['polluted / is / in / it / places / some / quite','It is quite polluted in some places','In some places, it is quite polluted'],
- ['ready / am / move / to / I / almost','I am almost ready to move'],
- ['is / really / there / beautiful / park / a / here / near','There is a really beautiful park near here','Near here, there is a really beautiful park']
+ ['street / is / noisy / our / really','Our street is really noisy'],
+ ['a / quite / town / it’s / small','It’s quite a small town'],
+ ['empty / the / almost / was / beach','The beach was almost empty'],
+ ['here / extremely / are / flats / expensive','Flats here are extremely expensive','Flats are extremely expensive here'],
+ ['the / changed / completely / area / has','The area has completely changed','The area has changed completely'],
+ ['very / the / drive / buses / slowly','The buses drive very slowly'],
+ ['a / near / market / there’s / lovely / really / my flat','There’s a really lovely market near my flat','Near my flat, there’s a really lovely market']
  ];
  const choices = [
- ['I’m ___ happy to be living in London!','so','almost'],
- ['Cleaning up the city is ___ expensive.','extremely','almost'],
- ['Our new apartment is ___ nice. I love it!','really','almost'],
- ['Architects used a ___ new design.','completely','so'],
- ['In the summer, it gets ___ hot here.','extremely','completely'],
- ['It is ___ impossible to get to know everyone.','almost','very'],
- ['My last house was ___ big, but I didn’t have enough space.','quite','quite a']
+ ['The view is ___ beautiful. I took fifty photos!','so','almost'],
+ ['It’s ___ dark in here. I can see only a little.','almost','so a'],
+ ['The new library is ___ good. Everybody loves it.','really','almost'],
+ ['They built a ___ different bridge.','completely','very much'],
+ ['It’s ___ cold in January, about minus twenty.','extremely','a bit'],
+ ['I’m ___ ready. Give me one minute.','almost','extremely'],
+ ['It’s ___ a long walk, but it’s nice.','quite','very']
  ];
  const opposites = [
- ['clean','dirty'],['loud','quiet'],['inconvenient','convenient'],
- ['old-fashioned','modern'],['ugly','attractive','beautiful'],['dirty','clean'],['peaceful','noisy','loud']
+ ['clean','dirty'],['noisy','quiet','peaceful'],['convenient','inconvenient'],
+ ['modern','old-fashioned','old'],['attractive','ugly'],['crowded','empty'],['cheap','expensive']
  ];
  const linkers = [
- ['The air is dirty ___ there are too many cars.','because'],
- ['There should be more green spaces for children ___ teenagers.','and'],
- ['We shouldn’t drop litter ___ play loud music.','or'],
- ['We like the play area, ___ it’s too small.','but'],
- ['More children are living here, ___ the neighbourhood should be safer.','so']
+ ['I like this street ___ it’s quiet at night.','because'],
+ ['There’s a bakery ___ a small café on the corner.','and'],
+ ['You can take the bus ___ walk along the river.','or'],
+ ['The park is beautiful, ___ it closes at five.','but'],
+ ['There’s no lift, ___ we carry everything upstairs.','so']
  ];
  const text = (group,rows)=>rows.map(([prompt,...answers],i)=>lhText('21'+group+(i+1),esc(prompt),answers)).join('');
- return lhExerciseBlock('Grammar Hub 2.1 · Adverbs of degree','almost = neredeyse · completely = tamamen · extremely = son derece · very / so / really = çok · quite = oldukça',
-   '<p>Zarf genellikle sıfattan önce gelir: <i>extremely expensive</i>. İsimle birlikte <i>quite a noisy area</i>, <i>a really noisy area</i> veya <i>an extremely noisy area</i> kullan.</p>' +
+ return lhExerciseBlock('Grammar · Adverbs of degree','almost = neredeyse · completely = tamamen · extremely = son derece · very / so / really = çok · quite = oldukça',
+   '<p>Zarf genellikle sıfattan önce gelir: <i>extremely cold</i>. İsimle birlikte <i>quite a long walk</i>, <i>a really long walk</i> veya <i>an extremely long walk</i> kullan.</p>' +
    '<h4>A · Kelimeleri sırala</h4>' + text('ga',order) + '<h4>B · Doğru seçeneği seç</h4>' +
    choices.map(([prompt,answer,other],i)=>lhMC('21gb'+(i+1),esc(prompt),i%2?[other,answer]:[answer,other],answer)).join('')) +
  lhExerciseBlock('Vocabulary · Describing places','Zıt sıfatı yaz. Sonra bunlarla mahalleni anlatan beş cümle kur.',
    text('vo',opposites) + lhPersonal('21p-five','Mahallem hakkında beş cümle')) +
  lhExerciseBlock('Pronunciation · İki heceli sıfatlarda vurgu','Dinle, ilk heceyi vurgula ve tekrar et.',
-   [['DIR','ty'],['QUI','et'],['MOD','ern'],['PEACE','ful'],['NOI','sy']].map(([first,last])=>
+   [['DIR','ty'],['QUI','et'],['MOD','ern'],['LOVE','ly'],['EMP','ty']].map(([first,last])=>
      `<p>${spk((first+last).toLowerCase())}<b>${first}</b>-${last}</p>`).join('')) +
  '<div id="lh-21-complaint" style="scroll-margin-top:90px"></div>' +
- lhExerciseBlock('Writing · Şikâyet e-postası (s. 159)','Kitaptaki e-postayı oku ve Emma’nın neyi değiştirmek istediğini bul.',
-   `<details><summary>Emma’nın kitaptaki e-postasını oku</summary>
-   <p><b>To:</b> Mr Black<br><b>Re:</b> Road safety complaint</p>
-   <p>Dear Mr Black,</p>
-   <p>I’m writing to complain about the dangerous roads outside my block of flats.</p>
-   <p>My main complaint is that the roads are dangerous <b>because</b> there are no crossing points or traffic lights outside my block of flats. This is a problem for a number of reasons.</p>
-   <p>First of all, the traffic is very fast on the main road <b>and</b> this makes crossing difficult for older people and mothers with young children. The second problem is that there is a popular children’s play area opposite the main road, <b>but</b> the children have no way to cross the road to use the play area. The last problem is that the supermarket car park entrance is on the corner of two busy roads, <b>so</b> it makes it more difficult to cross the road.</p>
-   <p>I would like to offer you two solutions for this problem. First of all, I think you should make a crossing point on the busy road between the supermarket and the children’s play area. I also think you need to make a second crossing point across the main road from the block of flats to the play area. You could put traffic lights on this crossing to make it safe for children to use.</p>
-   <p>I hope you will make this dangerous road safer for the older people and children in our neighbourhood.<br>I’m looking forward to hearing from you.<br>Yours sincerely,<br>Emma Lopez</p>
+ lhExerciseBlock('Writing · Şikâyet e-postası','E-postayı oku. Olcay’ın sorununu ve önerilerini bul.',
+   `<details><summary>Olcay’ın e-postasını oku</summary>
+   <p><b>To:</b> City Parks Office<br><b>Subject:</b> No lights in Yıldız Park</p>
+   <p>Dear Sir or Madam,</p>
+   <p>I’m writing about the lights in Yıldız Park. They stopped working in October, <b>so</b> the park is completely dark after five o’clock.</p>
+   <p>This is a problem <b>because</b> many people walk through the park on their way home. Last week, an older neighbour fell on the steps <b>and</b> hurt her arm. There is another way home, <b>but</b> it takes twenty minutes longer.</p>
+   <p>I have two suggestions. Could you repair the lights near the steps first? Until then, you could put up a sign <b>or</b> close the steps in the evening.</p>
+   <p>Thank you for your help. I look forward to your reply.</p>
+   <p>Yours faithfully,<br>Olcay Demir</p>
    </details>` +
-   lhPersonal('21p-complaint-reading','How many problems and solutions does Emma mention? What would you do if you were Mr Black?') +
-   '<details><summary>Örnek cevap</summary><p>Emma explains three problems and suggests two crossings. I would put traffic lights on the crossing near the play area.</p></details>' +
+   lhPersonal('21p-complaint-reading','What is the problem in the park? What two things does Olcay suggest?') +
+   '<details><summary>Örnek cevap</summary><p>The lights don’t work, so the park is dark and dangerous. Olcay suggests repairing the lights near the steps, and putting up a sign or closing the steps until then.</p></details>' +
    '<p><b>Bağlaçlar</b> · and (ekleme), but (karşıtlık), or (alternatif), so (sonuç), because (neden)</p>' +
    text('wl',linkers) +
    lhPersonal('21p-complaint','Mahallendeki bir sorunu anlatan kibar bir e-posta yaz. Sorunun etkisini açıkla ve en az iki çözüm öner.') +
-   '<details><summary>Ares örneği</summary><p>Dear Sir or Madam,</p><p>I’m writing to complain about the lack of safe crossings near our park. Many children use the park, but the road is very busy. Please add a crossing near the entrance and consider lowering the speed limit.</p><p>I look forward to hearing from you.<br>Yours faithfully,<br>Deniz</p></details>') +
+   '<details><summary>İkinci örnek</summary><p>Dear Sir or Madam,</p><p>I’m writing about the bins on our street. They are often full, so there is a bad smell in summer. Please empty them more often or give us one more bin.</p><p>I look forward to hearing from you.<br>Yours faithfully,<br>Deniz</p></details>') +
  lhExerciseBlock('Work in pairs · Mahalleni anlat','A mahallesini anlatır. B konum, görünüm veya parklarla ilgili bir takip sorusu sorar. Sonra rolleri değiştirin. Üç kişiyseniz C, iki anlatımı karşılaştırsın.',
    lhPersonal('21p-pair-open','What is your neighbourhood like?') +
    lhPersonal('21p-pair-follow','Takip sorun ve partnerinin cevabı') +
@@ -3153,90 +3156,90 @@ function lhPractice21(){
 
 const LH_GLOSSARY_22 = [
  ['boomerang generation','evden ayrıldıktan sonra ailesinin yanına dönen kuşak','Some graduates are part of the boomerang generation.'],
- ['permanent','kalıcı','Richard is looking for a permanent job.'],
+ ['permanent','kalıcı','He’s looking for a permanent job.'],
  ['rely on','güvenmek, bel bağlamak','You can always rely on us.'],
  ['argue with someone about something','biriyle bir konuda tartışmak','They argue with each other about the rules.'],
- ['get your own place','kendine ait bir eve çıkmak','Alice is saving money to get her own place.'],
- ['on your own','tek başına','Carla doesn’t like being on her own.']
+ ['get your own place','kendine ait bir eve çıkmak','Lucy is saving money to get her own place.'],
+ ['on your own','tek başına','My aunt likes living on her own.']
 ];
 
 function lhBoomerangListening(){
  const partB = [
-  ['Presenter','More and more of the world’s young people are going home to live with their parents after college or university. Why? And what is it like living at home again as an adult? How do parents feel about the situation? Today, we talk to members of the boomerang generation and their parents about the advantages and disadvantages of living together again. Let’s start with Richard …'],
-  ['Richard','I’m Richard Woodman, from the UK. I’m 25 years old and at the moment, I’m living at home with my mum and dad. I … er … graduated two years ago, but I’m still looking for a permanent job. I love my parents, but we … em … well, they are difficult to live with. We argue about the rules all the time. I’m sleeping in my old room and living with the people who took me to the park when I was little! I know I’m lucky to be here, but it’s … you know … it isn’t easy.']
+  ['Host','Welcome to Home Again. More and more young adults are going back to their old bedrooms. Some of them need to save money. Others are looking for work. Today I’m talking to two families. First, here’s Kerem.'],
+  ['Kerem','Hi! I’m Kerem and I’m 26. I moved back in with my mum in March because my contract ended. I’m looking for a new job at the moment, and I’m doing an online course in the evenings. It’s nice to be home, but it’s also a bit strange. My mum still asks me where I’m going! And my bed is too short.']
  ];
  const partC = [...partB,
-  ['Gordon','My name is Gordon Woodman. I’m Richard’s dad. Of course, Richard’s mum and I are, well, happy he is staying with us … most of the time. We’re his parents and he can always rely on us, but we er … we hope he finds the right job and, well, moves out as soon as possible. I want to make his bedroom into my home office. And his music, it’s … well, you know, thump, thump, thump all day and night. It drives me crazy! Anyway, we think he needs to be more independent. We love him, but he’s unhappy, and he isn’t learning about adult life living here with us.'],
-  ['Alice','Hi, I’m Alice Melo from Portsmouth, in England. I’m 28 years old and I graduated last year. I work as a dentist and, at the moment, I’m living with my parents to save money for my own place. Well, I’m trying to save money anyway, ha ha! I studied in Scotland, but I … er … couldn’t find a job there, so, you know, I came back home. More and more of my friends are moving back home. It’s great! Mum cooks and does all my washing. She won’t take any money from me … I tried, but … er … so I’m not paying any bills. Of course, I help … sometimes … I help with the housework and the garden, I mean, now and again, you know. One day, I will do something special to thank them.'],
-  ['Carla','I’m Carla Melo, Alice’s mum. We’re very happy our daughter is home again. She’s working hard and she wants to get her own place, but I always tell her she can live here with us forever! She’s a real adult now, I know, but she’s still my baby! This year, my husband is travelling a lot for work, for his job, you know, so I’m very happy Alice is here with me. I don’t like being on my own. I can talk to her, and she can save money and enjoy her mum’s cooking.']
+  ['Sevgi','I’m Sevgi, Kerem’s mum. I love having him here. The flat was too quiet before. But he leaves cups everywhere, and he cooks at midnight! I’d like him to help with the shopping, so I’m writing a list for him every Saturday. He says he is too old for lists. I say, you are never too old.'],
+  ['Lucy','My name’s Lucy and I’m 29. I’m a nurse. I’m living with my dad this year because I’m saving for a flat. I pay him a little rent, and I cook three times a week. We don’t argue about anything, except football. He supports the wrong team!'],
+  ['Frank','I’m Frank, Lucy’s dad. To be honest, I was worried at first. I like my routine. But Lucy works nights, so I still have a lot of time for myself. She’s teaching me to cook, too. She’s leaving in the summer, and I’m already planning Sunday lunches, so she comes back every week.']
  ];
  const script = rows => {
-   const audio = rows.map(([name,line])=>name+'. '+line).join(' ');
-   return `<button type="button" class="pill" onclick="lhSpeak(${esc(JSON.stringify(audio))})">Metni sesli oku</button>
-     <details><summary>Kitaptaki metni aç</summary>${rows.map(([name,line])=>`<p><b>${name}</b> · ${esc(line)}</p>`).join('')}</details>`;
+   const audio = rows.map(([,line])=>line).join(' ');
+   return `<button type="button" class="pill" onclick="lhSpeak(${esc(JSON.stringify(audio))})">🔊 Dinle</button>
+     <details><summary>Metni aç</summary>${rows.map(([name,line])=>`<p><b>${name}</b> · ${esc(line)}</p>`).join('')}</details>`;
  };
  const gist = [
-  ['What does the boomerang generation refer to?','Young adults who move back in with their parents','People who travel regularly','Parents moving out'],
-  ['How old is Richard?','25','28','30'],
-  ['Why is Richard living with his parents?','He is still looking for a permanent job','He wants to study dentistry','He is caring for his brother'],
-  ['How does Richard feel about living at home?','He feels lucky, but finds it difficult','He loves everything about it','He dislikes his parents']
+  ['What is the programme about?','Young adults who live with their parents again','People who travel for work','Parents who move to another city'],
+  ['How old is Kerem?','26','29','23'],
+  ['Why did Kerem move back?','His contract ended','He was ill','He got married'],
+  ['How does he feel about it?','It’s nice, but a bit strange','He hates it','He wants to stay forever']
  ];
  const detail = [
-  ['Says their child can stay for a long time','Carla'],['Seems worried about their child','Gordon'],
-  ['Isn’t working at the moment','Richard'],['Plans to thank their parents with something special','Alice'],
-  ['Wants to make a change to their house','Gordon'],['Likes living with their parents','Alice'],
-  ['Is glad they are not alone','Carla'],['Is unhappy with the house rules','Richard']
+  ['Thinks the flat was too quiet before','Sevgi'],['Works at night','Lucy'],
+  ['Is studying online','Kerem'],['Is learning to cook','Frank'],
+  ['Writes a list every week','Sevgi'],['Pays some rent','Lucy'],
+  ['Was worried at the beginning','Frank'],['Has a bed that is too short','Kerem']
  ];
- return lhExerciseBlock('Listening B · Ana fikri yakala (2.2)','Uygulama, kitaptan aktarılan metni cihazın sesiyle okur.',
+ return lhExerciseBlock('Listening · Ana fikri yakala','Önce metni açmadan dinle, sonra soruları cevapla.',
    script(partB)+gist.map(([p,a,...b],i)=>lhMC('22listenb'+(i+1),p,i%2?[...b,a]:[a,...b],a)).join('')) +
- lhExerciseBlock('Listening C · Konuşanı eşleştir (2.3)','Her ifade için Richard, Gordon, Alice veya Carla’yı seç.',
-   script(partC)+detail.map(([p,a],i)=>lhMC('22listenc'+(i+1),p,['Richard','Gordon','Alice','Carla'],a)).join(''));
+ lhExerciseBlock('Listening · Konuşanı eşleştir','Bu kez dört kişiyi de dinle. Her ifade için Kerem, Sevgi, Lucy veya Frank’i seç.',
+   script(partC)+detail.map(([p,a],i)=>lhMC('22listenc'+(i+1),p,['Kerem','Sevgi','Lucy','Frank'],a)).join(''));
 }
 
 function lhPractice22(){
  const fix = [
-  ['We be living in Rome at the moment.','We’re living in Rome at the moment','We are living in Rome at the moment'],
-  ['I stay at my parents’ house this week.','I’m staying at my parents’ house this week','I am staying at my parents’ house this week'],
-  ['She’s liking doing the washing very much.','She likes doing the washing very much'],
-  ['They’re usually helping with the housework on Sundays.','They usually help with the housework on Sundays'],
-  ['Paul’s doing the cooking most of the time.','Paul does the cooking most of the time'],
-  ['I travel a lot for work at the moment.','I’m travelling a lot for work at the moment','I am travelling a lot for work at the moment','I’m traveling a lot for work at the moment'],
-  ['We both look for a permanent job right now.','We’re both looking for a permanent job right now','We are both looking for a permanent job right now','We’re both looking for permanent jobs right now']
+  ['I waiting for the bus now.','I’m waiting for the bus now','I am waiting for the bus now'],
+  ['She is knowing the answer.','She knows the answer'],
+  ['We are eating breakfast at seven every day.','We eat breakfast at seven every day'],
+  ['He work in London this month.','He’s working in London this month','He is working in London this month'],
+  ['Are you needing some help?','Do you need some help'],
+  ['My parents doesn’t live here.','My parents don’t live here','My parents do not live here'],
+  ['Look! It snows.','Look! It’s snowing','Look! It is snowing']
  ];
  const forms = [
-  ['I ___ (study) French history this year.','am studying','m studying','I’m studying'],
-  ['My mum still ___ (do) all my washing.','does'],
-  ['I ___ (not / need) you to help me look for a new place.','don’t need','do not need','don\'t need'],
-  ['What ___ (you / argue) about now?','are you arguing'],
-  ['They ___ (save) money to buy a house.','are saving'],
-  ['She ___ (not / always / cook) for herself.','doesn’t always cook','does not always cook','doesn\'t always cook'],
-  ['He ___ (talk) to his cousin right now.','is talking','s talking']
+  ['I ___ (learn) to drive this summer.','am learning','m learning','I’m learning'],
+  ['My brother always ___ (forget) his keys.','forgets'],
+  ['We ___ (not / eat) meat on Mondays.','don’t eat','do not eat'],
+  ['Why ___ (she / cry)?','is she crying'],
+  ['They ___ (paint) the kitchen this week.','are painting'],
+  ['He ___ (not / usually / get up) early.','doesn’t usually get up','does not usually get up'],
+  ['Shh! The baby ___ (sleep).','is sleeping','s sleeping']
  ];
  const vocabulary = [
-  ['I’m still looking ___ a permanent job.','for'],['We argue ___ the rules.','about'],
-  ['He can always rely ___ us.','on'],['I help ___ the housework.','with'],['I can talk ___ her.','to','with']
+  ['I’m looking ___ my glasses. Have you seen them?','for'],['They always argue ___ money.','about'],
+  ['You can rely ___ Kemal. He never forgets.','on'],['Can you help me ___ my homework?','with'],['I talked ___ my boss this morning.','to','with']
  ];
  const stella = [
-  ['We’re happy you decided to talk ___ us about it.','to','with'],['You can always rely ___ us.','on'],
-  ['We’d like to help ___ your rent this month.','with'],['Let’s not argue ___ it this time.','about'],
-  ['You’d like to look ___ somewhere cheaper to live.','for'],['How about coming back to live ___ us for a while?','with'],
-  ['We’d like you to think ___ it.','about'],['Give us a call and let’s talk ___ it.','about']
+  ['Hi Pelin! I’m writing ___ you from my new room.','to'],['I live ___ two other students.','with'],
+  ['We share everything, so I don’t pay much ___ the internet.','for'],['We sometimes argue ___ the washing up.','about'],
+  ['But I can always rely ___ them.','on'],['I’m still looking ___ a cheap desk.','for'],
+  ['I often think ___ our old flat.','about'],['Come and stay ___ me in May!','with']
  ];
  const text = (group,items)=>items.map(([prompt,...answers],i)=>
-   lhText('22'+group+(i+1),esc(prompt),[...new Set(answers.flatMap(a=>[a.replaceAll('’',"'"),a]))])).join('');
- return lhExerciseBlock('Grammar Hub 2.2 · Present simple & present continuous','Present simple rutinler, genel doğrular ve love, know, need gibi durum fiilleriyle kullanılır. Present continuous şu an süren veya geçici durumları ve değişen eğilimleri anlatır.',
-   '<p><i>I live with my parents.</i> · <i>I’m staying with my parents this week.</i><br><i>Does he cook?</i> → <i>Yes, he does.</i><br><i>Are they working?</i> → <i>No, they aren’t.</i></p>' +
+   lhText('22'+group+(i+1),esc(prompt),answers)).join('');
+ return lhExerciseBlock('Grammar · Present simple & present continuous','Present simple rutinler, genel doğrular ve love, know, need gibi durum fiilleriyle kullanılır. Present continuous şu an süren veya geçici durumları ve değişen eğilimleri anlatır.',
+   '<p><i>I work in Ankara.</i> · <i>I’m working from home this week.</i><br><i>Does she drive?</i> → <i>Yes, she does.</i><br><i>Are you listening?</i> → <i>No, I’m not.</i></p>' +
    '<h4>A · Hataları düzelt</h4>'+text('ga',fix)+'<h4>B · Fiili tamamla</h4>'+text('gb',forms)) +
  lhExerciseBlock('Vocabulary · Verb + preposition','Bir kişiyle tartışmak için argue with, tartışılan konuyu söylemek için argue about kullan.',
-   '<h4>A · Doğru edatı yaz</h4>'+text('va',vocabulary)+'<h4>B · Stella’ya e-posta</h4>'+text('vb',stella)) +
+   '<h4>A · Doğru edatı yaz</h4>'+text('va',vocabulary)+'<h4>B · Pelin’e mesaj</h4>'+text('vb',stella)) +
  lhExerciseBlock('Pronunciation · Başta gelen ünsüz çiftleri','Ares örneklerini dinle, sesleri birbirine ekleyerek söyle ve her gruba bir kelime daha bul.',
    ['sleep','small','snow','speak','stay','swim'].map(w=>`<p>${spk(w)} <b>${w.slice(0,2)}</b>${w.slice(2)}</p>`).join('')) +
  lhExerciseBlock('Work in pairs · Yaşam ve rutin','A sorar, B cevaplar. A cevaptan bir ayrıntı seçip takip sorusu sorar. Sonra rolleri değiştirin. Üçüncü kişi varsa iki cevabı özetlesin.',
-   lhPersonal('22p-pair-home','What are the advantages and disadvantages of living with your parents as an adult?') +
-   lhPersonal('22p-pair-stella','Should Stella move back home or find somewhere else to live? Why?') +
-   lhPersonal('22p-pair-routine','Are you saving money for anything this year? Do you like cooking for yourself? Do you know your neighbours?') +
+   lhPersonal('22p-pair-home','What is good and what is difficult about living with your parents as an adult?') +
+   lhPersonal('22p-pair-stella','Should young adults pay rent to their parents? Why or why not?') +
+   lhPersonal('22p-pair-routine','What are you saving for at the moment? What do you usually cook? How often do you see your neighbours?') +
    lhPersonal('22p-pair-follow','Kendi sorunu, takip sorunu ve partnerinin cevabını yaz.') +
-   '<details><summary>Örnek sohbet</summary><p>A: Are you saving money for anything this year?<br>B: Yes, I’m saving for a flat.<br>A: Where are you looking for a flat?<br>B: Near my office. How about you?</p></details>');
+   '<details><summary>Örnek sohbet</summary><p>A: Are you saving for anything at the moment?<br>B: Yes, I’m saving for a trip.<br>A: Where do you want to go?<br>B: To Scotland. How about you?</p></details>');
 }
 
 const LH_GLOSSARY_23 = [
@@ -3249,80 +3252,79 @@ const LH_GLOSSARY_23 = [
 ];
 
 function lhTimeReading(){
- const headings = ['The race against time','From spring to winter','New experiences slow down time','It’s all about the numbers','Counting the days'];
+ const headings = ['A lazy Sunday','Your phone knows better','Old songs, long days','The same road every day','Making a year longer'];
  const details = [
-  ['Time moved more quickly when the writer was a child.',false,'A year seemed much longer when he was a child.'],
-  ['As we grow old, every year becomes a smaller percentage of our life.',true,'The first theory compares one year at ages five and fifty.'],
-  ['Many adults feel they have too much free time.',false,'Many adults feel there isn’t enough time in the day.'],
-  ['Time slows down if we are looking forward to an event.',true,'Counting the days can make the wait feel longer.'],
-  ['New experiences can help to slow down time.',true,'Looking back, a period with many first experiences can feel longer.'],
-  ['All the theories agree that adults and children experience time differently.',true,'The final paragraph points out this common idea.']
+  ['The writer found an old diary.',false,'The writer found an old box of photos.'],
+  ['The summer of 2001 felt long to the writer.',true,'The writer remembers it as a very long summer.'],
+  ['The brain keeps every normal day in detail.',false,'It keeps very little when days are the same.'],
+  ['The writer drove to work the same way for six years.',true,'The writer remembers almost nothing about those drives.'],
+  ['The writer’s plan costs a lot of money.',false,'The ideas are small and cheap, like a new street or a new soup.'],
+  ['The writer thinks small new things help.',true,'Last month felt longer because of them.']
  ];
  return `<article class="card" style="line-height:1.75">
- <h4>When did the years get shorter?</h4><p>By Stefan Nyberg · 10th January 2019</p>
- <p>When I was young, the school summer holidays were six weeks long – it felt like forever. A year was such a long time! Now I’m an adult, time passes so quickly. Why does time seem to fly as we get older? Psychologists have several theories about this. Here are the most popular ones:</p>
- <h4>Theory 1</h4><p>The first theory is mathematical. When you were 5 years old, a year was 20 per cent of your life, so it seemed like a long time. When you are 50 years old, a year is only 2 per cent of your life, so it seems much shorter. Time can feel very different if you are a child or an adult.</p>
- <h4>Theory 2</h4><p>As children, we didn’t have as much to worry about – we went to school and studied, then we came home and played with our friends. Adult life is fast, busy and stressful – it’s difficult to do everything we want to do. Days can be tiring. Many of us feel that there isn’t enough time in the day. Time seems to pass very quickly because as adults we tend to rush to do something and then move on to the next job with no time to stop and think.</p>
- <h4>Theory 3</h4><p>As children we knew exactly how many days it was until our next birthday or holiday. All that counting and waiting made the days seem to pass much more slowly. Some psychologists suggest adults don’t notice time passing because they are focused on ‘boring adult stuff’, like shopping or housework. The days, weeks and months pass quickly. Suddenly, another year is over and a new one is beginning.</p>
- <h4>Theory 4</h4><p>The routines of work and family life mean that, for many adults, the days all feel the same. This is different from our early lives, which were full of exciting first-time experiences. Back then, we started school and studied new things. Then we took exams, went on our first dates and learnt to drive. With all these exciting experiences, we feel that the years were much longer because so many new things happened.</p>
- <p>All these theories have something in common: there is a clear difference between the way adults and children experience time. Perhaps we need to learn from children and slow down a bit more. Stop, look around, notice the blossom on the trees in spring and the leaves changing colour in autumn. The earth will keep spinning, but we are only here for a short time. Let’s enjoy it!</p>
+ <h4>Where did last year go?</h4>
+ <p>Last week, I found a box of photos under my bed. In one of them, I’m ten years old and I’m holding a fish. I remember everything about that day: the cold water, my uncle’s hat, the terrible sandwiches. But what did I do last March? I have no idea.</p>
+ <h4>Part 1</h4><p>The summer of 2001 seems very long to me now. I learned to swim, I broke my arm and I made my best friend. Every week brought something new. When we look back at a time like that, we find many memories, so it feels long. Even the songs of that summer bring back whole days.</p>
+ <h4>Part 2</h4><p>Then I grew up and got a job. For six years, I drove to work on the same road, at the same time, with the same coffee. I remember almost nothing about it. When days are the same, the brain doesn’t keep many pictures. A whole year becomes one short film.</p>
+ <h4>Part 3</h4><p>My phone tells a similar story. In my first year in this city, I took two thousand photos. Last year, I took ninety, and thirty of them were of my parking place. The year wasn’t shorter. I just didn’t look around very much.</p>
+ <h4>Part 4</h4><p>So this year I have a small plan. Every week, I do one new thing. It doesn’t have to be big or expensive. I walked home down a different street. I made a soup from Peru. I said hello to the man on the second floor, and he taught me a card game. And do you know what? Last month felt wonderfully long.</p>
  </article>` +
- lhExerciseBlock('Reading B · Skimming for key words','Her teori için bir başlık seç. Bir başlık kullanılmayacak.',
-   [3,0,4,2].map((answer,i)=>lhMC('23main'+(i+1),'Theory '+(i+1),headings,headings[answer])).join('')) +
- lhExerciseBlock('Reading C · True or False','Cevabını seç. Yanlış ifadeyi düzeltmeyi dene, sonra açıklamayı aç.',
+ lhExerciseBlock('Reading · Ana fikir','Her bölüm için bir başlık seç. Bir başlık kullanılmayacak.',
+   [2,3,1,4].map((answer,i)=>lhMC('23main'+(i+1),'Part '+(i+1),headings,headings[answer])).join('')) +
+ lhExerciseBlock('Reading · True or False','Cevabını seç. Yanlış ifadeyi düzeltmeyi dene, sonra açıklamayı aç.',
    details.map(([prompt,answer,reason],i)=>lhMC('23detail'+(i+1),prompt,['True','False'],answer?'True':'False')+
      `<details><summary>Açıklama</summary><p>${esc(reason)}</p></details>`).join('')) +
- lhExerciseBlock('Reading D · Eşli tartışma','Hangi teori sana daha inandırıcı geliyor? Partnerinin cevabına bir takip sorusu sor, sonra rolleri değiştirin.',
-   lhPersonal('23p-theory','Which theory explains your own experience best? Give an example.'));
+ lhExerciseBlock('Reading · Eşli tartışma','Zaman senin için de hızlı mı geçiyor? Partnerinin cevabına bir takip sorusu sor, sonra rolleri değiştirin.',
+   lhPersonal('23p-theory','Which year of your life feels the longest now? Why?'));
 }
 
 function lhPractice23(){
  const forms = [
-  ['They ___ (go) to Amsterdam yesterday.','went'],
-  ['She ___ (not / visit) her parents at the weekend.','did not visit','didn’t visit'],
-  ['I ___ (buy) a new laptop.','bought'],
-  ['___ (you / bring) your bag with you?','Did you bring'],
-  ['Dan ___ (take) the train to work this morning.','took'],
-  ['I ___ (not / leave) work until 10 last night.','did not leave','didn’t leave'],
-  ['We ___ (not / be) worried when we took our exams.','were not','weren’t']
+  ['We ___ (eat) fish last night.','ate'],
+  ['He ___ (not / call) me on Sunday.','did not call','didn’t call'],
+  ['I ___ (lose) my umbrella on the bus.','lost'],
+  ['___ (she / find) her passport?','Did she find'],
+  ['My grandfather ___ (build) this house.','built'],
+  ['They ___ (not / sleep) well in the tent.','did not sleep','didn’t sleep'],
+  ['The shops ___ (not / be) open yesterday.','were not','weren’t']
  ];
  const conversation = [
-  ['Will: ___ (you / enjoy) your childhood?','Did you enjoy'],
-  ['Rebecca: Yes, my friends and I ___ (go) to the cinema a lot, and we played on our bikes.','went'],
-  ['Rebecca: What sort of things ___ (you / do)?','did you do'],
-  ['Will: I ___ (not / have) a good time.','did not have','didn’t have'],
-  ['Will: My school ___ (be) terrible.','was'],
-  ['Will: I ___ (take) my exams three times before I passed.','took']
+  ['Eda: Where ___ (you / grow up)?','did you grow up'],
+  ['Jon: In a small village. We ___ (have) two cows and a noisy goat.','had'],
+  ['Eda: ___ (you / like) it there?','Did you like'],
+  ['Jon: Yes, but I ___ (not / like) the long walk to school.','did not like','didn’t like'],
+  ['Eda: How long ___ (be) it?','was'],
+  ['Jon: Forty minutes! I ___ (leave) home at seven every morning.','left']
  ];
  const events = [
-  ['A parent welcomes a newborn.','have a baby','have children'],
-  ['A student starts a degree.','go to university'],
-  ['Someone is hired for their first position.','get a job'],
-  ['A couple has a wedding.','get married'],
-  ['A young person moves out of their parents’ home.','leave home'],
-  ['Two people develop romantic feelings for each other.','fall in love'],
-  ['Someone buys or rents a home of their own.','get your own place'],
-  ['Someone stops working at the end of their career.','retire'],
-  ['A child takes lessons in a pool and gains a new skill.','learn to swim'],
-  ['A teenager finishes their final year at school.','leave school']
+  ['Ayşe and Can are parents now. Their daughter is two days old.','have a baby','have children'],
+  ['Mert starts his engineering degree in September.','go to university'],
+  ['A shop hired Ela. She starts on Monday.','get a job'],
+  ['Two hundred people came to the wedding.','get married'],
+  ['At nineteen, he moved to another city without his parents.','leave home'],
+  ['They met on a train and couldn’t stop thinking about each other.','fall in love'],
+  ['After years with flatmates, she finally has her own front door.','get your own place'],
+  ['After forty years of work, he goes fishing every day.','retire'],
+  ['She isn’t afraid of deep water now.','learn to swim'],
+  ['It was the last day of classes, and he said goodbye to his teachers.','leave school']
  ];
- const words = ['ate','bought','fought','made','paid','said','sent','taught'];
+ const words = ['caught','came','left','bought','gave','met','saw','slept'];
  const sounds = ['/ɔː/','/e/','/eɪ/'];
- const key = [2,0,0,2,2,1,1,0];
+ const key = [0,2,1,0,2,1,0,1];
  const text = (group,rows)=>rows.map(([prompt,...answers],i)=>lhText('23'+group+(i+1),esc(prompt),answers)).join('');
  const notes = i => lhPersonal('23p-first-'+i,'Deneyim '+i+' · Ne zaman, nerede, kiminle? Ne oldu ve nasıl hissettin?');
- return lhExerciseBlock('Grammar Hub 2.3 · Past simple','Bitmiş eylemleri anlatırken olumlu cümlede fiilin ikinci hâlini kullan. Did ve didn’t sonrasında fiil yalın kalır.',
-   '<p><b>Düzenli:</b> ask → asked, decide → decided, play → played, study → studied, stop → stopped, travel → travelled.<br><b>Düzensiz:</b> go → went, buy → bought, take → took.<br><b>Kısa cevap:</b> Yes, I did. / No, I didn’t.</p>' +
-   '<h4>A · Fiili tamamla</h4>'+text('ga',forms)+'<h4>B · Will ve Rebecca’nın sohbeti</h4>'+text('gb',conversation)) +
- lhExerciseBlock('Vocabulary Hub 2.3 · Life events','Fotoğraflardaki yaşam olaylarını açıklamalardan tanı. Kullanılacak kalıplar aşağıda.',
+ return lhExerciseBlock('Grammar · Past simple','Bitmiş eylemleri anlatırken olumlu cümlede fiilin ikinci hâlini kullan. Did ve didn’t sonrasında fiil yalın kalır.',
+   '<p><b>Düzenli:</b> cook → cooked, like → liked, stay → stayed, carry → carried, plan → planned.<br><b>Düzensiz:</b> come → came, find → found, lose → lost.<br><b>Kısa cevap:</b> Yes, I did. / No, I didn’t.</p>' +
+   '<h4>A · Fiili tamamla</h4>'+text('ga',forms)+'<h4>B · Eda ve Jon’un sohbeti</h4>'+text('gb',conversation)) +
+ lhExerciseBlock('Vocabulary · Life events','Durumu oku, uygun kalıbı yaz.',
    '<p>have a baby / children · go to university · get a job · get married · leave home · fall in love · get your own place · retire · learn to swim · leave school</p>' + text('life',events)) +
- lhExerciseBlock('Pronunciation · Düzensiz fiillerin sesleri','Kelimeyi dinle ve vurgulu ünlü sesi seç. Bu alıştırmada kitapta kullanılan Britanya İngilizcesi ses grupları esas alındı.',
+ lhExerciseBlock('Pronunciation · Düzensiz fiillerin sesleri','Kelimeyi dinle ve vurgulu ünlü sesi seç. Britanya İngilizcesi esas alındı.',
    words.map((word,i)=>spk(word)+lhMC('23sound'+(i+1),word,sounds,sounds[key[i]])).join('')) +
- lhExerciseBlock('Speaking Hub · İki doğru, bir yanlış','Üç ilk deneyim anlat. İkisi gerçek, biri uydurma olsun. Partnerin ne zaman, nerede ve kiminle olduğunu sorsun ve uydurma deneyimi tahmin etsin. Sonra rolleri değiştirin.',
-   '<p>Fikirler · first job, first holiday without your parents, learning to drive, starting university</p>' +
+ lhExerciseBlock('Speaking · İki doğru, bir yanlış','Üç ilk deneyim anlat. İkisi gerçek, biri uydurma olsun. Partnerin ne zaman, nerede ve kiminle olduğunu sorsun ve uydurma deneyimi tahmin etsin. Sonra rolleri değiştirin.',
+   '<p>Fikirler · first flight, first pet, first day in a new city, first time you cooked for others</p>' +
    [1,2,3].map(notes).join('') +
    lhPersonal('23p-first-follow','Partnerinin takip sorusu ve senin cevabın') +
-   '<details><summary>Örnek sohbet</summary><p>A: I got my first job when I was 18.<br>B: Where did you work?<br>A: I worked in a small café near my school.<br>B: What did you learn there?</p></details>');
+   '<details><summary>Örnek sohbet</summary><p>A: I got my first cat when I was eight.<br>B: What was its name?<br>A: Limon, because it was yellow.<br>B: Where did you find it?</p></details>');
 }
 
 const LH_GLOSSARY_24 = [
@@ -3339,97 +3341,97 @@ function lhUnit2Text(prefix, rows){
 
 function lhPractice24(){
  const forms = [
- ['What do you think I should ___?','do','to do'],['You could ___ them to turn the volume down.','ask','to ask'],
- ['How about ___ some earplugs?','using','to use'],['Let me ___ you out here.','help','to help'],
- ['What ___ you suggest?','do','are'],['Why don’t you ___ upstairs and talk to them?','go','to go'],
- ['I think you should ___ and talk to them.','go','to go'],['And why don’t we ___ with you?','come','coming']
+ ['What should I ___ about it?','do','doing'],['You could ___ a note on their door.','leave','leaving'],
+ ['How about ___ a cake for them?','making','make'],['Let me ___ that bag for you.','carry','to carry'],
+ ['What would you ___ in my place?','do','to do'],['Why don’t we ___ a taxi?','take','taking'],
+ ['Maybe you should ___ to the manager.','speak','to speak'],['You shouldn’t ___ so late.','work','to work']
  ];
  const interview = [
- ['You ___ leave plenty of time to get there.','should','could','must'],
- ['I ___ you should read about the company before the interview.','think'],
- ['Here’s one idea: you ___ practise a few typical interview questions with a friend.','could','should'],
- ['Nervous? ___ don’t you do some breathing exercises to relax?','Why'],
- ['I think you ___ dress for success.','should'],
- ['You ___ have your phone on during the interview.','shouldn’t','mustn’t'],
- ['I ___ think you should ask about salary first.','don’t']
+ ['Lale has a driving test tomorrow. You ___ go to bed early tonight, Lale.','should'],
+ ['How ___ practising with your brother this evening?','about'],
+ ['Why ___ you drive around the test centre first?','don’t'],
+ ['You ___ drink too much coffee before the test.','shouldn’t'],
+ ['I ___ think you should worry. You’re a good driver.','don’t'],
+ ['You ___ listen to some calm music in the car.','could','should'],
+ ['___ me drive you there in the morning.','Let']
  ];
  const phrases = [
- ['What’s wrong?','Örnek eşleşme: Someone’s playing dance music in the flat above my bedroom.'],
- ['You can rely on us.','Bize güvenebilirsin.'],
- ['Here you go.','Buyur.'],
- ['Seriously?!','Cidden mi?!'],
- ['Cool!','Harika!'],
- ['What’s the problem?','Sorun ne?']
+ ['What’s the matter?','Neyin var? / Ne oldu?'],
+ ['You can count on me.','Bana güvenebilirsin.'],
+ ['There you are.','Buyur, işte.'],
+ ['You’re joking!','Şaka yapıyorsun!'],
+ ['That sounds great.','Kulağa harika geliyor.'],
+ ['I see what you mean, but…','Ne demek istediğini anlıyorum ama…']
  ];
- const scenarios = ['I often forget my door keys.','My neighbour’s dog barks all day.',
- 'The children in the apartment upstairs are very noisy.','My flatmate spends too much time in the bathroom.',
- 'I’m the only person who does the washing up.','My flatmate’s always hot and I’m always cold.'];
- return lhExerciseBlock('Functional Language · Ask for and give advice','Tavsiye iste: What should I do? Tavsiye ver: You could … / Why don’t you …? / How about -ing?',
+ const scenarios = ['My upstairs neighbour moves furniture at midnight.','I always lose my glasses.',
+ 'My flatmate never takes the rubbish out.','My friend is always half an hour late.',
+ 'My cat wakes me up at five every morning.','A colleague talks on the phone very loudly.'];
+ return lhExerciseBlock('Functional language · Ask for and give advice','Tavsiye iste: What should I do? Tavsiye ver: You could … / Why don’t you …? / How about -ing?',
    forms.map(([p,a,b],i)=>lhMC('24fl'+(i+1),esc(p),i%2?[b,a]:[a,b],a)).join('') +
-   '<h4>C · Neena’nın iş görüşmesi</h4>'+lhUnit2Text('24interview',interview)) +
+   '<h4>Lale’nin direksiyon sınavı</h4><p>about · could · don’t (2) · let · should · shouldn’t</p>'+lhUnit2Text('24interview',interview)) +
  lhExerciseBlock('Useful phrases · Günlük ifadeler','İfadeyi dinle ve ardından gelecek uygun cevabı düşün.',
    phrases.map(([en,tr])=>`<p>${spk(en)} <b>${esc(en)}</b> · ${esc(tr)}</p>`).join('')) +
  lhExerciseBlock('Pronunciation · Disagreeing','Cümlede zıtlık yaratan sözcüklere vurgu yap.',
-   spk('No, it’s not cool. I need to get to sleep.')+
-   '<p>No, it’s <strong>NOT</strong> cool. I <strong>NEED</strong> to get to sleep.</p><p>Partnerinle değiştir: cheap / expensive, fair / unfair, funny / serious.</p>') +
+   spk('It isn’t funny. I didn’t sleep at all.')+
+   '<p>It <strong>ISN’T</strong> funny. I didn’t sleep at <strong>ALL</strong>.</p><p>Partnerinle değiştir: easy / difficult, near / far, safe / dangerous.</p>') +
  lhExerciseBlock('Speaking · Tavsiye iste, cevap ver','Bir durum seç. A tavsiye ister, B iki öneri verir. A bir öneriye katılır veya nazikçe itiraz edip nedenini söyler. Sonra rolleri değiştirin.',
    '<ul>'+scenarios.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
    lhPersonal('24p-roleplay','Seçtiğin problem ve iki kişinin diyaloğu')+
-   '<details><summary>Örnek sohbet</summary><p>A: My neighbour’s dog barks all day. What should I do?<br>B: Why don’t you talk to your neighbour?<br>A: I’m not sure it’s a good idea to go now. It’s quite late.<br>B: Then you could speak to them tomorrow.</p></details>') +
- lhExerciseBlock('Writing · Şikâyet e-postası (s. 159)','Emma’nın mektubunu oku. Sonra kendi e-postanda bir sorunu ve en az iki çözümü anlat.',
-   `<button type="button" class="pill" onclick="navigate('languagehubunit2',null,0); requestAnimationFrame(() => lhJump('lh-21-complaint'))">Emma’nın e-postasını ve yazma çalışmasını aç</button>`);
+   '<details><summary>Örnek sohbet</summary><p>A: My cat wakes me up at five every morning. What should I do?<br>B: How about feeding it later in the evening?<br>A: I’ve tried that, but it didn’t work.<br>B: Then you could close the bedroom door.</p></details>') +
+ lhExerciseBlock('Writing · Şikâyet e-postası','Olcay’ın e-postasını oku. Sonra kendi e-postanda bir sorunu ve en az iki çözümü anlat.',
+   `<button type="button" class="pill" onclick="navigate('languagehubunit2',null,0); requestAnimationFrame(() => lhJump('lh-21-complaint'))">E-postayı ve yazma çalışmasını aç</button>`);
 }
 
 function lhBookReview2(){
  const prep = [
- ['Samaritans helps ___ personal problems.','with'],['Someone calls looking ___ support.','for'],
- ['Callers can talk ___ volunteers.','to','with'],['They can rely ___ them to listen.','on'],
- ['Many callers don’t want to talk ___ their problems.','about'],['They live ___ people they know well.','with']
+ ['Our neighbour helps us ___ the garden.','with'],['She’s looking ___ a bigger flat.','for'],
+ ['I need to talk ___ the landlord tonight.','to','with'],['You can rely ___ her. She’s always on time.','on'],
+ ['Let’s not argue ___ such a small thing.','about'],['He lives ___ his grandparents.','with']
  ];
  const life = [
- ['1945: He ___ school. (leave)','left'],['He ___ Cambridge University. (go to)','went to'],
- ['1946: He met and ___ in love with Jane. (fall)','fell'],['1950: He ___ married to Jane. (get)','got'],
- ['They later ___ two children. (have)','had'],['1973: He ___ jobs. (change)','changed']
+ ['Nazlı’nın hayatı · 1958: She ___ school at sixteen. (leave)','left'],['1960: She ___ a job in a bakery. (get)','got'],
+ ['1964: She ___ in love with the flour driver. (fall)','fell'],['1966: They ___ married. (get)','got'],
+ ['Later, they ___ three sons. (have)','had'],['1980: She ___ her own bakery. (open)','opened']
  ];
  const degree = [
- ['A vertical forest sounds ___ interesting. (strong)','really','quite'],['It’s ___ impossible to add trees to every high-rise. (weak)','almost','totally'],
- ['The builders worked ___ quickly. (strong)','extremely','a bit'],['These buildings can be ___ expensive. (weak)','quite','very'],
- ['The trees are ___ healthy because of rainwater. (strong)','so','almost']
+ ['The new park is ___ beautiful. (strong)','really','quite'],['We’re ___ there. Only one more street. (nearly)','almost','totally'],
+ ['The old lift moves ___ slowly. (strong)','extremely','a bit'],['The flat is ___ small, but it’s OK. (weak)','quite','extremely'],
+ ['It was ___ hot that we couldn’t sleep. (strong)','so','almost']
  ];
  const tokyo = [
- ['Tatsuo ___ French. (speak)','speaks'],['He ___ as a tour guide for the summer. (work)','is working','’s working'],
- ['Apartments ___ a lot in Tokyo. (cost)','cost'],['At the moment, Daisuki ___ with his parents. (live)','is living','’s living'],
- ['Daisuki ___ the two-hour journey. (not like)','doesn’t like','does not like'],
- ['More of his friends ___ the city these days. (leave)','are leaving'],
- ['Every morning, the train Daisuki ___ is full. (catch)','catches']
+ ['Mina ___ in a hospital. (work)','works'],['This month, she ___ night shifts. (do)','is doing','’s doing'],
+ ['She usually ___ home by bike. (go)','goes'],['It ___ today, so she’s waiting for a bus. (rain)','is raining','’s raining'],
+ ['Mina ___ buses very much. (not like)','doesn’t like','does not like'],
+ ['More and more people ___ to this area. (move)','are moving'],
+ ['The last bus ___ at midnight. (leave)','leaves']
  ];
  const past = [
- ['I falled in love when I was 18.','I fell in love when I was 18'],
- ['I weren’t good at sports when I was a teenager.','I wasn’t good at sports when I was a teenager','I was not good at sports when I was a teenager'],
- ['I didn’t thought money was important when I was a child.','I didn’t think money was important when I was a child','I did not think money was important when I was a child'],
- ['When I was young, my parents always knowed when I wasn’t telling the truth.','When I was young, my parents always knew when I wasn’t telling the truth','When I was young, my parents always knew when I was not telling the truth'],
- ['I leaved home when I was 19.','I left home when I was 19'],
- ['My father teached me how to drive.','My father taught me how to drive'],
- ['I wasn’t meet my partner at work.','I didn’t meet my partner at work','I did not meet my partner at work']
+ ['We goed to the market yesterday.','We went to the market yesterday'],
+ ['She weren’t at home last night.','She wasn’t at home last night','She was not at home last night'],
+ ['I didn’t saw the sign.','I didn’t see the sign','I did not see the sign'],
+ ['He buyed a second-hand car.','He bought a second-hand car'],
+ ['Did they came by train?','Did they come by train'],
+ ['My sister writed me a long letter.','My sister wrote me a long letter'],
+ ['I wasn’t hear the phone.','I didn’t hear the phone','I did not hear the phone']
  ];
  const advice = [
- ['Sophie: ___? (Ask for advice.)','What do you think I should do'],
- ['Peter: ___ wait and see if things improve.','Maybe you should'],
- ['Sophie: ___, but I’m pretty sure the course is not for me.','I suppose so'],
- ['Peter: ___ talk to your tutor about it?','Why don’t you','Why do you not'],
- ['Sophie: ___ . (Accept the suggestion.)','That’s a good idea','That is a good idea'],
- ['Peter: ___ go with you? (Offer help.)','Do you want me to']
+ ['Umut: My flatmate borrows my clothes. What ___ I do?','should'],
+ ['İrem: How about ___ to him calmly?','talking','speaking'],
+ ['Umut: I’m not ___ that’s a good idea. He gets angry.','sure'],
+ ['İrem: Then you ___ write him a message.','could','should'],
+ ['Umut: That’s a good ___.','idea'],
+ ['İrem: And why ___ you put your name on your clothes?','don’t']
  ];
- return lhExerciseBlock('Vocabulary Review · Prepositions and life events','Edatları tamamla ve David Attenborough’nun yaşamındaki olayları past simple ile yaz.',
+ return lhExerciseBlock('Vocabulary Review · Prepositions and life events','Edatları tamamla ve Nazlı’nın hayatındaki olayları past simple ile yaz.',
    lhUnit2Text('2r1pre',prep)+lhUnit2Text('2r2life',life)) +
- lhExerciseBlock('Grammar Review · Degree adverbs and tenses','Uygun zarfı seç, Dreaming of Tokyo örneklerindeki fiilleri tamamla ve past simple hatalarını düzelt.',
+ lhExerciseBlock('Grammar Review · Degree adverbs and tenses','Uygun zarfı seç, Mina’nın gününü tamamla ve past simple hatalarını düzelt.',
    degree.map(([p,a,b],i)=>lhMC('2r3degree'+(i+1),esc(p),i%2?[b,a]:[a,b],a)).join('')+
    lhUnit2Text('2r4tokyo',tokyo)+lhUnit2Text('2r5past',past)) +
- lhExerciseBlock('Functional Language Review · Advice','Sophie ile Peter’ın sohbetini tamamla.',lhUnit2Text('2r6advice',advice));
+ lhExerciseBlock('Functional Language Review · Advice','Umut ile İrem’in sohbetini tamamla.',lhUnit2Text('2r6advice',advice));
 }
 
 function viewLanguageHubUnit2(){
- const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick='lhSpeak(${JSON.stringify(en)})'>🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
+ const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick="lhSpeak(${esc(JSON.stringify(en))})">🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
  const speakBtns=(lesson)=>`<div class="row" style="margin-top:14px"><button class="pill primary" onclick="lhFriendSpeak('${lesson}')">🗣️ Arkadaşlarla Pratik</button><button class="pill" onclick="lhTheresa('${lesson}')">👩‍🏫 Theresa ile Kontrol</button></div>`;
  return lhUnitLessons(2, [
    ["2.1 · Love where you live", () => `<div class="card"><h3 class="section-title" style="margin-top:0">2.1 · Love where you live</h3><p class="hint"><b>Hedef:</b> Talk about your neighbourhood · <b>Grammar:</b> adverbs of degree · <b>Vocabulary:</b> describing places</p>${lhLessonNav('21')}
@@ -3437,9 +3439,9 @@ function viewLanguageHubUnit2(){
  <div class="cols"><div>${phrase('clean','temiz')}${phrase('quiet','sessiz')}${phrase('convenient','elverişli / ulaşımı kolay')}${phrase('modern','modern')}${phrase('attractive','çekici / hoş')}</div><div>${phrase('dirty','kirli')}${phrase('noisy','gürültülü')}${phrase('inconvenient','elverişsiz')}${phrase('old-fashioned','eski moda')}${phrase('ugly','çirkin')}</div></div>
  ${lhSectionHead('lh-21-grammar','🧠','GRAMMAR — Adverbs of degree','Sıfatın gücünü artırır veya azaltır: really / extremely / totally / quite / a bit / almost.')}
  <div class="card" style="background:var(--paper-dark)">${phrase('It is really interesting.','Gerçekten ilginç.')}${phrase('The building is extremely expensive.','Bina son derece pahalı.')}${phrase('It is quite clean.','Oldukça temiz.')}${phrase('It is a bit noisy.','Biraz gürültülü.')}${phrase('It is almost impossible.','Neredeyse imkânsız.')}</div>
- ${lhSectionHead('lh-21-reading','📖','READING — The Forest in the Sky','Language Hub B1 · 2.1 · Kitaptaki okuma metni, s. 12.')}
+ ${lhSectionHead('lh-21-reading','📖','READING — Tomatoes on the sixth floor','Ares için yazılmış okuma metni: çatıdaki bahçeler.')}
  ${lhForestReading()}
- ${lhExerciseBlock('Glossary · The Forest in the Sky','Kelime ekleyebilir veya mevcut kaydı düzeltebilirsin.',lhGlossary(4))}
+ ${lhExerciseBlock('Glossary · Şehir ve binalar','Kelime ekleyebilir veya mevcut kaydı düzeltebilirsin.',lhGlossary(4))}
  <div id="lh-21-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Adverbs of degree + describing places.',lhMC('21a','The area is ___ peaceful. I hardly hear traffic.',['really','a bit','almost'],'really')+lhMC('21b','My flat is far from transport. It is quite ___.',['inconvenient','modern','clean'],'inconvenient')+lhMC('21c','Choose the natural phrase.',['extremely expensive','extremely a bit','very impossible'],'extremely expensive'))}
  <div id="lh-21-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Your neighbourhood','Kendi yaşadığın yeri anlat.',lhPersonal('21p1','Describe your neighbourhood with at least five adjectives.')+lhPersonal('21p2','Is your area convenient for transport, shopping and daily life? Why?')+lhPersonal('21p3','Would you like to live in a green high-rise building? Why / why not?'))}
  <div id="lh-21-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-21-speaking-title','🗣️','SPEAKING','Mahalleni bir arkadaşına anlat ve sorulara cevap ver.')} ${speakBtns('2.1')}</div>${lhPractice21()}`],
@@ -3447,8 +3449,8 @@ function viewLanguageHubUnit2(){
  ${lhSectionHead('lh-22-vocab','📚','VOCABULARY — Verb + preposition','Fiille birlikte kullanılan doğru edatı öğren.')}
  <div class="cols"><div>${phrase('look for a job','iş aramak')}${phrase('argue about the rules','kurallar hakkında tartışmak')}${phrase('argue with someone','biriyle tartışmak')}${phrase('rely on someone','birine güvenmek / dayanmak')}</div><div>${phrase('help with the housework','ev işlerine yardım etmek')}${phrase('talk to someone','biriyle konuşmak')}${phrase('pay for something','bir şeyin parasını ödemek')}${phrase('think about something','bir şeyi düşünmek')}</div></div>
  ${lhSectionHead('lh-22-grammar','🧠','GRAMMAR — Present simple vs present continuous','Rutin ve genel gerçekler için present simple; şu an olanlar ve geçici/trend durumlar için present continuous.')}
- <div class="card" style="background:var(--paper-dark)">${phrase('I live with my parents.','Ailemle yaşarım / yaşıyorum — genel durum.')}${phrase("I'm sleeping in my old room.",'Eski odamda kalıyorum — geçici durum.')}${phrase('My mum cooks and does all my washing.','Annem yemek yapar ve çamaşırlarımı yıkar — rutin.')}${phrase('More young adults are moving back home.','Daha fazla genç yetişkin eve geri dönüyor — trend.')}</div>
- ${lhSectionHead('lh-22-reading','🎧','LISTENING — The Boomerang Generation','Language Hub B1 · 2.2 · Kitaptaki B ve C dinleme metinleri.')}
+ <div class="card" style="background:var(--paper-dark)">${phrase('I live with my parents.','Ailemle yaşarım / yaşıyorum — genel durum.')}${phrase("I'm staying with my parents this month.",'Bu ay ailemin yanında kalıyorum — geçici durum.')}${phrase('My dad cooks dinner every evening.','Babam her akşam yemek yapar — rutin.')}${phrase('More young adults are moving back home.','Daha fazla genç yetişkin eve geri dönüyor — trend.')}</div>
+ ${lhSectionHead('lh-22-reading','🎧','LISTENING — Home Again','Ares için yazılmış dinleme: iki aile, dört kişi.')}
  ${lhBoomerangListening()}
  ${lhExerciseBlock('Glossary · The Boomerang Generation','Kelime ekle veya mevcut kaydı düzelt.',lhGlossary(5))}
  <div id="lh-22-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Present simple/continuous + prepositions.',lhMC('22a','I ___ for a permanent job at the moment.',['am looking','look','looked'],'am looking')+lhMC('22b','My parents usually ___ dinner at home.',['cook','are cooking','cooked'],'cook')+lhMC('22c','You can rely ___ me.',['on','at','for'],'on')+lhMC('22d','We sometimes argue ___ the rules.',['about','to','for'],'about'))}
@@ -3459,7 +3461,7 @@ function viewLanguageHubUnit2(){
  <div class="cols"><div>${phrase('start school','okula başlamak')}${phrase('learn to swim','yüzmeyi öğrenmek')}${phrase('learn to drive','araba kullanmayı öğrenmek')}${phrase('leave home','evden ayrılmak')}</div><div>${phrase('get married','evlenmek')}${phrase('have a baby','çocuk sahibi olmak')}${phrase('get your first job','ilk işini almak')}${phrase('retire','emekli olmak')}</div></div>
  ${lhSectionHead('lh-23-grammar','🧠','GRAMMAR — Past simple','Geçmişte tamamlanmış olaylar. Regular: -ed; irregular: özel ikinci form. Negative: didn’t + infinitive. Question: Did + subject + infinitive?')}
  <div class="card" style="background:var(--paper-dark)">${phrase('I started school when I was six.','Altı yaşındayken okula başladım.')}${phrase('My parents taught me to swim.','Ailem bana yüzmeyi öğretti.')}${phrase("I didn't leave home at eighteen.",'On sekizimde evden ayrılmadım.')}${phrase('Where did you meet your best friend?','En iyi arkadaşınla nerede tanıştın?')}</div>
- ${lhSectionHead('lh-23-reading','📖','READING — When did the years get shorter?','Language Hub B1 · 2.3 · Kitaptaki okuma metni, s. 16.')}
+ ${lhSectionHead('lh-23-reading','📖','READING — Where did last year go?','Ares için yazılmış okuma metni: zaman neden hızlı geçiyor?')}
  ${lhTimeReading()}
  ${lhExerciseBlock('Glossary · Time Flies','Kelime ekle veya mevcut kaydı düzelt.',lhGlossary(6))}
  <div id="lh-23-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Past simple + life events.',lhMC('23a','As a child, I ___ to school every day.',['went','goed','go'],'went')+lhMC('23b','My father ___ me how to drive.',['taught','teached','teach'],'taught')+lhMC('23c','___ you enjoy school?',['Did','Were','Do'],'Did')+lhMC('23d',"I ___ meet my partner at work.",["didn't",'wasn’t','don’t'],"didn't"))}
@@ -3486,27 +3488,27 @@ function viewLanguageHubUnit2(){
 
 function lhJourney31(){
  const article = [
- 'Hughes travelled by sea and over land to complete his record-breaking journey. He travelled on a budget of only US $150 a week and paid for everything himself. Thirty-three-year-old Hughes set off on New Year’s Day 2009. His first stop was Argentina, and 1,492 days later, he arrived at his final destination, South Sudan. Hughes crossed the borders of all of the 193 United Nations countries.',
- 'He travelled long distances by boat, and for shorter journeys went by train, got a bus or occasionally took a taxi. None of his journeys were by plane. Lots of people helped him on his journey. Some of them gave him directions and food or let him sleep on their sofa for free, and others gave him lifts.',
- 'Of course, not all his experiences were good. He also had some problems. He crossed the Sahara Desert, but had to go back 2,000 miles because he didn’t have the correct visa. The most difficult place to get to was the Seychelles. Graham tried three times from three different countries before he finally made it to the islands.'
+ 'Zeynep Arslan is afraid of flying. So when her brother invited her to his wedding in Lisbon, she looked at a map and said, “I’ll come by land.” Most of her friends laughed. Some of them thought she was joking. She wasn’t.',
+ 'She left Ankara on a cold Monday in March with one small bag and 900 euros. She took eleven trains, six buses and one ferry. None of the tickets cost more than eighty euros. In Belgrade, she missed her train and spent a night in the station café. The owner gave her soup and taught her four words of Serbian.',
+ 'There were some problems, of course. In Milan, there was a strike and no trains were running, so she shared a car with two music students. They sang all the way to France. After twelve days, Zeynep arrived in Lisbon, only two hours before the wedding. “All of my best stories come from that trip,” she says. And how did she go home? The same way!'
  ];
  const detail = [
- ['The United Nations helped Graham pay for his journey.','False','He paid for everything himself.'],
- ['His journey finished in Argentina.','False','Argentina was his first stop. He finished in South Sudan.'],
- ['People were kind to Graham during his journey.','True','People gave him food, directions and lifts.'],
- ['He didn’t always pay for accommodation.','True','Some people let him sleep on their sofa for free.'],
- ['He visited the Seychelles three times.','False','He tried to reach the islands three times.'],
- ['The article says Graham went on his journey to help people around the world.','False','The article describes a record-breaking journey and the help he received.']
+ ['Zeynep travelled by land because plane tickets were expensive.','False','She is afraid of flying.'],
+ ['All of her friends believed her plan.','False','Some of them thought she was joking.'],
+ ['She spent a night in a station café.','True','She missed her train in Belgrade.'],
+ ['A strike stopped the trains in Milan.','True','No trains were running, so she shared a car.'],
+ ['She arrived after the wedding.','False','She arrived two hours before the wedding.'],
+ ['She flew home from Lisbon.','False','She went home the same way.']
  ];
- return '<div class="card"><h4>British man Graham Hughes is the first person to visit all of the countries in the world without flying.</h4>'+
+ return '<div class="card"><h4>Eleven trains to a wedding</h4>'+
    article.map(p=>'<p>'+spk(p)+' '+esc(p)+'</p>').join('')+
-   '<p><b>budget</b> · bütçe &nbsp; <b>visa</b> · vize</p></div>'+
-   lhExerciseBlock('Reading B · Scan for numbers','Metindeki sayıları bul ve neyi anlattıklarını eşleştir.',
+   '<p><b>strike</b> · grev &nbsp; <b>share</b> · paylaşmak</p></div>'+
+   lhExerciseBlock('Reading · Scan for numbers','Metindeki sayıları bul ve rakamla yaz.',
      lhUnit2Text('31scan',[
-      ['Weekly budget (US dollars)','150'],['United Nations countries','193'],
-      ['Days from the first stop to the final destination','1492','1,492'],['Miles he had to go back','2000','2,000']
-     ])+'<p class="hint">Fotoğraftaki B kutusunda 1,426, metnin içinde 1,492 yazıyor. Bu soruda metindeki 1,492 esas alınır.</p>')+
-   lhExerciseBlock('Reading D · True or false','Yanlış ifadeleri metne bakarak düzelt.',
+      ['Money she had at the start (euros)','900'],['Trains','11','eleven'],
+      ['Buses','6','six'],['Days of the journey','12','twelve']
+     ]))+
+   lhExerciseBlock('Reading · True or false','Yanlış ifadeleri metne bakarak düzelt.',
      detail.map(([q,a],i)=>lhMC('31detail'+i,esc(q),['True','False'],a)).join('')+
      '<details><summary>Metinden kanıtlar</summary><ol>'+detail.map(x=>'<li>'+esc(x[2])+'</li>').join('')+'</ol></details>');
 }
@@ -3515,194 +3517,193 @@ function lhTransport31(){
  const transport = [['plane','Air'],['train','Land'],['bus','Land'],['taxi','Land'],['boat','Sea'],
   ['coach','Land'],['ferry','Sea'],['helicopter','Air'],['minibus','Land'],['tram','Land']];
  const choice = [
-  ['___ of the tourists were paying attention.','None','No'],
-  ['All of ___ were shouting.','the people','people'],
-  ['Most ___ in London are black.','taxis','of taxis'],
-  ['I met ___ nice people on my holiday.','some','some of'],
-  ['Did you enjoy ___ it?','all of','all'],
-  ['___ visitors can go in this area.','No','None']
+  ['___ of the buses run after midnight.','None','No'],
+  ['Some of ___ were asleep.','the children','children'],
+  ['Most ___ here are electric.','trams','of trams'],
+  ['We had ___ problems at the border.','some','some of'],
+  ['I’ve read ___ them.','all of','all'],
+  ['___ dogs are allowed on this ferry.','No','None']
  ];
  return lhExerciseBlock('Vocabulary · Transport','Ulaşım türünü seç. “By + araç”, “take/get a + araç” ve “give someone a lift” yapılarını çalış.',
    transport.map(([p,a],i)=>lhMC('31mode'+i,p,['Air','Land','Sea'],a)).join('')+
+   '<h4>Fazla ya da eksik kelimeyi düzelt</h4>'+
    lhUnit2Text('31coll',[
-     ['I go to work by a bus every day. (−)','I go to work by bus every day'],
-     ['My brother occasionally gives a lift on the back of his motorbike. (+)','My brother occasionally gives me a lift on the back of his motorbike','My brother occasionally gives us a lift on the back of his motorbike'],
-     ['I took taxi home last Saturday night. (+)','I took a taxi home last Saturday night'],
-     ['I usually get by a tram to my English lessons. (−)','I usually get a tram to my English lessons']
+     ['We went to Bursa by the ferry. (−)','We went to Bursa by ferry'],
+     ['Can you give a lift to the airport? I’m late. (+)','Can you give me a lift to the airport? I’m late'],
+     ['Let’s get taxi. (+)','Let’s get a taxi'],
+     ['She goes to school by a tram. (−)','She goes to school by tram']
    ]))+
- lhExerciseBlock('Grammar Hub 3.1 · A ve B','“All the passengers” ve “all of the passengers” kullanılabilir. Tek başına zamirden önce “all of them” kullan. “No taxis” ve “none of the taxis” yapılarına dikkat et.',
+ lhExerciseBlock('Grammar · all, some, most, no, none','“All the passengers” ve “all of the passengers” kullanılabilir. Zamirden önce “all of them” kullan. “No taxis” ve “none of the taxis” yapılarına dikkat et.',
    lhUnit2Text('31order',[
-    ['his / none / journeys / were / by / of / train','None of his journeys were by train'],
-    ['dry / the / of / some / were / seats','Some of the seats were dry'],
-    ['all / the / unhappy / passengers / were','All the passengers were unhappy'],
-    ['trip / us / none / wanted / end / of / to / the','None of us wanted to end the trip'],
-    ['kinds / most / don’t / I / like / of / resorts / beach','I don’t like most kinds of beach resorts'],
-    ['have / money / no / left / wallets / our / we / in','We have no money left in our wallets'],
-    ['Dilly / problems / airport / some / had / also / the / in','Dilly also had some problems in the airport']
+    ['were / none / late / the / trains / of','None of the trains were late'],
+    ['us / most / of / by / came / car','Most of us came by car'],
+    ['the / were / all / shops / closed','All the shops were closed'],
+    ['bus / there / no / is / Sundays / on','There is no bus on Sundays','On Sundays, there is no bus','On Sundays there is no bus'],
+    ['of / some / the / were / seats / broken','Some of the seats were broken'],
+    ['have / we / time / no','We have no time'],
+    ['tourists / most / the castle / visit','Most tourists visit the castle']
    ])+choice.map(([q,a,b],i)=>lhMC('31choice'+i,esc(q),i%2?[b,a]:[a,b],a)).join(''));
 }
 
 function lhWriting31(){
  const letter = [
-  'Hi Cleo,',
-  'How are you? Thanks for feeding the cat. We’re home, but there’s no electricity, so I’m writing this on my phone. We had a terrible holiday. Scott broke his leg!',
-  'First, bad weather delayed our flight. We arrived at the chalet in the middle of the night, so the next morning we were really tired. After breakfast, we went to the ski lifts, but they were closed because it was too windy.',
-  'The following day, it wasn’t so windy and we had a great time on the slopes in the morning. Then, we stopped for some lunch, but when I wanted to pay I couldn’t find my wallet!',
-  'Two days later, the real disaster happened. We were skiing down a busy slope when Scott fell over and broke his leg. We had to fly to the local hospital in a helicopter. His leg is in plaster for the next six weeks.',
-  'I’ll call you tomorrow.', 'Amal'
+  'Hi Burcu,',
+  'We’re home at last! Thank you for watering the plants. You won’t believe our weekend at the lake.',
+  'First, we drove for five hours and arrived in heavy rain. We put up the tent, but the wind took it. It landed on a cow!',
+  'The next morning, the sun came out, so we rented a small boat. Everything was perfect. Then Onur stood up to take a photo and dropped the car keys into the water.',
+  'After that, we waited three hours for a mechanic. He was very kind. He opened the car and shared his lunch with us.',
+  'That evening, we stayed in his cousin’s guest house, and we danced at a village wedding until two. So in the end, it was the best weekend of the year.',
+  'Call me!', 'Selma'
  ];
- return lhExerciseBlock('Writing · Write an email about a travel experience','Language Hub B1 · s. 160. Amal’ın e-postasını oku ve olayları sırala.',
-  '<p>Partnerinle başla. Why do people need holidays? What can go wrong on holiday?</p><div class="card"><b>To: Cleo · Subject: We’re back!</b>'+
+ return lhExerciseBlock('Writing · Seyahat e-postası','Selma’nın e-postasını oku ve olayları sırala.',
+  '<p>Partnerinle başla. What was your worst weekend trip? What made it funny later?</p><div class="card"><b>To: Burcu · Subject: The cow, the keys and the wedding</b>'+
   letter.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
-  '<h4>C · Olayları 1–6 arasında sırala</h4>'+lhUnit2Text('31wseq',[
-   ['Scott had an accident.','5'],['There was a problem at Amal’s home.','6'],['The flight left the airport late.','1'],
-   ['It wasn’t possible to go up the mountain.','2'],['Amal lost something.','4'],['The weather was better.','3']
-  ])+'<details><summary>D · Altı sıralama ifadesi</summary><p>First · the next morning · After breakfast · The following day · Then · Two days later</p></details>'+
-  '<h4>E · Boşlukları doldur</h4><p>after · first · hours · morning · next · then</p>'+lhUnit2Text('31wfill',[
-   ['___, we missed the coach, so we had to take a taxi.','first'],
-   ['The following ___, I got the correct visa and crossed the border on foot.','morning'],
-   ['The ___ day, we woke up to the sound of the sea.','next'],
-   ['We drove for four hours, and ___ stopped for some lunch.','then'],
-   ['Two ___ later, my friend found her mobile phone behind the sofa.','hours'],
-   ['___ a quick lunch, we set off walking again in the rain.','after']
+  '<h4>Olayları 1–6 arasında sırala</h4>'+lhUnit2Text('31wseq',[
+   ['They went to a wedding.','6'],['The tent flew away.','2'],['Onur lost the keys.','4'],
+   ['They arrived in the rain.','1'],['A mechanic helped them.','5'],['They rented a boat.','3']
+  ])+'<details><summary>Sıralama ifadeleri</summary><p>First · The next morning · Then · After that · That evening · In the end</p></details>'+
+  '<h4>Boşlukları doldur</h4><p>after · end · evening · first · later · next</p>'+lhUnit2Text('31wfill',[
+   ['___, we found our seats and put our bags away.','first'],
+   ['The ___ day, we got up very early.','next'],
+   ['___ breakfast, we walked to the old bridge.','after'],
+   ['That ___, we ate under the stars.','evening'],
+   ['Ten minutes ___, the lights went out.','later'],
+   ['In the ___, we missed the last bus and walked home.','end']
   ])+
-  '<p><b>F · Eşli anlatım</b> Metni kapat. Biriniz ilk olayı anlatsın, diğeri “What happened next?” diye sorup bir sonraki olayı eklesin. Sırayla hikâyeyi tamamlayın.</p>'+
+  '<p><b>Eşli anlatım</b> Metni kapat. Biriniz ilk olayı anlatsın, diğeri “What happened next?” diye sorup bir sonraki olayı eklesin. Sırayla hikâyeyi tamamlayın.</p>'+
   lhPersonal('31travel-email','Bir arkadaşına seyahat e-postası yaz. Nerede ve kiminleydin? Neler oldu ve nasıl bitti?')+
   '<p>Kontrol et: samimi bir selamlama ve kapanış, olayları sıralayan ifadeler, yazım ve dilbilgisi.</p><p>Birbirinizin e-postasını okuyun. Her kişi bir ayrıntı sorusu sorsun ve cevap aldıktan sonra rolleri değiştirin.</p>');
 }
 
 const lh32Script = [
- ['Chloe', 'Welcome to this week’s Amazing Adventures podcast. I’m Chloe Cole, and with me is sailor and survival expert Matt Cabral. This week, the amazing story of the Robertson family and how they survived a month lost at sea in the Pacific Ocean.'],
- ['Chloe', 'In 1970, Dougal and Lyn Robertson and their four children were living on a farm in northern England. One ordinary day, Neil, one of their ten-year-old twins, said he wanted to leave the farm and sail round the world. Most families would probably laugh and say “don’t be silly”, but the Robertsons saw the chance for an adventure. They sold their business, bought a boat, and on 27th January 1971, started their journey across the Atlantic. Matt, what do you think of their decision?'],
- ['Matt', 'Incredible. I mean, Dougal was an experienced sailor, but it was still a brave decision. Perhaps not very sensible, but definitely brave!'],
- ['Chloe', 'Ha ha, yes. Well, sensible or not, the Robertsons made it across the Atlantic safely in their 13-metre boat, The Lucette. But on 15th June 1972, while they were sailing out into the Pacific Ocean, things started to go very wrong.'],
- ['Chloe', 'Their boat was passing the Galapagos Islands when they noticed something large in the water behind them. It was a group of killer whales swimming towards the boat. Douglas, the eldest son, has said that when he saw the whales, he thought they were going to kill and eat the family. Well, the whales hit and sank their boat, but amazingly, the Robertsons all made it onto their small life raft, scared, but alive. I mean, they were very unlucky, weren’t they, Matt?'],
- ['Matt', 'Yes, they were. On average, there are only two to three accidents with boats and whales per year. But believe it or not, it wasn’t all bad. I mean, firstly, the whales didn’t eat them.'],
- ['Chloe', 'Ha! That’s true.'],
- ['Matt', 'And the life raft and another very small wooden boat survived the accident. And luckily they were carrying some water, some dry bread, biscuits, a bag of onions and some fruit in the life raft.'],
- ['Chloe', 'Yes, but after six days, all the food was gone, so they collected rainwater to drink, and killed turtles and ate the meat and drank the blood. Then, 17 days after the accident, their life raft failed and they had to move to their wooden boat. It was called the Ednamair and was only three metres long. Can you imagine the whole family in that small boat?'],
- ['Matt', 'It sounds like an impossible situation. You have to be strong and stay positive to survive something like this. There was only one dry seat in the boat, so most of the time they were sitting in water. But they didn’t give up hope.'],
- ['Chloe', 'And finally, 38 days after the accident, a Japanese fishing boat found them and took them to dry land and safety.'],
- ['Matt', 'It’s an incredible story of survival.'],
- ['Chloe', 'Yes, it is. And now, Douglas Robertson works as an accountant in London, and amazingly, he has said that he actually enjoyed the family’s adventure!']
+ ['Tess', 'Hello and welcome to True Trips. This week we have a story about a father, a daughter and a lot of fog. Ivan, tell us what happened.'],
+ ['Ivan', 'Well, it was May, and I was visiting my dad on the island. My daughter Lena was nine then. One morning at breakfast, she asked, “Grandad, can we have lunch on the little island over there?”'],
+ ['Tess', 'And he said yes?'],
+ ['Ivan', 'He always says yes to Lena. So we packed some bread, cheese and a flask of tea, and we set off in his old rowing boat. The sun was shining and the sea was completely flat. While we were rowing, a seal came up and looked at us. Lena was so happy.'],
+ ['Tess', 'It sounds perfect.'],
+ ['Ivan', 'It was, for an hour. We were eating our lunch on the beach when the fog came in. It was unbelievably fast. In five minutes, we couldn’t see the water. And then, while we were putting on our jackets, the sea took the boat.'],
+ ['Tess', 'Oh no! The boat was gone?'],
+ ['Ivan', 'Gone. And my phone was in the boat, inside my bag. We were a bit scared, to be honest. But Dad stayed calm. He gave Lena the last piece of cheese, and he started to sing. A really loud, terrible song about a goat.'],
+ ['Tess', 'To keep you happy?'],
+ ['Ivan', 'That’s what I thought! But he was doing it so that other boats could hear us. After three hours, a fisherman called Olaf was going home when he heard the song. He followed it all the way to the beach.'],
+ ['Tess', 'What a hero! And what did he say?'],
+ ['Ivan', 'He said, “Please stop singing. I’ll take you home for free.”'],
+ ['Tess', 'Ha ha! And did you find the boat?'],
+ ['Ivan', 'Yes, two days later, on the other side of the island. My phone was dead, but the seal was sitting next to it. Lena still tells everybody that story.']
 ];
 
 function lhListening32(){
- return '<p>Dinlemeden önce aile, yelkenli, balinalar ve can salı arasındaki bağlantıyı partnerinle tahmin et.</p>'+
-  '<p>'+spk(lh32Script.map(([,line])=>line).join(' '))+' Tüm metni dinle · Tarayıcı seslendirmesi</p>'+
-  '<details><summary>Kitabın dinleme metnini göster · Track 3.4</summary>'+
+ const seq=[['Olaf heard them.','5'],['Lena asked a question.','1'],['The fog came in.','3'],['They saw a seal.','2'],['They found the boat.','6'],['The boat disappeared.','4']];
+ return '<p>Dinlemeden önce tahmin et: bir ada, sis, kaybolan bir kayık ve bir keçi şarkısı arasında nasıl bir bağlantı olabilir?</p>'+
+  '<p>'+spk(lh32Script.map(([,line])=>line).join(' '))+' Tüm metni dinle</p>'+
+  '<details><summary>Dinleme metnini göster</summary>'+
   lh32Script.map(([speaker,line])=>'<p>'+spk(line)+' <b>'+speaker+'</b> '+esc(line)+'</p>').join('')+'</details>'+
-  lhExerciseBlock('Listening D · Olayları sırala','Olayları dinleme metnindeki sıraya göre 1–6 arasında numaralandır.',
-  lhUnit2Text('32seq',[
-   ['The Robertsons got help.','5'],['One of the Robertsons’ children asked an unusual question.','1'],
-   ['The Robertsons had no more food.','4'],['The Robertsons left their old life behind.','2'],
-   ['There was a serious accident.','3'],['The Robertsons made it back to land.','6']
-  ]));
+  lhExerciseBlock('Listening · Olayları sırala','Olayları dinleme metnindeki sıraya göre 1–6 arasında numaralandır.',lhUnit2Text('32seq',seq)+
+   lhMC('32why','Why did Lena’s grandad sing?',['So that other boats could hear them','Because he was happy','Because Lena asked him'],'So that other boats could hear them'));
 }
 
 function lhGrammar32(){
  const corrections = [
-  ['We were living in London when the London Eye was opening.','We were living in London when the London Eye opened'],
-  ['Jan was having an accident while she was sailing in the Pacific.','Jan had an accident while she was sailing in the Pacific'],
-  ['While they asking for directions, I looked at a guide book.','While they were asking for directions, I looked at a guide book','While they were asking for directions, I looked at a guidebook'],
-  ['She travelled through China when she first met Clive.','She was travelling through China when she first met Clive','She was traveling through China when she first met Clive'],
-  ['The pilot was landing the plane when the crash was happening.','The pilot was landing the plane when the crash happened'],
-  ['When the ferry crossed the sea, we saw some dolphins.','When the ferry was crossing the sea, we saw some dolphins','While the ferry was crossing the sea, we saw some dolphins'],
-  ['She swam in the lake when something was biting her leg.','She was swimming in the lake when something bit her leg']
+  ['I was cooking when the lights were going out.','I was cooking when the lights went out'],
+  ['She was breaking her leg while she was skiing.','She broke her leg while she was skiing'],
+  ['While we waiting, it started to snow.','While we were waiting, it started to snow'],
+  ['He slept when the phone rang.','He was sleeping when the phone rang'],
+  ['I was meeting my wife while I was studying in Rome.','I met my wife while I was studying in Rome'],
+  ['What did you do when I called you? You sounded busy.','What were you doing when I called you? You sounded busy'],
+  ['They were danced when the music stopped.','They were dancing when the music stopped']
  ];
- const endings = ['I dropped my phone.','while she was lying by the pool.','while he was cycling across Italy.',
-  'while it was taking off.','when they got on the wrong bus.','when I started to feel sick.'];
- const openings = ['We were sailing round the island','While I was taking photographs,','They were not paying attention',
-  'Someone stole her bag','He met Rob','Some birds hit the plane'];
- return lhExerciseBlock('Grammar Hub 3.2 · Past continuous and past simple','Was/were + -ing o anda devam eden durumu anlatır. Past simple tamamlanan olayı verir. Devam eden eylemin başında when veya while, bu eylemi kesen olayın başında when kullan.',
-  '<p><b>Did they enjoy the holiday?</b> Yes, they did. / No, they didn’t.</p><p><b>Was it snowing?</b> Yes, it was. / No, it wasn’t.</p>'+
-  '<h4>Ders · Work it out</h4>'+lhUnit2Text('32work',[
-   ['In 1970, Dougal and Lyn Robertson and their four children ___ on a farm.','were living'],
-   ['They ___ their business.','sold'],['They ___ a boat.','bought'],
-   ['On 27th January 1971, they ___ their journey across the Atlantic.','started'],
-   ['Their boat ___ the Galapagos Islands.','was passing'],['They ___ something large in the water.','noticed']
+ const endings = ['when I saw an old friend on the platform.','someone took my bike.','when the teacher walked in.',
+  'when I burned my hand.','while she was listening to a boring story.','the plane landed.'];
+ const openings = ['While I was buying some water,','She fell asleep','I was getting on the train',
+  'The students were laughing','I was making tea','While we were still talking,'];
+ return lhExerciseBlock('Grammar · Past continuous and past simple','Was/were + -ing o anda devam eden durumu anlatır. Past simple tamamlanan olayı verir. Devam eden eylemin başında when veya while, bu eylemi kesen olayın başında when kullan.',
+  '<p><b>Did you hear that?</b> Yes, I did. / No, I didn’t.</p><p><b>Were you sleeping?</b> Yes, I was. / No, I wasn’t.</p>'+
+  '<h4>Hikâyeden cümleler</h4>'+lhUnit2Text('32work',[
+   ['It was May, and Ivan ___ his dad on the island. (visit)','was visiting'],
+   ['They ___ some bread and cheese. (pack)','packed'],['The sun ___. (shine)','was shining'],
+   ['They were eating lunch when the fog ___ in. (come)','came'],
+   ['While they were putting on their jackets, the sea ___ the boat. (take)','took'],['Olaf ___ home when he heard the song. (go)','was going']
   ])+'<h4>A · Cümleleri düzelt</h4>'+lhUnit2Text('32fix',corrections)+
-  '<h4>B · Cümleleri eşleştir</h4>'+openings.map((q,i)=>lhMC('32match'+i,q,endings,endings[[5,0,4,1,2,3][i]])).join(''));
+  '<h4>B · Cümleleri eşleştir</h4>'+openings.map((q,i)=>lhMC('32match'+i,q,endings,endings[[1,4,0,2,3,5][i]])).join(''));
 }
 
 function lhCommunication32(){
  const pairs = [
-  ['A–B', 'ab', 'Fotoğraf makinesi, sarı taksi, köprü altından geçen tekne ve balık', '32comm-ab'],
-  ['C–D', 'cd', 'Havalimanında bekleyen yolcular, yerdeki bir nesne, helikopter ve polis memuru', '32comm-cd']
+  ['A–B', 'Bir sırt çantası · yanlış otobüs · çok konuşkan bir şoför · gece yarısı bir köy', '32comm-ab'],
+  ['C–D', 'Kaybolan bir bilet · yağmur · mutfakta yabancı bir kedi · beklenmedik bir davet', '32comm-cd']
  ];
- const cards = pairs.map(([role, file, description, id]) => `
+ const cards = pairs.map(([role, clues, id]) => `
   <details class="card">
-   <summary>Students ${role} · Görselleri aç</summary>
-   <figure style="margin:12px 0">
-    <img src="./assets/communication-32-${file}.jpg" alt="${esc(description)}" loading="lazy" style="display:block;width:100%;max-width:760px;height:auto">
-   </figure>
-   ${lhPersonal(id, 'Bu görsellerle kurduğunuz hikâyenin notları')}
+   <summary>Students ${role} · İpuçlarını aç</summary>
+   <p>${esc(clues)}</p>
+   ${lhPersonal(id, 'Bu ipuçlarıyla kurduğunuz hikâyenin notları')}
   </details>`).join('');
- return lhExerciseBlock('Communication Hub · Picture stories', 'İkişerli çalışın. Her çift kendi kartındaki dört resmi kullanarak bir seyahat hikâyesi kursun.',
+ return lhExerciseBlock('Speaking · Dört ipucu, bir hikâye', 'İkişerli çalışın. Her çift kendi kartındaki dört ipucunu kullanarak bir seyahat hikâyesi kursun.',
   cards +
-  '<ol><li>İlk kişi yolculuğu başlatsın. Diğeri “What happened during the journey?” diye sorsun ve cevaptan sonra hikâyeye bir olay eklesin.</li>'+
-  '<li>Sırayla “What decisions did they make?” ve “How did they feel at the end?” sorularını sorun. Birbirinizin cevaplarına bir ayrıntı sorusuyla devam edin.</li>'+
-  '<li>Gruplar birbirlerine hikâyelerini anlatsın. Sonra sekiz resmi de kullanarak birlikte yeni bir hikâye kurun.</li></ol>'+
-  '<p><b>Başlangıç kalıbı</b> We were travelling to … when …</p>');
+  '<ol><li>İlk kişi yolculuğu başlatsın. Diğeri “What happened then?” diye sorsun ve cevaptan sonra hikâyeye bir olay eklesin.</li>'+
+  '<li>Sırayla “Why did they do that?” ve “How did it end?” sorularını sorun. Birbirinizin cevaplarına bir ayrıntı sorusuyla devam edin.</li>'+
+  '<li>Gruplar birbirlerine hikâyelerini anlatsın. Sonra sekiz ipucunu da kullanarak birlikte yeni bir hikâye kurun.</li></ol>'+
+  '<p><b>Başlangıç kalıbı</b> I was waiting for … when …</p>');
 }
 
 function lhSpeaking32(){
- const examples = ['We were cycling to the beach when I fell off my bike.','I was swimming in the sea when I lost my car keys.'];
+ const examples = ['I was walking home when I found a wallet.','We were having dinner when the lights went out.'];
  return lhExerciseBlock('Pronunciation · Was and were','Olumlu cümlede was ve were genellikle zayıf, ana fiil daha belirgin söylenir.',
   examples.map(line=>'<p>'+spk(line)+' '+esc(line)+'</p>').join('')+
-  '<p>A, B’ye sabah 7’de, yılbaşı gecesi saat 12’de veya dün gece 10’da ne yaptığını sorar. B cevap verir ve aynı soruyu A’ya sorar.</p>')+
+  '<p>A, B’ye bu sabah 8’de, dün akşam 9’da veya son doğum gününde öğlen ne yaptığını sorar. B cevap verir ve aynı soruyu A’ya sorar.</p>')+
  lhExerciseBlock('Eşli ve grup çalışması · Tell a journey story','Sırayla anlatıcı ve dinleyici olun.',
-  '<p>A bir seyahat anını anlatır. B, “Who were you with?”, “What were you doing when it happened?” ve “What happened next?” sorularından uygun olanla devam eder. Sonra rolleri değiştirin.</p>'+
-  '<p>Grup turu: Her kişi sırayla bir olay ekler. Çiftlik, yelkenli, balinalar ve can salı ipuçlarını kullanarak yeni bir hikâye oluşturun ve başka bir gruba anlatın.</p>'+
-  '<p>Tartışma: “Was it a good idea to sail round the world?” Partnerinin görüşüne bir neden veya karşı örnekle cevap ver.</p>'+
-  '<button class="pill" onclick="navigate(\'languagehubunit3\',null,0); requestAnimationFrame(()=>lhJump(\'lh-31-writing\'))">Amal’ın seyahat e-postasını aç</button>');
+  '<p>A bir seyahat anını anlatır. B, “Who was with you?”, “What were you doing at that moment?” ve “What did you do then?” sorularından uygun olanla devam eder. Sonra rolleri değiştirin.</p>'+
+  '<p>Grup turu: Ivan’ın hikâyesini metne bakmadan sırayla anlatın. Her kişi bir olay eklesin.</p>'+
+  '<p>Tartışma: “What would you do on an island without a phone?” Partnerinin görüşüne bir neden veya karşı örnekle cevap ver.</p>'+
+  '<button class="pill" onclick="navigate(\'languagehubunit3\',null,0); requestAnimationFrame(()=>lhJump(\'lh-31-writing\'))">Selma’nın seyahat e-postasını aç</button>');
 }
 
 function lhOverslept34(){
  const lines = [
-  ['Ticket officer','The next train’s in about three minutes from platform two.'],
-  ['Anna','I’m sorry. Did you say three minutes?'],
-  ['Ticket officer','Yes, three minutes!'],
-  ['Anna','OK, thanks. Oh, and where’s platform two?'],
-  ['Ticket officer','Go past the coffee shop, then turn right.'],
-  ['Anna','OK. So I need to go past the coffee shop and then … turn left? Is that right?'],
-  ['Ticket officer','No, you need to turn right after the coffee shop.']
+  ['Ada','Excuse me, I’m in a hurry. When’s the next train to York?'],
+  ['Clerk','There’s one in five minutes, from platform eight.'],
+  ['Ada','Sorry, did you say platform A?'],
+  ['Clerk','No, platform eight. The number eight.'],
+  ['Ada','Ah, OK. And how do I get there?'],
+  ['Clerk','Go up the stairs, cross the bridge and turn left.'],
+  ['Ada','So up the stairs, over the bridge, then left. Is that right?'],
+  ['Clerk','That’s it. And don’t run on the stairs. They’re wet!']
  ];
  const phrases = [
-  ['Here, let me help you.','Dur, sana yardım edeyim.'],
-  ['Don’t worry.','Endişelenme.'],
-  ['Follow me.','Beni takip et.'],
-  ['Don’t forget this.','Bunu unutma.'],
-  ['You don’t want to miss your train.','Trenini kaçırmak istemezsin.'],
-  ['Have a good trip.','İyi yolculuklar.']
+  ['Mind your step.','Adımına dikkat et.'],
+  ['Take your time.','Acele etme.'],
+  ['It’s this way.','Bu taraftan.'],
+  ['Is this yours?','Bu sizin mi?'],
+  ['You’ve still got ten minutes.','Daha on dakikan var.'],
+  ['Have a safe journey.','İyi yolculuklar.']
  ];
- return lhExerciseBlock('Comprehension · Gaby overslept','Partnerinle konuş. Are you usually early or late? Tell me about a time you were late.',
-  '<img src="./assets/img/c192633b95.jpg" alt="Alarm saati ve istasyondan a–f etiketli altı sahne" loading="lazy" style="max-width:100%;height:auto">'+
-  '<p>Gaby’nin sabahını anlatmak için a–f görsellerini sırala. Partnerine hangi ipucuna baktığını söyle. “What do you think happened next?” diye sor.</p>'+
-  lhPersonal('34-picture-order','Tahmin ettiğiniz sıra ve kısa hikâyeniz')+
-  '<p class="hint">Kitaptaki video ile karşılaştır. Görevli ne buluyor? Sonrasında ne olabilir?</p>')+
+ const morning = ['Can’s alarm didn’t ring because his phone was dead.','He put on two different shoes and ran to the station.','At the ticket office, he couldn’t find his wallet.','A woman behind him said, “Is this yours?” and gave it to him.','He bought a ticket and ran to the platform.','The train was twenty minutes late, so he had time for breakfast.'];
+ return lhExerciseBlock('Comprehension · Can uyuyakaldı','Partnerinle konuş. What do you do when you oversleep? When were you last late?',
+  '<p>Cümleler karışık. Can’ın sabahını doğru sıraya koy (1–6).</p>'+
+  lhUnit2Text('34order',[[morning[3],'4'],[morning[0],'1'],[morning[5],'6'],[morning[1],'2'],[morning[4],'5'],[morning[2],'3']])+
+  lhPersonal('34-picture-order','Hikâyeyi kendi cümlelerinle anlat. Sonra ne oldu?'))+
  lhExerciseBlock('Useful phrases · Altı ifade','İfadeyi dinle ve istasyonda hangi durumda kullanılacağını partnerinle konuş.',
   phrases.map(([en,tr])=>'<p>'+spk(en)+' <b>'+esc(en)+'</b> · '+esc(tr)+'</p>').join(''))+
- lhExerciseBlock('Pronunciation · Track 3.8','Kitaptaki Anna diyaloğu. Tarayıcı seslendirmesiyle dinle. “THREE minutes”, “platform TWO” ve “turn RIGHT” bilgilerine vurgu yap.',
+ lhExerciseBlock('Listening · Doğru mu duydum?','Ada’nın diyaloğunu dinle. “platform EIGHT” ve “turn LEFT” bilgilerine vurgu yap.',
   lines.map(([role,line])=>'<p>'+spk(line)+' <b>'+role+'</b> '+esc(line)+'</p>').join('')+
-  lhMC('34anna-time','How soon is the train?',['In two minutes','In three minutes','In ten minutes'],'In three minutes')+
-  lhMC('34anna-right','Which way after the coffee shop?',['Turn left','Go downstairs','Turn right'],'Turn right'));
+  lhMC('34anna-time','Which platform is it?',['Platform A','Platform eight','Platform five'],'Platform eight')+
+  lhMC('34anna-right','Which way after the bridge?',['Turn right','Go straight on','Turn left'],'Turn left'));
 }
 
 function lhStationRole34(){
  return lhExerciseBlock('Eşli çalışma · Yolcu ve gişe görevlisi','Bir varış noktası seçin. A yolcu, B gişe görevlisi. Sonra rolleri değiştirin.',
-  `<div class="lh-station"><div><h4>Kalkış panosu</h4><table><caption>Rol çalışması için örnek seferler</caption><thead><tr><th scope="col">Saat</th><th scope="col">Varış</th><th scope="col">Peron</th></tr></thead><tbody><tr><td>11:34</td><td>Gatwick Airport</td><td>4</td></tr><tr><td>11:42</td><td>London Waterloo</td><td>6</td></tr><tr><td>11:44</td><td>Cardiff Central</td><td>9</td></tr></tbody></table></div><div><h4>İstasyon planı</h4><p>Ticket office → Coffee shop → Platforms 1–6</p><p>Ticket office → Information centre → Platforms 7–11</p><details><summary>Kitaptaki pano ve planı göster</summary><img src="./assets/img/59683bd1dd.jpg" alt="Kitaptaki kalkış panosu ve istasyon planı" style="max-width:100%;height:auto"></details></div><div><h4>A · Yolcu</h4><p>Tren seç, bilet iste, peronu ve yönü doğrula.</p></div><div><h4>B · Gişe görevlisi</h4><p>Panodan cevap ver, yön tarif et ve gerekirse düzelt.</p></div></div>`+
+  `<div class="lh-station"><div><h4>Kalkış panosu</h4><table><caption>Rol çalışması için hayali seferler</caption><thead><tr><th scope="col">Saat</th><th scope="col">Varış</th><th scope="col">Peron</th></tr></thead><tbody><tr><td>09:12</td><td>York</td><td>8</td></tr><tr><td>09:25</td><td>Edinburgh</td><td>3</td></tr><tr><td>09:40</td><td>Newcastle</td><td>5</td></tr></tbody></table></div><div><h4>İstasyon planı</h4><p>Ticket office → Bookshop → Platforms 1–5</p><p>Ticket office → Stairs → Bridge → Platforms 6–10</p></div><div><h4>A · Yolcu</h4><p>Tren seç, bilet iste, peronu ve yönü doğrula.</p></div><div><h4>B · Gişe görevlisi</h4><p>Panodan cevap ver, yön tarif et ve gerekirse düzelt.</p></div></div>`+
   '<ol><li>A bilet ister ve kalkış saati, aktarma ve peron numarasını sorar. B panoya bakıp bilgi verir. Panoda olmayan bilgileri canlandırma için belirleyebilirsiniz.</li>'+
   '<li>A “Sorry, did you say platform …?” diyerek peronu doğrular ve nasıl gideceğini sorar.</li>'+
-  '<li>B krokiden yön tarif eder. A tarifi kendi sözleriyle tekrar eder ve “Is that right?” diye sorar. B gerekirse düzeltir.</li>'+
+  '<li>B plandan yön tarif eder. A tarifi kendi sözleriyle tekrar eder ve “Is that right?” diye sorar. B gerekirse düzeltir.</li>'+
   '<li>Rolleri değiştirip başka bir tren seçin.</li></ol>'+
-  '<details><summary>Kitaptaki St Albans diyaloğu · Bilgi isteme kalıpları</summary><p>Could I have a ticket to St Albans? · Would you like a single or a return? · A single, please. · Do I have to change trains? · What time’s the next train? · What time does the train arrive in St Albans?</p><p class="hint">Kitaptaki A–B çalışması beş yanıtı videoyla karşılaştırmayı istiyor. Video izlerken aktarma, süre, peron ve varış bilgilerini kontrol et.</p></details>'+
+  '<details><summary>Bilgi isteme kalıpları</summary><p>I’d like a ticket to Edinburgh, please. · Single or return? · Is it a direct train? · Which platform does it leave from? · How long does it take?</p></details>'+
   lhPersonal('34-station-dialogue','Rol çalışmanızın kısa diyaloğu')+
-  '<button class="pill" onclick="navigate(\'languagehubunit3\',null,0); requestAnimationFrame(()=>lhJump(\'lh-31-writing\'))">Seyahat e-postası · s. 160</button>');
+  '<button class="pill" onclick="navigate(\'languagehubunit3\',null,0); requestAnimationFrame(()=>lhJump(\'lh-31-writing\'))">Seyahat e-postası</button>');
 }
 
 function viewLanguageHubUnit3(){
- const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick='lhSpeak(${JSON.stringify(en)})'>🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
+ const phrase=(en,tr)=>`<div style="padding:10px 0;border-bottom:1px solid var(--paper-dark)"><button class="spk" onclick="lhSpeak(${esc(JSON.stringify(en))})">🔊</button><b>${en}</b><div class="hint" style="margin-left:30px">${tr}</div></div>`;
  const speakBtns=(lesson)=>`<div class="row" style="margin-top:14px"><button class="pill primary" onclick="lhFriendSpeak('${lesson}')">🗣️ Arkadaşlarla Pratik</button><button class="pill" onclick="lhTheresa('${lesson}')">👩‍🏫 Theresa ile Kontrol</button></div>`;
  return lhUnitLessons(3, [
    ["3.1 · The Four-Year Journey", () => `<div class="card"><h3 class="section-title" style="margin-top:0">3.1 · The Four-Year Journey</h3><p class="hint"><b>Hedef:</b> Talk about journeys and transport · <b>Grammar:</b> all / some / most / no / none · <b>Vocabulary:</b> types of transport</p>${lhLessonNav('31')}
@@ -3710,7 +3711,7 @@ function viewLanguageHubUnit3(){
  <div class="cols"><div>${phrase('travel by coach','otobüsle seyahat etmek')}${phrase('travel by ferry','feribotla seyahat etmek')}${phrase('travel by helicopter','helikopterle seyahat etmek')}${phrase('travel by minibus','minibüsle seyahat etmek')}${phrase('travel by tram','tramvayla seyahat etmek')}</div><div>${phrase('go by train','trenle gitmek')}${phrase('get a bus','otobüse binmek')}${phrase('take a taxi','taksiye binmek')}${phrase('fly to Portugal','Portekiz’e uçmak')}${phrase('give someone a lift','birini araçla götürmek')}</div></div>
  ${lhSectionHead('lh-31-grammar','🧠','GRAMMAR — all / some / most / no / none','Bir grubun ne kadarı hakkında konuşurken doğru yapıyı seç.')}
  <div class="card" style="background:var(--paper-dark)"><p><b>all / some / most / no + noun</b><br><i>Most journeys were over land.</i></p><p><b>all / some / most / none + of + determiner/pronoun</b><br><i>Some of the people helped him. None of them were flights.</i></p><p><b>no + noun</b>, fakat <b>none of + pronoun/determiner</b>.</p></div>
- ${lhSectionHead('lh-31-reading','📖','READING — The Four-Year Journey','Language Hub B1 · s. 22. Graham Hughes’un kitaptaki okuma metni.')}
+ ${lhSectionHead('lh-31-reading','📖','READING — Eleven trains to a wedding','Ares için yazılmış okuma metni: uçaksız bir yolculuk.')}
  ${lhJourney31()}
  <div id="lh-31-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Grammar + transport.',lhMC('31a','___ of my friends enjoy travelling.',['Most','No','None of'],'Most')+lhMC('31b','___ of my journeys were by helicopter.',['None','No','None of'],'None')+lhMC('31c','I usually ___ a taxi to the airport.',['take','go','fly'],'take')+lhMC('31d','We travelled ___ train.',['by','with','at'],'by'))}
  ${lhTransport31()}
@@ -3719,7 +3720,7 @@ function viewLanguageHubUnit3(){
  ${lhExerciseBlock('Pronunciation · /p/, /b/, /v/','Örnekleri dinle. Her sesi bir örnekle tekrar et.', ['plane','boat','visa','passport','bus','visit'].map(w=>'<p>'+spk(w)+' '+esc(w)+'</p>').join(''))}
  <p><b>Ulaşım röportajı</b> A, B’ye işe gidişini, hafta sonunu ve tatil yolculuğunu sorar. B cevap verir. A bir takip sorusu sorar: “What do you like about it?” veya “How much do you spend on transport in a normal week?” Sonra rolleri değiştirin.</p>
  <p><b>Grup turu</b> Başka bir arkadaşla görüş. İlk partnerinle tekrar buluşup kimin daha fazla ulaşım türü kullandığını, kimin ulaşımından daha memnun olduğunu ve kimin haftada daha çok harcadığını konuş.</p>
- <p><b>Okuma tartışması</b> Would you try a journey like Graham’s? Would you let a traveller sleep on your sofa? Partnerinin yanıtına “Why?” ya da “What would you do instead?” ile devam et.</p>
+ <p><b>Okuma tartışması</b> Would you travel for twelve days without flying? What would you take with you? Partnerinin yanıtına “Why?” ya da “What would you do instead?” ile devam et.</p>
  ${lhPersonal('31interview','Röportaj notların ve iki kişinin ulaşım alışkanlıkları')}
  ${speakBtns('3.1')}</div><div id="lh-31-writing" style="scroll-margin-top:90px"></div>${lhWriting31()}`],
    ["3.2 · Lost at Sea", () => `<div class="card"><h3 class="section-title" style="margin-top:0">3.2 · Lost at Sea</h3><p class="hint"><b>Hedef:</b> Tell a story about a journey · <b>Grammar:</b> past continuous + past simple · <b>Vocabulary:</b> prefixes</p>${lhLessonNav('32')}
@@ -3727,16 +3728,16 @@ function viewLanguageHubUnit3(){
  <div class="cols"><div>${phrase('brave','cesur')}${phrase('life raft','can salı')}${phrase('survival expert','hayatta kalma uzmanı')}${phrase('survive','hayatta kalmak')}</div><div>${phrase('unlucky','şanssız')}${phrase('impossible','imkânsız')}${phrase('dishonest','dürüst olmayan')}${phrase('incorrect','yanlış')}</div></div>
  ${lhSectionHead('lh-32-grammar','🧠','GRAMMAR — Past continuous + past simple','Uzun süren arka plan eylemi + onu kesen kısa olay.')}
  <div class="card" style="background:var(--paper-dark)"><p><b>was/were + verb-ing</b> → devam eden durum: <i>They were sailing across the ocean.</i></p><p><b>past simple</b> → tamamlanan/kısa olay: <i>Something hit the boat.</i></p><p><b>when / while:</b> <i>They were sailing when the accident happened.</i></p></div>
- ${lhSectionHead('lh-32-reading','🎧','LISTENING — Amazing Adventures','Language Hub B1 · 3.2 · Kitabın Track 3.4 dinleme metni.')}
+ ${lhSectionHead('lh-32-reading','🎧','LISTENING — True Trips','Ares için yazılmış dinleme: sis, kayık ve bir keçi şarkısı.')}
  ${lhListening32()}
  <div id="lh-32-ex" style="scroll-margin-top:90px"></div>${lhExerciseBlock('🧩 EXERCISES','Past simple / continuous + prefixes.',lhMC('32a','I ___ to the beach when I found a wallet.',['was walking','walked every day','am walking'],'was walking')+lhMC('32b','The accident ___ while they were travelling.',['happened','was happen','happens'],'happened')+lhMC('32c','honest → opposite',['dishonest','unhonest','inhonest'],'dishonest')+lhMC('32d','patient → opposite',['impatient','dispatient','inpatient'],'impatient'))}
  ${lhGrammar32()}
  ${lhExerciseBlock('Vocabulary B · Prefixes','un-, im-, dis-, in- ile karşıt anlamı oluştur.',lhUnit2Text('32prefix',[
- ['I don’t believe anything he says. I think he’s ___ (honest).','dishonest'],
- ['Living on rainwater and turtles sounds very ___ (healthy) to me.','unhealthy'],
- ['I failed the test. A lot of my answers were ___ (correct).','incorrect'],
- ['The Galapagos Islands are an ___ holiday destination. (usual)','unusual'],
- ['He doesn’t like waiting. He’s very ___ (patient).','impatient']
+ ['He told me a story, but it wasn’t true. He was ___ (honest).','dishonest'],
+ ['Eating chips every day is ___ (healthy).','unhealthy'],
+ ['Sorry, that password is ___ (correct).','incorrect'],
+ ['It’s ___ to see snow here in May. (usual)','unusual'],
+ ['Don’t be so ___! The bus is coming. (patient)','impatient']
  ]))}
  <div id="lh-32-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Tell your story','Gerçek bir seyahat anını hikâyeye dönüştür.',lhPersonal('32p1','Where and when was your most memorable journey?')+lhPersonal('32p2','What were you doing when something unexpected happened?')+lhPersonal('32p3','How did the story end?'))}
  <div id="lh-32-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-32-speaking-title','🗣️','SPEAKING — Tell a journey story','Where/when → who with → what was happening → unexpected event → ending.')} ${lhSpeaking32()} ${lhCommunication32()} ${speakBtns('3.2')}</div>`],
@@ -3748,20 +3749,20 @@ function viewLanguageHubUnit3(){
  ${lhSectionHead('lh-33-grammar','🧠','GRAMMAR — verb + -ing / to + infinitive','Fiilden sonra gelen ikinci fiilin biçimine dikkat et.')}
  <div class="card" style="background:var(--paper-dark)"><p><b>to + infinitive:</b> agree, can’t afford, choose, decide, expect, hope, learn, manage, need, plan, refuse, seem, want, would like, would prefer.</p><p><b>verb + -ing:</b> avoid, consider, enjoy, finish, keep, mind, spend time, can’t stand. Ayrıca advise, allow, continue, regret.</p><p><b>İki biçim de kullanılabilir:</b> begin, start, like, love, hate, prefer. Çoğu örnekte anlam çok az değişir.</p>${phrase('I would like to stay near the beach.','Sahile yakın bir yerde kalmak isterim.')}${phrase('I enjoy meeting new people.','Yeni insanlarla tanışmaktan hoşlanırım.')}${phrase('I don’t mind going by bus.','Otobüsle gitmem sorun değil.')}${phrase('I can’t afford to spend much money.','Çok para harcamaya gücüm yetmez.')}</div>
  ${lhExerciseBlock('✍️ GRAMMAR PRACTICE','Doğru biçimi seç. Son bölümde mesajlaşmayı tamamla.',lhMC('33a','Avoid ___ a room before you read the reviews.',['booking','to book','book'],'booking')+lhMC('33b','We hope ___ a small apartment near the centre.',['to find','finding','find'],'to find')+lhMC('33c','I don’t mind ___ in a hostel.',['staying','to stay','stay'],'staying')+lhMC('33d','They refused ___ for the extra transfer.',['to pay','paying','pay'],'to pay')+lhMC('33e','I prefer ___ in a hotel, but my friend likes camping.',['staying / to stay','stay','to staying'],'staying / to stay')+lhMC('33f','She spent the afternoon ___ different hotels online.',['researching','to research','research'],'researching')+lhMC('33g','I can’t stand ___ outdoors when it’s cold.',['sleeping','to sleeping','sleep'],'sleeping')+lhMC('33h','He managed ___ a cheap double room.',['to find','finding','find'],'to find'))}
- ${lhExerciseBlock('💬 TEXT MESSAGES — Fay & Joy','Boşlukları parantezdeki fiilin doğru biçimiyle tamamla.',`<div class="card" style="background:var(--paper-dark)"><p><b>Fay:</b> I would like <b>to stay</b> somewhere fun for a weekend trip. Any ideas?</p><p><b>Joy:</b> What about a campsite?</p><p><b>Fay:</b> I can’t stand <b>sleeping</b> outdoors. Maybe a hostel or a guest house?</p><p><b>Joy:</b> I don’t mind <b>going</b> to either. Which would you prefer?</p><p><b>Fay:</b> I’d prefer <b>to stay</b> at a hostel. Sound OK?</p><p><b>Joy:</b> Yes, I enjoy <b>meeting</b> new people.</p><p><b>Fay:</b> Great! I can’t afford <b>to spend</b> much money.</p></div>`)}
+ ${lhExerciseBlock('💬 TEXT MESSAGES — Aslı & Rob','Parantezdeki fiili doğru biçimde yaz.',lhUnit2Text('33msg',[['Aslı: I want ___ (go) away this weekend. Any ideas?','to go'],['Rob: I’d love ___ (see) the mountains.','to see'],['Aslı: OK, but I don’t enjoy ___ (camp) in the cold.','camping'],['Rob: Me neither! How about ___ (rent) a small cottage?','renting'],['Aslı: Great. I don’t mind ___ (drive).','driving'],['Rob: Perfect. I’ll avoid ___ (sing) in the car.','singing'],['Aslı: Please do! We need ___ (leave) before eight.','to leave']]))}
  ${lhSectionHead('lh-33-reading','📖','READING — Spotting suspicious reviews','Yorumun tonuna, verdiği kanıtlara ve ayrıntılarına bak.')}
  <div class="card" style="background:var(--paper-dark)"><b>Tips for a happy holiday</b><ol style="line-height:1.8"><li>Fotoğraflar gerçek konaklamayı yansıtıyor mu kontrol et; aşırı kusursuz görünen görsellere dikkat et.</li><li>Farklı yorumları karşılaştır. Hem olumlu hem olumsuz ayrıntılar içeren, somut bilgi veren yorumlar daha kullanışlıdır.</li><li>Çok fazla büyük harf, ünlem ve aşırı sıfat kullanan yorumların tonu abartılı olabilir.</li><li>Oda türü, konum, gürültü ve fiyat gibi ayrıntıları bütçen ve planınla karşılaştır.</li></ol><p><b>İki yorumu karşılaştır:</b> Bir yorum hizmeti ve konumu anlatırken merkezi caddeden gelen gürültüyü de belirtiyor. Diğeri her şeyi büyük harflerle aşırı övüyor ve başka yerde kalmayacağını söylüyor.</p></div>
  ${lhExerciseBlock('📖 READING CHECK','Dengeli ve güvenilir görünen yorumu bul.',lhMC('33r1','Which review is more useful?',['The one with specific details and a small drawback','The one with only extreme praise','The one with no information'],'The one with specific details and a small drawback')+lhMC('33r2','What can repeated capitals and exclamation marks suggest?',['An exaggerated tone','A room type','A booking condition'],'An exaggerated tone')+lhMC('33r3','What should you check before choosing a holiday place?',['Photos, different reviews, location and price','Only the number of exclamation marks','Only the hotel name'],'Photos, different reviews, location and price'))}
  <div class="card" style="background:var(--paper-dark)"><b>🔊 PRONUNCIATION — /ʃ/, /tʃ/ and /dʒ/</b><p>Farkı dinle ve yüksek sesle söyle: <b>ship</b> /ʃ/ · <b>choose</b> /tʃ/ · <b>budget</b> /dʒ/.</p><p>Ek örnekler: <b>chalet</b> /ʃ/ · <b>beach</b> /tʃ/ · <b>adjective</b> /dʒ/.</p></div>
- ${lhExerciseBlock('🗣️ ACCOMMODATION — Guest or receptionist?','Her cümleyi misafirin (G) ya da resepsiyonistin (R) söyleyebileceğini düşün.',lhMC('33g1','“Reception is open 24 hours. Dial nine for room service.”',['Receptionist','Guest'],'Receptionist')+lhMC('33g2','“Can I leave my valuables in the safe?”',['Receptionist','Guest'],'Guest')+lhMC('33g3','“We don’t have a twin room tonight, but two single rooms are available.”',['Receptionist','Guest'],'Receptionist')+lhMC('33g4','“Could you book an airport transfer for 10 a.m.?”',['Receptionist','Guest'],'Guest')+lhMC('33g5','“The gym, pool and spa are on the fourth floor.”',['Receptionist','Guest'],'Receptionist'))}
+ ${lhExerciseBlock('🗣️ ACCOMMODATION — Guest or receptionist?','Cümleyi misafir mi, resepsiyonist mi söyler?',lhMC('33g1','“Breakfast is from seven to ten, on the ground floor.”',['Receptionist','Guest'],'Receptionist')+lhMC('33g2','“The shower in my room isn’t working.”',['Receptionist','Guest'],'Guest')+lhMC('33g3','“Could you fill in this form, please?”',['Receptionist','Guest'],'Receptionist')+lhMC('33g4','“Is it possible to check out a bit later?”',['Receptionist','Guest'],'Guest')+lhMC('33g5','“Here’s your key. The lift is on your right.”',['Receptionist','Guest'],'Receptionist'))}
  <div id="lh-33-personal" style="scroll-margin-top:90px"></div>${lhExerciseBlock('✍️ PERSONAL — Your ideal holiday','Tercihini açıkla ve kısa, dengeli bir yorum yaz.',lhPersonal('33p1','What kind of accommodation do you prefer and why?')+lhPersonal('33p2','Which facilities are most important to you?')+lhPersonal('33p3','Write a short review. Include one positive detail and one drawback.'))}
- ${lhExerciseBlock('🏨 COMMUNICATION HUB — Two nights in Barcelona','Üç kişilik grup: Barcelona’da iki gece için toplam 600 euro bütçeniz var. Her öğrenci kendi konaklama kartını okur; konum, oda ve olanakları karşılaştırıp birlikte karar verin.',`<div class="cols"><div class="card" style="background:var(--paper-dark)"><b>Student A · Hotel Rambla Park</b><p>Üç yıldızlı otel, Las Ramblas’a 50 metre; mağaza, pazar ve restoranlara yakın. Restoran, oda servisi, küçük havuz, sigara içilmeyen odalar, klima, ücretsiz Wi‑Fi ve TV var. 24 saat resepsiyon. Tek yön havaalanı transferi kişi başı €15.</p><p>Çift/iki yataklı oda: kişi başı gecelik €40, kahvaltı dahil. Tek kişilik oda: gecelik €60, kahvaltı dahil.</p></div><div class="card" style="background:var(--paper-dark)"><b>Student B · Gaudí House Hostel</b><p>Şehir merkezine yürüyerek 30 dakika veya otobüsle 10 dakika; bütçesi düşük gezginler için. Rahat sekiz kişilik yatakhaneler (erkek, kadın veya karma), temiz banyolar ve yemek pişirme alanı. Değerli eşyalar resepsiyondaki kasaya bırakılabilir. Wi‑Fi resepsiyonda var; yatakhanelerde klima yok.</p><p>Yatak: kişi başı gecelik €25. Kahvaltı günlük kişi başı €5.</p></div><div class="card" style="background:var(--paper-dark)"><b>Student C · Olympic Apartments</b><p>Barcelona plajlarına yakın, deniz manzaralı; Las Ramblas’a yürüyerek 20 dakika. İki veya üç yatak odalı, sade ve temiz daireler. Spor salonu ve spa ücretli. Mağaza, toplu taşıma ve restoranlar yakın. Balkon ve klima var; Wi‑Fi günlük ekstra €5.</p><p>İki yatak odalı daire: gecelik €100, en fazla dört kişi.</p></div></div><p><b>Karar soruları:</b> What kind of accommodation would you like to stay in? Which facilities matter most? Which option fits the group and the €600 budget? What will you choose and why?</p><div class="row"><button class="pill primary" onclick="lhFriendSpeak('3.3-barcelona-holiday')">🗣️ Seçiminizi İngilizce anlatın</button><button class="pill" onclick="lhTheresa('3.3-barcelona-holiday')">👩‍🏫 Theresa ile değerlendirin</button></div>`)}
+ ${lhExerciseBlock('🏨 SPEAKING — Three nights in Edinburgh','Üç arkadaşsınız ve üç gece için toplam 450 pound bütçeniz var. Her biriniz kendi kartını İngilizce anlatsın, sonra birlikte karar verin. Yerler ve fiyatlar hayalidir.',`<div class="cols"><div class="card" style="background:var(--paper-dark)"><b>A · Thistle Guest House</b><p>Sakin bir sokakta, merkeze otobüsle 15 dakika. Ev yapımı kahvaltı dahil. Odalar küçük ama sıcak. Asansör yok, üç kat merdiven var.</p><p>Üç kişilik oda: gecelik £120.</p></div><div class="card" style="background:var(--paper-dark)"><b>B · Backpack Corner Hostel</b><p>Tren istasyonunun yanında. Altı kişilik yatakhane, ortak mutfak, her akşam oyun gecesi. Gece biraz gürültülü.</p><p>Yatak: kişi başı gecelik £28. Havlu £3.</p></div><div class="card" style="background:var(--paper-dark)"><b>C · Bridge Street Flat</b><p>Kaleye yürüyerek 10 dakika. İki yatak odası, mutfak, çamaşır makinesi. Anahtar kapıdaki kutuda, resepsiyon yok.</p><p>Daire: gecelik £140, bir kez £25 temizlik ücreti.</p></div></div><p><b>Karar soruları:</b> Which place is the cheapest for three nights? What is the biggest problem with each one? Which would you choose, and why?</p><div class="row"><button class="pill primary" onclick="lhFriendSpeak('3.3')">🗣️ Seçiminizi İngilizce anlatın</button><button class="pill" onclick="lhTheresa('3.3')">👩‍🏫 Theresa ile değerlendirin</button></div>`)}
  <div id="lh-33-speak" style="scroll-margin-top:90px"></div>${lhSectionHead('lh-33-speaking-title','🗣️','SPEAKING — Plan a holiday','Konaklama, bütçe, tesisler ve tercihlerini gerekçelendir.')} ${speakBtns('3.3')}</div>`],
    ["3.4 · Café Hub — Overslept", () => `<div class="card"><h3 class="section-title" style="margin-top:0">3.4 · Café Hub — Overslept</h3><p class="hint"><b>Hedef:</b> Ask for travel information and check understanding · <b>Functional language:</b> trains & directions · <b>Pronunciation:</b> word stress and intonation</p>${lhLessonNav('34').replace('🧠 Grammar','💬 Functional Language')}
  ${lhSectionHead('lh-34-vocab','📚','USEFUL PHRASES — Station English','İstasyonda gerçekten kullanacağın kısa kalıplar.')}
- <div class="cols"><div>${phrase('Could I have a ticket to St Albans?','St Albans’a bir bilet alabilir miyim?')}${phrase('A single, please.','Tek yön, lütfen.')}${phrase('Do I have to change trains?','Tren değiştirmem gerekiyor mu?')}${phrase("What time's the next train?",'Sonraki tren saat kaçta?')}</div><div>${phrase("I'm sorry, did you say three minutes?",'Pardon, üç dakika mı dediniz?')}${phrase('So I need to go past the coffee shop. Is that right?','Yani kafeyi geçmem gerekiyor. Doğru mu?')}${phrase('How do I get to platform 9?','9. perona nasıl giderim?')}${phrase("You don't want to miss your train.",'Trenini kaçırmak istemezsin.')}</div></div>
+ <div class="cols"><div>${phrase('Could I have a ticket to Edinburgh, please?','Edinburgh’a bir bilet alabilir miyim, lütfen?')}${phrase('A single, please.','Tek yön, lütfen.')}${phrase('Do I have to change trains?','Tren değiştirmem gerekiyor mu?')}${phrase("What time's the next train?",'Sonraki tren saat kaçta?')}</div><div>${phrase("Sorry, did you say platform eight?",'Pardon, sekizinci peron mu dediniz?')}${phrase('So I cross the bridge and turn left. Is that right?','Yani köprüyü geçip sola dönüyorum. Doğru mu?')}${phrase('How do I get to platform 9?','9. perona nasıl giderim?')}${phrase("Is it a direct train?",'Bu tren aktarmasız mı?')}</div></div>
  ${lhSectionHead('lh-34-grammar','💬','FUNCTIONAL LANGUAGE — Ask & check','Bilgi iste → cevabı dinle → kritik bilgiyi tekrar ederek doğrula.')}
- <div class="card" style="background:var(--paper-dark)"><b>3-step survival pattern</b><ol style="line-height:1.8"><li><b>Ask:</b> What time is the next train?</li><li><b>Clarify:</b> Sorry, did you say platform four?</li><li><b>Check:</b> So I turn right after the coffee shop. Is that right?</li></ol></div>
+ <div class="card" style="background:var(--paper-dark)"><b>3-step survival pattern</b><ol style="line-height:1.8"><li><b>Ask:</b> What time is the next train?</li><li><b>Clarify:</b> Sorry, did you say platform four?</li><li><b>Check:</b> So I turn left after the bridge. Is that right?</li></ol></div>
  ${lhSectionHead('lh-34-reading','🎬','COMPREHENSION — Overslept','Geç kalan bir yolcunun istasyonda bilet, tren ve peron bilgisini nasıl netleştirdiğini çalış.')}
  ${lhOverslept34()}
  ${lhExerciseBlock('🎬 COMPREHENSION CHECK','Travel information + checking understanding.',lhMC('34r1','Which phrase checks understanding?',['Did you say platform four?','Platform four yesterday.','I platform four.'],'Did you say platform four?')+lhMC('34r2','What does “single” mean when buying a train ticket?',['one-way ticket','first class only','a ticket for one minute'],'one-way ticket')+lhMC('34r3','Which question asks about changing trains?',['Do I have to change trains?','Do I change my ticket?','Where change is?'],'Do I have to change trains?'))}
@@ -3778,105 +3779,83 @@ function viewLanguageHubUnit3(){
 
 function lhBook41(){
  const transcript=[
- ['Sylvia','Greggy! Ahhhhhh! It’s so nice to see you!'],
- ['Greg','Hi, Syl. Give me a hug. It’s lovely to see you, too … Do you have to call me Greggy?'],
- ['Sylvia','Ha ha. Yes, and I’m going to introduce you to all my new friends as “Greggy”. Was the journey OK?'],
- ['Greg','Sure, sure. Mum gave me a lift to the station. She sends her love. She misses her darling daughter et cetera, et cetera. She’s going to call later.'],
- ['Sylvia','Oh, good. How’s Claire? Are you two OK? Still madly in love?'],
- ['Greg','Oh, yeah, you know. Lucky girl.'],
- ['Sylvia','Stop it.'],
- ['Greg','She wanted to come this weekend, but tomorrow evening she’s having dinner with some old friends. They arranged it ages ago.'],
- ['Sylvia','Of course. Never mind. Hopefully she’ll make it next time. I’ve got so many plans for us this weekend! It’s such a great city. I can’t wait to show you round. Are you hungry?'],
- ['Greg','Always.'],
- ['Sylvia','Yep, silly question. Let’s go for lunch.'],
- ['Greg','Wow, this place is cool.'],
- ['Sylvia','Nice, right? I hang out with my friends here a lot. I think I’m going to bring Mum and Dad here, too … if they ever come and visit!'],
- ['Greg','Ha! They will. And then they’ll never leave!'],
- ['Sylvia','Ha!'],
- ['Greg','So, what are all these plans you’ve got for us then?'],
- ['Sylvia','Well, when we’ve finished lunch, I’m going to text Angie and Mark and tell them to come and meet us, and we’re going to go for a walk and show you the city centre. Then we’re meeting Duncan and Alicia at three o’clock, and I think we’re going for a coffee somewhere, but I’m not sure where.'],
- ['Greg','Duncan and Alicia?'],
- ['Sylvia','Oh, they’re great. You’ll like Duncan. He’s a bit like you.'],
- ['Greg','What, handsome and intelligent?'],
- ['Sylvia','Err … more like he’s always thinking about his next meal.'],
- ['Greg','I like him already.'],
- ['Sylvia','After that, we’re going to the market to look round; it’s a beautiful old building, and we’re going to do some food shopping because Duncan is making a curry for us all tonight. He’s a great cook. Alicia says she and Duncan are going to open a restaurant one day. Anyway, …'],
- ['Greg','Sounds great.'],
- ['Sylvia','OK, so then tonight, we’re going to the theatre.'],
- ['Greg','The theatre?'],
- ['Sylvia','Yes, I’ve got tickets for a Shakespeare play.'],
- ['Greg','What?'],
- ['Sylvia','Ha ha! Only joking. We’re seeing a comedy show. One of my friends is filming the show and he got us some free tickets.'],
- ['Greg','Phew. That’s more like it. What a fantastic day you have planned, Syl! I can’t wait.'],
- ['Sylvia','And that’s just today. Wait until you hear about tomorrow … In the morning, we’re …'],
- ['Greg','Er, Syl, hang on. Did you hear that?'],
- ['Sylvia','What?'],
- ['Greg','Listen!'],
- ['Sylvia','What? Is it the music?'],
- ['Greg','No … no … it’s … I think … yes, it’s the sound of my empty stomach. Are we getting something to eat, or what?'],
- ['Sylvia','Pfffft. You and your stomach. Pass me a menu …']
+ ['Bora','Hello? Hi, Mina! Are you on the train?'],
+ ['Mina','Yes! I’m arriving at ten past eleven tomorrow. Are you meeting me at the station?'],
+ ['Bora','Of course. I’m bringing the big umbrella. It’s going to rain all morning.'],
+ ['Mina','Oh no. So what are we going to do?'],
+ ['Bora','Don’t worry, I’ve got a plan. First, we’re having breakfast at Teo’s café. I booked a table by the window.'],
+ ['Mina','At eleven? That’s not breakfast. That’s lunch!'],
+ ['Bora','In this house, it’s breakfast until two. After that, I’m going to show you the old cinema. They show black and white films there, and they still sell tickets by hand.'],
+ ['Mina','Lovely. Is Derya coming too?'],
+ ['Bora','She’s working until five, but she’s joining us in the evening. We’re playing board games at her place. Her brother is making his famous pizza.'],
+ ['Mina','Famous? Why?'],
+ ['Bora','Because last time he forgot it in the oven, and the neighbours called the fire service.'],
+ ['Mina','Ha ha! Then I’m going to bring some sandwiches, just in case.'],
+ ['Bora','Good idea. And on Sunday we’re going for a walk by the river, if it’s dry. If not, we’re going to stay in and do nothing.'],
+ ['Mina','Doing nothing is my favourite activity. Listen, I need to go now. A man is looking at me. I think I’m in his seat.'],
+ ['Bora','OK! See you tomorrow. Don’t forget your boots!']
  ];
  const detail=[
- ['What is the relationship between Sylvia and Greg?','Brother and sister','Boyfriend and girlfriend'],
- ['Who is Claire?','Greg’s girlfriend','Greg’s friend'],
- ['Why does Sylvia think Greg will like Duncan?','They both enjoy eating.','They are both good cooks.'],
- ['What are they seeing after dinner?','A comedy show.','A play by Shakespeare.'],
- ['Why does Greg interrupt Sylvia?','He wants to order some food.','He doesn’t feel very well.']
+ ['How is Mina travelling?','By train','By bus'],
+ ['What is the weather going to be like in the morning?','Rainy','Sunny'],
+ ['Why isn’t Derya coming in the afternoon?','She’s working.','She’s ill.'],
+ ['Why is the pizza famous?','It burned last time.','It won a prize.'],
+ ['Why does Mina stop the call?','She thinks she’s in the wrong seat.','Her phone is dying.']
  ];
  const corrections=[
- ['I’m going to introducing you to my friends.','I’m going to introduce you to my friends'],
- ['She going to the theatre with Alice tonight.','She’s going to the theatre with Alice tonight','She is going to the theatre with Alice tonight'],
- ['We meet Pamela at 4 pm this afternoon.','We’re meeting Pamela at 4 pm this afternoon','We are meeting Pamela at 4 pm this afternoon'],
- ['They going to cook pizza for everyone.','They’re going to cook pizza for everyone','They are going to cook pizza for everyone'],
- ['She’s going buy a cake for his birthday.','She’s going to buy a cake for his birthday','She is going to buy a cake for his birthday'],
- ['What time we meeting for lunch?','What time are we meeting for lunch']
+ ['We’re go to paint the kitchen.','We’re going to paint the kitchen','We are going to paint the kitchen'],
+ ['He going to call you later.','He’s going to call you later','He is going to call you later'],
+ ['I see the dentist at three tomorrow.','I’m seeing the dentist at three tomorrow','I am seeing the dentist at three tomorrow'],
+ ['Are they going visit us in June?','Are they going to visit us in June'],
+ ['She isn’t come tonight.','She isn’t coming tonight','She’s not coming tonight','She is not coming tonight'],
+ ['What you are doing on Friday?','What are you doing on Friday']
  ];
  const order=[
- ['to / invite / my colleagues / I’m / to the party / going / all','I’m going to invite all my colleagues to the party'],
- ['to / I / going / tonight / think / at home / I’m / stay','I think I’m going to stay at home tonight'],
- ['are / that new sushi place / to / Karl and Inge / going / try','Karl and Inge are going to try that new sushi place'],
- ['sister / seeing / you / again / when / are / your / ?','When are you seeing your sister again'],
- ['on Friday night / having / Tom’s / a birthday party','Tom’s having a birthday party on Friday night'],
- ['at five o’clock / meeting / we’re / in the central square','We’re meeting in the central square at five o’clock','We’re meeting at five o’clock in the central square']
+ ['going / I’m / a cake / to / make','I’m going to make a cake'],
+ ['tonight / we / staying / are / in','We are staying in tonight','Tonight we are staying in'],
+ ['they / to / a dog / going / get / are','They are going to get a dog'],
+ ['arriving / your / when / parents / are / ?','When are your parents arriving'],
+ ['a barbecue / Sunday / having / Elif’s / on','Elif’s having a barbecue on Sunday','On Sunday, Elif’s having a barbecue'],
+ ['not / to / late / I’m / be / going','I’m not going to be late']
  ];
  return lhExerciseBlock('Unit 4 · Socialising','Bir partnerle sırayla sor ve yanıtla.',
-  '<p>Where do people go out in your country? What do you enjoy doing with your friends?</p>')+
+  '<p>What do you like doing with friends on a rainy day? Do you prefer going out or staying in?</p>')+
  lhExerciseBlock('Free time · Kalıpları tamamla','go to · go for · see / go to · play · hang out',
   lhUnit2Text('41free',[
-   ['___ the theatre / the cinema / a market','go to'],['___ a meal / a drink / a walk','go for'],
-   ['___ a concert / a play / a comedy show','see','go to'],['___ cards / board games','play'],
-   ['___ with friends','hang out']
+   ['___ a museum / a party / the beach','go to'],['___ a run / a coffee / a swim','go for'],
+   ['___ a film / a show / an exhibition','see','go to'],['___ chess / video games','play'],
+   ['___ in the park with friends','hang out']
   ]))+
- lhExerciseBlock('Listening · Sylvia and Greg','Track 4.1 · Kitap metnini tarayıcı sesiyle dinle. İlk turda geçen boş zaman etkinliklerinden yedisini not et.',
+ lhExerciseBlock('Listening · Bora ve Mina','Dinle. İlk turda hafta sonu planından en az beş etkinlik not et.',
   '<p>'+spk(transcript.map(row=>row[1]).join(' '))+' Tüm diyaloğu dinle</p>'+
-  '<details><summary>Kitaptaki dinleme metnini göster</summary>'+transcript.map(([speaker,line])=>'<p>'+spk(line)+' <b>'+speaker+'</b> '+esc(line)+'</p>').join('')+'</details>'+
+  '<details><summary>Dinleme metnini göster</summary>'+transcript.map(([speaker,line])=>'<p>'+spk(line)+' <b>'+speaker+'</b> '+esc(line)+'</p>').join('')+'</details>'+
   detail.map(([q,a,b],i)=>lhMC('41listen'+i,q,i%2?[a,b]:[b,a],a)).join('')+
-  '<p>Partnerine en son ne zaman arkadaşlarını veya aileni hafta sonu ziyaret ettiğini anlat. Bir takip sorusu sorup rolleri değiştirin.</p>')+
- lhExerciseBlock('Grammar Hub 4.1 · Intentions & arrangements','Niyet için am/is/are going to + fiilin yalın hâli. Ayarlanmış plan için am/is/are + fiil-ing.',
-  '<p><b>Intention:</b> I’m going to invite my friends. <b>Arrangement:</b> We’re meeting at three.</p><p><b>Questions:</b> Are you going to call later? · What time are we meeting?</p><p><b>Negatives:</b> I’m not going to stay out late. · We aren’t meeting tonight.</p>'+
+  '<p>Partnerine misafir geldiğinde ne yaptığını anlat. Bir takip sorusu sorup rolleri değiştirin.</p>')+
+ lhExerciseBlock('Grammar · Intentions & arrangements','Niyet için am/is/are going to + fiilin yalın hâli. Ayarlanmış plan için am/is/are + fiil-ing.',
+  '<p><b>Intention:</b> I’m going to learn to cook. <b>Arrangement:</b> I’m seeing the doctor at four.</p><p><b>Questions:</b> Are you going to buy it? · When are they leaving?</p><p><b>Negatives:</b> I’m not going to tell him. · She isn’t working tomorrow.</p>'+
   '<h4>A · Cümleleri düzelt</h4>'+lhUnit2Text('41hubfix',corrections)+
   '<h4>B · Kelimeleri sırala</h4>'+lhUnit2Text('41huborder',order))+
  lhExerciseBlock('Pronunciation · Going to','Günlük konuşmada fiilden önce gelen going to, “gonna” gibi duyulabilir.',
-  '<p>'+spk('She’s going to call later.')+' She’s going to call later.</p><p>'+spk('I’m going to text Angie and Mark.')+' I’m going to text Angie and Mark.</p>')+
+  '<p>'+spk('It’s going to rain all morning.')+' It’s going to rain all morning.</p><p>'+spk('I’m going to bring some sandwiches.')+' I’m going to bring some sandwiches.</p>')+
  lhExerciseBlock('Speaking · Misafirlerle hafta sonu','Bir aile grubu veya dört arkadaş seçin. Ev sahibi ve misafir olarak konuşup rolleri değiştirin.',
-  '<ol><li>Ev sahibi buluşma yeri ve saati önerir: “We’re meeting at …”</li><li>Misafir yemek, gezilecek yer veya akşam planı sorar: “What are we going to do after lunch?”</li><li>Bir öneriyi değiştirip ortak program hazırlayın. Başka bir gruba anlatın ve onların programıyla karşılaştırın.</li></ol>'+
+  '<ol><li>Ev sahibi buluşma yeri ve saati önerir: “We’re meeting at …”</li><li>Misafir yemek, gezilecek yer veya akşam planı sorar: “What are we going to do after breakfast?”</li><li>Bir öneriyi değiştirip ortak program hazırlayın. Başka bir gruba anlatın ve onların programıyla karşılaştırın.</li></ol>'+
   lhPersonal('41weekend','Buluşma, gezi, yemek ve akşam planınız'));
 }
 
 function lhWriting4(){
  const messages=[
- ['Marta · Hygge Evening','Hi guys,','How are things? Hope you’re OK. Life’s good, but as usual, I’m looking forward to the weekend.','Actually, that is why I’m writing. Are you doing anything on Saturday night? I’m planning a hygge evening round at my place from about 7 pm. Can you make it?','I’m going to bake some cookies, light lots of candles and we could play a board game or watch a film – or both!','Anyway, let me know whether you can come. All you need to bring is yourself, some warm socks and a wool jumper.','It would be lovely to see you.','Marta'],
- ['Elvira · Reply','Dear Marta,','Lovely to hear from you!','Thanks for inviting us on Saturday. We’d love to come, but we’re going to Jan’s parents’ house for dinner, so I’m afraid we can’t make it. I’m meeting them for the first time! I’m sure it will be fine, but I am a bit nervous. Your hygge evening sounds much more relaxing!','Anyway, I’ll let you know how it goes. Let’s get together soon. I’ve got so much to tell you.','See you soon,','Elvira'],
- ['Ravi · Reply','Hi Marta,','Long time no see. I hope you’re well!','Thanks for the invitation for Saturday. A hygge evening sounds like just what I need, and I’d love to come. Who else will be there? Are Elvira and Jan coming?','Are you sure I can’t bring any food? I could do some homemade snacks or something.','Let me know. It’ll be gr8 to see you.','Love,','Ravi']
+ ['Pınar · Soup Night','Hello everyone,','It’s cold, it’s dark, and I’ve got a very big pot. So I’m having a soup night on Friday at my place, from half past seven.','The plan is simple. I’m making two soups, and we’re going to sit on the floor with blankets and tell bad jokes. No phones, please!','Could you tell me by Wednesday if you can come? You don’t need to bring anything, but a cushion would be useful.','Hope to see you,','Pınar'],
+ ['Tolga · Reply','Hi Pınar,','Thank you so much for the invitation. Soup and bad jokes are my two favourite things!','Unfortunately, I can’t come on Friday. My sister is moving house, and I’m driving the van. I’m really sorry to miss it.','Are you free the week after? I could cook for you this time.','Have a great evening,','Tolga'],
+ ['Maya · Reply','Hey Pınar!','What a great idea! Yes, I’d love to come. I finish work at seven, so I might be ten minutes late.','I know you said no food, but I’m going to bring some bread. My neighbour bakes it, and it’s amazing. Is that OK? And can I bring my cousin? She knows a lot of terrible jokes.','See you on Friday!','Maya']
  ];
- return lhExerciseBlock('Writing · Invitation and reply','Kitap s. 161 · Marta’nın davetini ve iki cevabı oku.',
+ return lhExerciseBlock('Writing · Invitation and reply','Pınar’ın davetini ve iki cevabı oku.',
   messages.map(([title,...lines])=>'<details class="card"><summary>'+esc(title)+'</summary>'+lines.map(line=>'<p>'+esc(line)+'</p>').join('')+'</details>').join('')+
-  lhMC('41writing-rsvp','Who accepts Marta’s invitation?',['Elvira','Ravi'],'Ravi')+
-  lhMC('41writing-time','When is Marta’s hygge evening?',['Saturday at about 7 pm','Sunday at 7 am'],'Saturday at about 7 pm')+
+  lhMC('41writing-rsvp','Who accepts the invitation?',['Tolga','Maya'],'Maya')+
+  lhMC('41writing-time','When is the soup night?',['Friday at half past seven','Wednesday at seven'],'Friday at half past seven')+
   '<p>Davet ve cevaplarda teşekkür, kabul, gerekçe ve sonraki buluşma ifadelerini bulun.</p>'+
   lhUnit2Text('41email',[
-   ['Hi ___,','guys'],['Long time no ___.','see'],['It’ll be ___ to see you.','gr8','great'],
-   ['We would → ___ love to come.','We’d'],['___ soon,','See you']
+   ['Thank you for the ___.','invitation'],['I’d ___ to come.','love'],['Unfortunately, I ___ come on Friday.','can’t','cannot'],
+   ['I’m really ___ to miss it.','sorry'],['___ you on Friday!','See']
   ])+
   lhPersonal('41invite','Partnerinle başka bir çifte evdeki partin için 100–150 kelimelik davet yaz.')+
   lhPersonal('41reply','Davetleri değiştirin. 50–100 kelimelik cevap yazın. Teşekkür edin, kabul edin veya gerekçeli biçimde reddedin ve sonraki buluşmadan söz edin.'));
@@ -3884,18 +3863,18 @@ function lhWriting4(){
 
 function lhWorkLife42(){
  const paragraphs=[
- 'Everybody loves long weekends, so why do they happen so rarely? When we have three full days off work, there is more time to relax and spend time with friends and family. The good news is that some people think it might not be long until every weekend is a long weekend.',
- 'Experts and business leaders predict that better technology will do more of our work for us. This will allow us to have shorter working weeks in the future. In fact, it is already beginning to happen. Carlos Slim, the famous Mexican telecoms billionaire, has introduced a shorter week for some of his older, more experienced employees. In Japan, companies such as car maker Toyota have found that working shorter hours leads to happier employees, and higher profits.',
- 'A better work–life balance won’t be the only good thing about shorter working weeks. Offices will use less energy for lighting, computers and air conditioning. Also, there will be fewer car journeys to work, which is better for the environment.'
+ 'In a small design office in our story, everybody goes home on Thursday evening and comes back on Monday morning. The boss, Irma, started the four-day week as a test. She thought it might last a month. That was two years ago.',
+ 'At first, some people worried. “We won’t finish our work,” they said. So the team changed a few things. Meetings are now fifteen minutes long, and nobody writes emails after five. People say they are less tired, and they make fewer mistakes.',
+ 'Not everything is easy. Customers sometimes call on Fridays, so one person is always on duty. Irma thinks more offices will try this in the future, but it probably won’t work for every job. “You can’t close a hospital on Fridays,” she says.'
  ];
- return lhExerciseBlock('Communication Hub · Student A · Work–life balance','Kitaptaki metni oku veya tarayıcı sesiyle dinle.',
+ return lhExerciseBlock('Reading · Work–life balance','Kısa hikâyeyi oku veya dinle. Kişiler ve ofis hayalidir.',
   paragraphs.map(p=>'<p>'+spk(p)+' '+esc(p)+'</p>').join('')+
-  '<dl><dt><b>expert</b></dt><dd>uzman</dd><dt><b>profit</b></dt><dd>kâr</dd><dt><b>work–life balance</b></dt><dd>iş ve özel yaşam dengesi</dd></dl>'+
-  lhMC('42work-tech','What do experts predict?',['Technology will do more of our work.','We’ll need to work longer hours.'],'Technology will do more of our work.')+
-  lhMC('42work-toyota','What did companies such as Toyota find?',['Shorter hours led to lower profits.','Shorter hours led to happier employees and higher profits.'],'Shorter hours led to happier employees and higher profits.')+
-  lhMC('42work-green','Why could shorter working weeks help the environment?',['Offices will use less energy and there will be fewer car journeys.','More people will drive to work.'],'Offices will use less energy and there will be fewer car journeys.'))+
+  '<dl><dt><b>on duty</b></dt><dd>görevde, nöbetçi</dd><dt><b>last</b></dt><dd>sürmek</dd><dt><b>work–life balance</b></dt><dd>iş ve özel yaşam dengesi</dd></dl>'+
+  lhMC('42work-tech','How long has the office had a four-day week?',['For two years','For a month'],'For two years')+
+  lhMC('42work-toyota','What did the team change?',['They have shorter meetings.','They work every evening.'],'They have shorter meetings.')+
+  lhMC('42work-green','What does Irma think about the future?',['More offices will try it, but not every job can.','Every job will have a four-day week.'],'More offices will try it, but not every job can.'))+
  lhExerciseBlock('Speaking · A shorter working week','Partnerinle tahmini tartış. Görüşlerini ve gerekçelerini sırayla paylaşın.',
-  '<ol><li>Student A metindeki bir tahmini ve bir gerekçeyi anlatır. “Technology will probably do more of our work.”</li><li>Partner bir takip sorusu sorar. “Do you think everyone will work fewer days?” Ardından kendi görüşünü ve nedenini söyler.</li><li>Rolleri değiştirin. İş hayatı, boş zaman veya çevre hakkında yeni bir tahmin kurun. “It might … because …” kalıbını kullanın.</li></ol>'+
+  '<ol><li>A hikâyedeki bir tahmini ve bir gerekçeyi anlatır. “More offices will probably try it.”</li><li>Partner bir takip sorusu sorar. “Do you think it would work in your job?” Ardından kendi görüşünü ve nedenini söyler.</li><li>Rolleri değiştirin. İş hayatı, boş zaman veya çevre hakkında yeni bir tahmin kurun. “It might … because …” kalıbını kullanın.</li></ol>'+
   lhPersonal('42work-discussion','Bir tahmin, bir gerekçe ve partnerinin karşı görüşü'));
 }
 
@@ -3904,14 +3883,14 @@ function viewLanguageHubUnit4(){
  return lhUnitLessons(4, [
    ["4.1 WHAT’S THE PLAN?", () => `${lhSectionHead('lh-41','📅','4.1 WHAT’S THE PLAN?','Talk about plans you have made for a weekend with visitors.')}
  <div class="card"><b>🎯 Lesson Goal</b><p>Hafta sonu için yaptığın planları doğal biçimde anlatmak.</p><b>Vocabulary · Free-time activities</b><p class="hint" style="line-height:1.8">go to the theatre / cinema · visit a museum or gallery · go to a market · meet friends · have a meal or drink · go to a party · have a barbecue · go shopping · go to a concert · play board games · hang out in the park</p><button class="pill" onclick='lhSpeak("We are going to visit a market. I am meeting my friends tonight. We are having a barbecue on Saturday.")'>🔊 Örnekleri dinle</button></div>
- <div class="card"><b>🧩 Grammar · be going to + infinitive / present continuous</b><p class="hint">Kitaptaki ayrım: <b>be going to</b> niyet ve planlar için; <b>present continuous</b> özellikle ayarlanmış, belirli gelecek planları için kullanılır.</p><p><b>I’m going to take them to the market.</b><br><b>I’m meeting the others tonight.</b><br><b>We’re having dinner tomorrow.</b></p></div>
+ <div class="card"><b>🧩 Grammar · be going to + infinitive / present continuous</b><p class="hint"><b>be going to</b> niyet ve planlar için; <b>present continuous</b> özellikle ayarlanmış, belirli gelecek planları için kullanılır.</p><p><b>I’m going to take them to the market.</b><br><b>I’m meeting the others tonight.</b><br><b>We’re having dinner tomorrow.</b></p></div>
  ${lhExerciseBlock('✍️ PRACTICE','Doğru gelecek yapısını seç.',lhMC('41a','I ___ my friends at the station tonight.',['am meeting','meet yesterday','meeting'],'am meeting')+lhMC('41b','We are going ___ a drink in town.',['to have','having','have to'],'to have')+lhMC('41c','She ___ her friend out for dinner tomorrow.',['is taking','take','took'],'is taking'))}
  ${lhPersonal('41','🧠 KENDİ HAYATINA UYARLA','Bu hafta sonu için gerçek planlarını yaz. Kimle görüşeceksin? Nereye gideceksin? Ne yapmayı planlıyorsun?')}
  ${lhBook41()} ${speakBtns('4.1')}`],
    ["4.2 THE FUTURE OF FREE TIME", () => `${lhSectionHead('lh-42','🤖','4.2 THE FUTURE OF FREE TIME','Present reasons to support or argue against predictions.')}
  <div class="card"><b>🔮 Grammar · Making predictions</b><p class="hint">Gelecek hakkında kesinlik derecesini değiştir.</p><p><b>will / won’t</b> → daha güçlü tahmin<br><b>may / might</b> → olasılık<br><b>probably / definitely</b> → tahminin gücünü belirtir</p><p>Robots <b>will probably</b> become more common.<br>People <b>might</b> socialise more in virtual worlds.<br>Technology <b>definitely won’t</b> replace every human activity.</p></div>
  <div class="card"><b>🧠 Vocabulary · Word families</b><p class="hint" style="line-height:1.8">active → activity · discuss → discussion · able → ability · happy → happiness · possible → possibility · intelligent → intelligence · predict → prediction</p></div>
- ${lhExerciseBlock('🎯 PREDICTION CHECK','Kitaptaki tahmin dilini uygula.',lhMC('42a','People ___ use more virtual reality in the future.',['might','did','are yesterday'],'might')+lhMC('42b','Which is a noun?',['prediction','predict','predicting quickly'],'prediction')+lhMC('42c','Which sentence is a strong negative prediction?',["It definitely won’t happen.","It might happen.","It happened yesterday."],"It definitely won’t happen."))}
+ ${lhExerciseBlock('🎯 PREDICTION CHECK','Tahmin dilini uygula.',lhMC('42a','People ___ use more virtual reality in the future.',['might','did','are yesterday'],'might')+lhMC('42b','Which is a noun?',['prediction','predict','predicting quickly'],'prediction')+lhMC('42c','Which sentence is a strong negative prediction?',["It definitely won’t happen.","It might happen.","It happened yesterday."],"It definitely won’t happen."))}
  ${lhPersonal('42','💭 SENİN TAHMİNLERİN','50 yıl sonra insanların boş zamanlarını nasıl geçireceğine dair üç tahmin yaz. Her tahmin için nedenini de ekle.')}
  ${lhWorkLife42()} ${speakBtns('4.2')}`],
    ["4.3 HYGGE", () => `${lhSectionHead('lh-43','☕','4.3 HYGGE','Ask and answer questions about how you like to spend your free time.')}
