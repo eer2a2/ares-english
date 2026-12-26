@@ -1,3 +1,10 @@
+ARES ENGLISH v83 — LANGUAGE HUB: ADIM ADIM DERSLER, HATIRLA MODU (2026-12-26)
+- 5. ve 6. ünite baştan yazıldı (assets/hub.js): 8 ders × 10 kelime, 5 kalıp, gramer, özgün dinleme metni, 9 alıştırma, konuşma.
+  Ders beş adım: Kelime, Gramer, Dinle, Alıştır, Konuş. Kalınan adım ares_lh_hub_v1 içinde saklanır ve eşitlenir.
+- "Hatırla · 5 dk": 1, 2, 3, 5 ve 6. ünitelerde 8 kelime + 5 cümle. Bilinemeyenler konuşma programının tekrar kartlarına düşer.
+- Günün sahnesi ilgili üniteye bağlı (ARES_HUB.forScene); çalışılan ünitenin kelimeleri canlı konuşmaya bağlam olur.
+- Düzeltme: 2-12. ünitelerin konuşma ve Theresa düğmeleri hep 1.1'i açıyordu, artık kendi konusunu açar.
+
 ARES ENGLISH v82 — ÜNİTE GÖRSELLERİ (2026-12-26)
 - Language Hub 7-12. ünite kart görsellerinin üst kenarındaki eski "Yakında" etiketi kalıntısı kırpıldı.
 
