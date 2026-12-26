@@ -2531,12 +2531,12 @@ const LANGUAGE_HUB_IMAGES = [
   './assets/img/0ac6867265.jpg',
   './assets/img/ff89e4916f.jpg',
   './assets/img/52e4dbd61c.jpg',
-  './assets/img/8db2b8048b.jpg',
-  './assets/img/cd6938d7ca.jpg',
-  './assets/img/3a04574577.jpg',
-  './assets/img/7569895cdb.jpg',
-  './assets/img/90d99c0267.jpg',
-  './assets/img/a6617ea070.jpg'
+  './assets/img/8db2b8048b.jpg?v=82',
+  './assets/img/cd6938d7ca.jpg?v=82',
+  './assets/img/3a04574577.jpg?v=82',
+  './assets/img/7569895cdb.jpg?v=82',
+  './assets/img/90d99c0267.jpg?v=82',
+  './assets/img/a6617ea070.jpg?v=82'
 ];
 function viewLanguageHub(){
   const cards=LANGUAGE_HUB_UNITS.map((u,i)=>`<div class="card" style="padding:0;overflow:hidden;position:relative;min-height:206px;background:#fbfaf6">
