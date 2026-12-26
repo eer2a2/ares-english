@@ -1,3 +1,7 @@
+ARES ENGLISH v89 — DOĞAL SES VE ANA SAYFA DÜĞMESİ (2026-12-26)
+- Doğal ses için bekleme 4,5 → 10 sn; hazırlanırken not görünür, robot sese geçilirse nedeni yazar. Gramer'de cümle önceden hazırlanır.
+- Konuşma hızı bir kez Normal'e döner. Üst çubuk masaüstü/tablette sabit, solunda "Ana sayfa".
+
 ARES ENGLISH v88 — OKUNUŞ DÜZELTMELERİ (2026-12-26)
 - 85 düzensiz fiilin okunuşu baştan yazıldı (brought: broot, said: sed, found: faund …). Zaman başlıklarındaki Türkçe İ hatası düzeltildi.
 

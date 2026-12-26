@@ -1,8 +1,8 @@
-// Ares English service worker (v88)
+// Ares English service worker (v89)
 // 1) Yönetici bildirimleri (push) — aşağıda, değişmedi.
 // 2) Çevrimdışı kullanım: önce internetten yükler (her zaman en güncel sürüm), internet yoksa
 //    son indirilen kopyayı gösterir. Böylece güncellemeler eskisi gibi hemen gelir.
-const ARES_CACHE='ares-offline-v88';
+const ARES_CACHE='ares-offline-v89';
 const ARES_PRECACHE=["./", "./index.html", "./ares-app.js", "./assets/ares-data.js", "./assets/ares.css", "./speaking.html", "./assets/sahneler.js", "./assets/program.js", "./assets/dersler.js", "./assets/hub.js", "./assets/gramer.js", "./assets/hatirlatma.js", "./sentence-builder.html", "./ace-exams.html", "./ace-full-exams.html", "./ace-level-exams.html", "./ace-exams-archive.html", "./manifest.webmanifest", "./manifest-v60.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./assets/img/0ac6867265.jpg", "./assets/img/24d8300df5.jpg", "./assets/img/3a04574577.jpg", "./assets/img/3fc05ee2c5.jpg", "./assets/img/458d208b09.jpg", "./assets/img/52e4dbd61c.jpg", "./assets/img/7569895cdb.jpg", "./assets/img/8db2b8048b.jpg", "./assets/img/90d99c0267.jpg", "./assets/img/a6617ea070.jpg", "./assets/img/cd6938d7ca.jpg", "./assets/img/ff89e4916f.jpg"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(ARES_CACHE).then(c => Promise.all(ARES_PRECACHE.map(u => c.add(u).catch(()=>null)))).then(()=>self.skipWaiting()));

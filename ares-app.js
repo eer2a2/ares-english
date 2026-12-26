@@ -243,6 +243,8 @@ function syncAresSpeakingLearning(){
 
 progress.favorites = progress.favorites || [];
 progress.speechRate = progress.speechRate || 1;
+// v89: "Yavaş" ayarı fark edilmeden açık kalabiliyordu; bir kez Normal'e döner. Yavaş dinlemek için 🐢 var.
+if(!progress.rateResetV89){ progress.speechRate = 1; progress.rateResetV89 = 1; }
 progress.lessonStats = progress.lessonStats || {};
 progress.dictationScore = progress.dictationScore || {correct:0,total:0};
 progress.builderScore = progress.builderScore || {correct:0,total:0};
@@ -1914,7 +1916,9 @@ const ARES_TTS=(function(){
   const API='https://generativelanguage.googleapis.com/v1beta/models/';
   const MODELS=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
   const CACHE='ares-tts-v1', VOICE='Kore';
-  const mem=new Map(); let offUntil=0, mIdx=0, AC=null, cur=null, tok=0;
+  const mem=new Map(); let offUntil=0, mIdx=0, AC=null, cur=null, tok=0, why='';
+  // Uzun dinleme metinleri daha geç hazırlanır
+  const limit=t=>Math.min(45000,10000+t.length*60);
   const ckey=(v,t)=>'https://ares-tts.invalid/'+v+'/'+encodeURIComponent(t);
   function key(){ try{ return restoreApiKeyPersistent()||''; }catch(e){ return ''; } }
   function actx(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; try{ AC=new C({sampleRate:24000}); }catch(e){ AC=new C(); } } if(AC.state==='suspended') AC.resume().catch(()=>{}); }catch(e){} return AC; }
@@ -1923,24 +1927,24 @@ const ARES_TTS=(function(){
     const v=slow?VOICE+'-slow':VOICE, id=v+'|'+text;
     if(mem.has(id)) return mem.get(id);
     try{ if('caches' in window){ const c=await caches.open(CACHE); const r=await c.match(ckey(v,text)); if(r){ const u=new Uint8Array(await r.arrayBuffer()); mem.set(id,u); return u; } } }catch(e){}
-    const k=key(); if(!k||Date.now()<offUntil||!navigator.onLine) return null;
+    const k=key(); if(!k){ why='key'; return null; } if(Date.now()<offUntil){ why='quota'; return null; } if(!navigator.onLine){ why='net'; return null; }
     const p=(async()=>{
       for(let i=mIdx;i<MODELS.length;i++){
         try{
-          const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
+          const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),limit(text)+5000);
           const how=slow?'Say this slowly and very clearly, like a patient English teacher, with small pauses between words: ':'Say this naturally and clearly, like a friendly English teacher: ';
           const r=await fetch(API+MODELS[i]+':generateContent',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},
             body:JSON.stringify({contents:[{parts:[{text:how+text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}}})});
           clearTimeout(tm);
-          if(r.status===429){ offUntil=Date.now()+10*60*1000; return null; }
-          if(!r.ok){ if(r.status===404||r.status===400){ mIdx=i+1; continue; } return null; }
+          if(r.status===429){ offUntil=Date.now()+10*60*1000; why='quota'; return null; }
+          if(!r.ok){ why=r.status===401||r.status===403?'badkey':'fail'; if(r.status===404||r.status===400){ mIdx=i+1; continue; } return null; }
           const d=await r.json().catch(()=>({}));
           const part=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts||[]).find(x=>x.inlineData&&x.inlineData.data);
           if(!part) return null;
           const u=b64(part.inlineData.data);
           try{ if('caches' in window){ const c=await caches.open(CACHE); await c.put(ckey(v,text),new Response(u)); } }catch(e){}
           mem.set(id,u); return u;
-        }catch(e){ return null; }
+        }catch(e){ why='slow'; return null; }
       }
       return null;
     })();
@@ -1962,11 +1966,24 @@ const ARES_TTS=(function(){
     const sc=x=>{ const n=x.name||''; let s=0;
       if(/premium|enhanced|neural|natural|siri/i.test(n)) s+=10;
       if(/google|samantha|ava|allison|zoe|evan|nathan|aaron|nicky|serena|daniel|karen|moira/i.test(n)) s+=5;
+      if(/microsoft (david|zira|mark|hazel|george|susan)/i.test(n)&&!/online/i.test(n)) s-=6;
       if(/US/i.test(x.lang)) s+=2; else if(/GB/i.test(x.lang)) s+=1;
       if(/compact|novelty|bad news|bells|bubbles|whisper|zarvox|trinoids|albert|cellos|organ|jester|superstar|boing|wobble|good news|hysterical|junior|ralph|fred|kathy/i.test(n)) s-=20;
       return s; };
     return v.sort((a,b)=>sc(b)-sc(a))[0];
   }
+  // Chrome sesleri geç yükler; ilk dokunuşta en kötü sesin seçilmemesi için açılışta istenir
+  try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }catch(e){}
+  let chip=null, chipT=0; const told=new Set();
+  function note(text,ms,btn){
+    if(!chip){ chip=document.createElement('div'); chip.id='ares-voice-note'; chip.setAttribute('role','status'); document.body.appendChild(chip); }
+    clearTimeout(chipT); chip.textContent=text; chip.hidden=!text;
+    if(btn){ const b=document.createElement('button'); b.type='button'; b.className='pill'; b.textContent='Anahtarı gir'; b.onclick=()=>{ note('',0); setApiKey(); }; chip.appendChild(b); }
+    if(ms) chipT=setTimeout(()=>{ chip.hidden=true; },ms);
+  }
+  // Robot sese geçince nedeni bir kez söylenir
+  const WHY={key:'Bu cihazda API anahtarı yok, o yüzden cihazın robot sesi okuyor.',badkey:'API anahtarı kabul edilmedi, cihazın robot sesi okuyor.',quota:'Doğal sesin kullanım hakkı şimdilik doldu, cihazın sesi okuyor.',net:'İnternet yok, cihazın sesi okuyor.',slow:'Doğal ses geç geldi. Aynı cümleye tekrar basarsan gelir.',fail:'Doğal ses şu an açılamadı, cihazın sesi okuyor.'};
+  function tell(){ const w=WHY[why]?why:'fail'; if(w!=='slow'&&told.has(w)){ note('',0); return; } told.add(w); note(WHY[w],w==='key'||w==='badkey'?12000:6000,w==='key'||w==='badkey'); }
   function device(text,rate){
     try{ if(!('speechSynthesis' in window)) return; const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
       const vo=bestVoice(); if(vo){ u.voice=vo; u.lang=vo.lang; } speechSynthesis.speak(u); }catch(e){}
@@ -1976,14 +1993,18 @@ const ARES_TTS=(function(){
     stop(); const t=tok; actx();
     const slow=(rate||1)<0.9;
     if(key()&&Date.now()>=offUntil){
-      const u=await Promise.race([bytes(text,slow),new Promise(r=>setTimeout(()=>r('slow'),4500))]);
-      if(t!==tok) return;
-      if(u&&u!=='slow'&&play(u,t)) return;
-    }
+      const w=setTimeout(()=>{ if(t===tok) note('Doğal ses hazırlanıyor…',0); },600);
+      const u=await Promise.race([bytes(text,slow),new Promise(r=>setTimeout(()=>r('slow'),limit(text)))]);
+      clearTimeout(w); if(t!==tok) return;
+      if(u&&u!=='slow'&&play(u,t)){ if(chip) chip.hidden=true; return; }
+      if(u==='slow') why='slow';
+    } else why=key()?'quota':'key';
     if(t!==tok) return;
-    device(text,rate||1);
+    tell(); device(text,rate||1);
   }
-  return {say,stop};
+  // Sıradaki cümle okunmadan önce hazırlanır
+  const pre=text=>{ text=String(text||'').replace(/…/g,'').trim(); if(text&&key()&&(progress.speechRate||1)>=0.9) bytes(text,false).catch(()=>{}); };
+  return {say,stop,pre};
 })();
 window.aresSay=ARES_TTS.say;
 function speak(text){
@@ -9689,6 +9710,7 @@ function updateTopActionButton(){
   try{ updateTabbar(); }catch(e){}
   const back = document.getElementById('app-back-btn');
   if(back) back.hidden = appBackStack.length === 0;
+  const home=document.getElementById('ares-home-btn'); if(home) home.hidden = currentView==='dashboard';
   const btn=document.getElementById('close-app-btn');
   if(!btn) return;
   const isHome=(currentView==='dashboard');

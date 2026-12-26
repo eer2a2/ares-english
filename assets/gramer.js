@@ -95,7 +95,7 @@
   const right=(q,said)=>q.slice(1).some(a=>LS().canon(a)===LS().canon(said));
   const btn=(t,f,p)=>`<button type="button" class="pill${p?' primary':''}" onclick="${f}">${t}</button>`;
   const say=t=>`<button type="button" class="spk" aria-label="Dinle" onclick="speak(${att(t)})">🔊</button>`;
-  const line=(en,tr)=>`<div class="hub-line">${say(en)}<div><b lang="en">${esc(en)}</b>${tr?`<small>${esc(tr)}</small>`:''}</div></div>`;
+  const line=(en,tr)=>`<div class="hub-line">${say(en)}<button type="button" class="spk" aria-label="Yavaş dinle" onclick="speakRate(${att(en)},0.5)">🐢</button><div><b lang="en">${esc(en)}</b>${tr?`<small>${esc(tr)}</small>`:''}</div></div>`;
   let H=null;
   function mapView(){
     const s=load(),g=gerr(),n=ORDER.filter(k=>s.done[k]).length,next=ORDER.find(k=>!s.done[k]),w=ORDER.filter(k=>weak(k,s,g));
@@ -131,7 +131,8 @@
     return `<div class="hub-big">${pass?'✓ Konu tamam':'Biraz daha çalışalım'} · ${H.ok} / 5</div><p class="hint">${pass?'Bugünkü konuşmanda bu yapıyı bir kez kullanmayı dene.':'4 doğruda konu tamamlanır. Kurala bir daha bakıp testi tekrarla.'}</p><div class="hub-act">${pass?(nx?btn('Sıradaki: '+esc(topic(nx).t),`ARES_GRAMER.open('${nx}')`,1):''):btn('Kurala dön','ARES_GRAMER.go(0)',1)}${btn('Testi tekrarla','ARES_GRAMER.go(2)')}${btn('Konular','ARES_GRAMER.list()')}</div>`;
   }
   function finish(){const pass=H.ok>=4;save(s=>{s.best[H.k]=Math.max(s.best[H.k]||0,H.ok);if(pass){s.done[H.k]=s.done[H.k]||today();delete s.weak[H.k];}else s.weak[H.k]=1;});if(pass)clearErr(H.k);}
-  function draw(top){const c=document.getElementById('gramerBox');if(!c)return;c.innerHTML=H?topicView():mapView();if(top)window.scrollTo(0,0);}
+  function ready(){ if(!H||H.step!==1) return; const q=topic(H.k).q[H.i]; if(q&&H.i<5&&typeof ARES_TTS!=='undefined') ARES_TTS.pre(q[1]); }
+  function draw(top){const c=document.getElementById('gramerBox');if(!c)return;c.innerHTML=H?topicView():mapView();ready();if(top)window.scrollTo(0,0);}
   function answer(ok,said){H.fb={ok,said};if(ok)H.ok++;draw();}
   window.ARES_GRAMER={N,M,MAP,ORDER,topic,
     view(){return `<div id="gramerBox">${H?topicView():mapView()}</div>`;},
