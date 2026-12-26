@@ -255,7 +255,7 @@ socialising:{
     ['Alex','Hi! Is this your first time here?','Merhaba! Buraya ilk gelişin mi?'],
     ['You','Yes, it is. I arrived a few days ago.','Evet. Birkaç gün önce geldim.'],
     ['Alex','Oh, nice! Where are you from?','Aa, güzel! Nerelisin?'],
-    ['You','I’m from Turkey. And you?','Türkiyeliyim. Ya sen?'],
+    ['You','I’m from Türkiye. And you?','Türkiyeliyim. Ya sen?'],
     ['Alex','I’m from Canada. What brings you here?','Kanadalıyım. Seni buraya ne getirdi?'],
     ['You','I’m here to improve my English.','İngilizcemi geliştirmek için buradayım.'],
     ['Alex','That’s great. Your English is good!','Harika. İngilizcen iyi!'],
@@ -265,14 +265,14 @@ socialising:{
   ],
   phrases:[
     {en:'Nice to meet you.',tr:'Tanıştığıma memnun oldum.',note:'Karşılığı: “Nice to meet you too.”'},
-    {en:'Where are you from?',tr:'Nerelisin?',note:'Cevap: “I’m from Turkey.”'},
+    {en:'Where are you from?',tr:'Nerelisin?',note:'Cevap: “I’m from Türkiye.”'},
     {en:'What do you do?',tr:'Ne iş yapıyorsun?',note:'“What are you doing?” değil! O “ne yapıyorsun (şu an)” demek.'},
     {en:'How long have you been here?',tr:'Ne zamandır buradasın?',note:'Cevap: “For two weeks.”'},
     {en:'Let’s keep in touch.',tr:'Görüşelim / iletişimde kalalım.',note:'Numara için: “Can I have your number?”'}
   ],
   guided:[
     {ai:'Hi, I’m Alex. Nice to meet you!',aitr:'Merhaba, ben Alex. Tanıştığıma memnun oldum!',task:'Kendini tanıt: adın Erhan, sen de memnun oldun.',start:'Hi, I’m Erhan…',target:'Hi, I’m Erhan. Nice to meet you too.',alts:['I’m Erhan. Nice to meet you too!','Nice to meet you too. I’m Erhan.'],keys:['erhan','nice']},
-    {ai:'Where are you from, Erhan?',aitr:'Nerelisin, Erhan?',task:'Türkiyeli olduğunu söyle, onun nereli olduğunu sor.',start:'I’m from Turkey…',target:'I’m from Turkey. And you?',alts:['I’m from Turkey. Where are you from?','Turkey. What about you?'],keys:['turkey']},
+    {ai:'Where are you from, Erhan?',aitr:'Nerelisin, Erhan?',task:'Türkiyeli olduğunu söyle, onun nereli olduğunu sor.',start:'I’m from Türkiye…',target:'I’m from Türkiye. And you?',alts:['I’m from Türkiye. Where are you from?','Türkiye. What about you?'],keys:['turkey']},
     {ai:'I’m from Australia. How long have you been here?',aitr:'Avustralyalıyım. Ne zamandır buradasın?',task:'İki haftadır burada olduğunu söyle.',start:'For…',target:'For two weeks.',alts:['I’ve been here for two weeks.','About two weeks.'],keys:['two weeks']},
     {ai:'Cool. What do you do back home?',aitr:'Güzel. Memlekette ne iş yapıyorsun?',task:'Bir ofiste çalıştığını söyle, onun ne iş yaptığını sor.',start:'I work in…',target:'I work in an office. What do you do?',alts:['I work in an office. And you?','I’m an office worker. What do you do?'],keys:['work','office']},
     {ai:'I’m a teacher. It was great talking to you!',aitr:'Öğretmenim. Seninle konuşmak çok güzeldi!',task:'Sen de öyle de ve iletişimde kalmayı öner.',start:'You too…',target:'You too. Let’s keep in touch!',alts:['You too! Let’s keep in touch.','Same here. Can I have your number?'],keys:['you too']}
@@ -445,7 +445,7 @@ passport:{
     {ai:'What’s your friend’s address?',aitr:'Arkadaşınızın adresi ne?',task:'Adresin telefonunda olduğunu söyle, gösterebileceğini söyle.',start:'It’s on my phone…',target:'It’s on my phone. I can show you.',alts:['I have it on my phone. Can I show you?','It’s on my phone. Here it is.'],keys:['phone']},
     {ai:'That’s fine. Welcome to the UK.',aitr:'Tamam. Birleşik Krallık’a hoş geldiniz.',task:'Teşekkür et.',start:'Thank you…',target:'Thank you very much.',alts:['Thanks a lot.','Thank you.'],keys:['thank']}
   ],
-  twists:['you ask to see the return ticket','you ask how much money they have for the trip','you speak a little fast at first','you ask what their job is in Turkey']
+  twists:['you ask to see the return ticket','you ask how much money they have for the trip','you speak a little fast at first','you ask what their job is in Türkiye']
 },
 
 school:{
@@ -455,7 +455,7 @@ school:{
   intro:'Dil okulunda öğretmenine kendini tanıtacak, neden İngilizce öğrendiğini ve neyin zor geldiğini anlatacaksın.',
   dialogue:[
     ['Teacher','Hi! Welcome. Tell me a little about yourself.','Merhaba! Hoş geldin. Bana biraz kendinden bahset.'],
-    ['You','I’m Erhan. I’m from Turkey and I work in Ankara.','Ben Erhan. Türkiyeliyim ve Ankara’da çalışıyorum.'],
+    ['You','I’m Erhan. I’m from Türkiye and I work in Ankara.','Ben Erhan. Türkiyeliyim ve Ankara’da çalışıyorum.'],
     ['Teacher','Why are you studying English?','Neden İngilizce çalışıyorsun?'],
     ['You','I want to speak more naturally and confidently.','Daha doğal ve kendinden emin konuşmak istiyorum.'],
     ['Teacher','What’s the most difficult part for you?','Senin için en zor kısım ne?'],
@@ -478,7 +478,7 @@ school:{
     {ai:'Don’t worry, we’ll practise a lot. Any questions?',aitr:'Merak etme, çok pratik yapacağız. Sorun var mı?',task:'Ödev olup olmadığını sor.',start:'Is there…',target:'Is there any homework?',alts:['Do we have homework?','Will there be homework?'],keys:['homework']}
   ],
   free:[
-    {ai:'Good morning, everyone! Let’s start with you. Can you introduce yourself?',aitr:'Herkese günaydın! Seninle başlayalım. Kendini tanıtır mısın?',task:'Adını, nereli olduğunu ve nerede çalıştığını söyle.',start:'Sure. I’m Erhan…',target:'Sure. I’m Erhan, I’m from Turkey and I work in Ankara.',alts:['I’m Erhan. I’m from Turkey. I work in Ankara.','My name is Erhan. I’m from Turkey and I work in Ankara.'],keys:['erhan','turkey']},
+    {ai:'Good morning, everyone! Let’s start with you. Can you introduce yourself?',aitr:'Herkese günaydın! Seninle başlayalım. Kendini tanıtır mısın?',task:'Adını, nereli olduğunu ve nerede çalıştığını söyle.',start:'Sure. I’m Erhan…',target:'Sure. I’m Erhan, I’m from Türkiye and I work in Ankara.',alts:['I’m Erhan. I’m from Türkiye. I work in Ankara.','My name is Erhan. I’m from Türkiye and I work in Ankara.'],keys:['erhan','turkey']},
     {ai:'Great! How long have you been learning English?',aitr:'Harika! Ne zamandır İngilizce öğreniyorsun?',task:'Bir yıldır öğrendiğini söyle.',start:'For…',target:'For about a year.',alts:['I’ve been learning for a year.','About one year.'],keys:['year']},
     {ai:'And what do you like doing in your free time?',aitr:'Peki boş zamanlarında ne yapmayı seversin?',task:'Kitap okumayı ve yürüyüş yapmayı sevdiğini söyle.',start:'I like…',target:'I like reading books and walking.',alts:['I like reading and walking.','I enjoy reading and going for walks.'],keys:['reading']},
     {ai:'Nice. What do you want to be able to do after this course?',aitr:'Güzel. Bu kurstan sonra ne yapabilmek istiyorsun?',task:'Yabancılarla rahatça konuşabilmek istediğini söyle.',start:'I want to…',target:'I want to talk to foreigners easily.',alts:['I want to speak with people easily.','I want to talk to people without stress.'],keys:['talk']},
