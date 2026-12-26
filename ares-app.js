@@ -5988,7 +5988,7 @@ function viewIrregular(){
   let html = `<div class="card" style="margin-bottom:18px;border-left:4px solid var(--gold);">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><div><h3 style="margin:0 0 6px;">🔄 Irregular Verbs Pro</h3><div class="hint">Bak → hatırla → test et → kendi cümlende kullan. Yanlış yaptığın fiiller öğrenme durumunda kalır ve tekrar karşılaşır.</div></div><button class="pill primary" onclick="navigate('irregularquiz')">🧠 Çalışmaya Başla</button></div>
     <div style="display:grid;grid-template-columns:repeat(3,minmax(110px,1fr));gap:8px;margin-top:14px;"><div><b>${stats.new}</b><br><span class="hint">⚪ Yeni</span></div><div><b>${stats.learning}</b><br><span class="hint">🟡 Öğreniyorum</span></div><div><b>${stats.known}</b><br><span class="hint">🟢 Biliyorum</span></div></div>
-    <div class="hint" style="margin-top:12px;"><b>V1</b> = temel fiil · <b>V2</b> = Past Simple · <b>V3</b> = have/has/had + V3 ve passive yapılarda kullanılır.</div>
+    <div class="hint" style="margin-top:12px;"><b>V1</b> = temel fiil · <b>V2</b> = Past Simple · <b>V3</b> = have/has/had + V3 ve passive yapılarda kullanılır.<br><b>Okunuş</b> yaklaşıktır: th = peltek t, w = dudakları yuvarla (v değil), çift harf = uzun ses. Emin olmak için 🔊 dinle.</div>
   </div>`;
   html += `<div class="table-scroll"><table class="wide-table"><thead><tr><th>#</th><th>Durum</th><th>V1</th><th>V2</th><th>V3</th><th>Okunuşu</th><th>Anlamı</th><th></th></tr></thead><tbody>`;
   DATA.irregular.forEach((r,i)=>{
