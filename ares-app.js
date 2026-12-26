@@ -2545,7 +2545,7 @@ function viewLanguageHub(){
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
         <div><div class="hint" style="font-weight:800;letter-spacing:.08em;color:var(--ink)">UNIT ${u[0]}</div><h3 style="margin:5px 0 7px;font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.05">${u[1]}</h3><div class="hint" style="color:var(--ink);opacity:.78">${u[2]}</div></div>
       </div>
-      ${`<div style="margin-top:auto;padding-top:16px"><button class="pill primary" onclick="navigate('languagehubunit${i+1}')">Üniteyi Aç →</button>${ARES_HUB.hasRecall(i+1)?`<button class="pill" style="margin:8px 0 0 8px" onclick="navigate('languagehubunit${i+1}',null,90)">⚡ Hatırla</button>`:''}</div>`}
+      ${`<div style="margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px"><button class="pill primary" onclick="navigate('languagehubunit${i+1}')">Üniteyi Aç →</button>${ARES_HUB.hasRecall(i+1)?`<button class="pill" onclick="navigate('languagehubunit${i+1}',null,90)">⚡ Hatırla</button>`:''}</div>`}
     </div>
   </div>`).join('');
   return `<div class="card" style="border-left:4px solid var(--accent);background:linear-gradient(135deg,var(--card),var(--paper-dark))">
