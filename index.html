@@ -138,6 +138,19 @@
 #beginner-draft{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px}
 </style>
 <style id="v81-surum">.ares-surum{text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472}body.dark .ares-surum{color:#aab3c0}#sidebar .ares-surum-yan{color:#c3cedb;padding:16px 0}</style>
+<style id="v89-ust">
+#ares-home-btn{min-height:44px;font-size:15px;white-space:nowrap}#ares-home-btn[hidden]{display:none !important}
+@media(min-width:821px){
+  .topbar{position:sticky;top:0;z-index:45;margin:-28px -40px 26px;padding:14px 40px;background:#f6f9f9;border-bottom:1px solid var(--line)}
+  body.dark .topbar{background:var(--paper)}
+  .topbar #ares-home-btn+div{flex:0 1 auto;margin-right:auto}
+  html{scroll-padding-top:96px}
+  #content [style*="position:sticky;top:8px"]{top:100px !important}
+}
+#ares-voice-note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));z-index:200;width:max-content;max-width:min(92vw,520px);padding:12px 16px;border-radius:14px;background:#10253d;color:#fff;font-size:15px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center}
+#ares-voice-note[hidden]{display:none}#ares-voice-note .pill{flex-shrink:0}
+@media print{#ares-home-btn,#ares-voice-note{display:none !important}}
+</style>
 <style id="v83-hub">
 .hub-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}
 .hub-steps button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink-soft,#5B6472);padding:4px 0;min-height:44px;cursor:pointer}
@@ -430,12 +443,13 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       </details>
     </div>
     <div style="flex:1"></div>
-    <div class="ares-surum ares-surum-yan">Sürüm v88</div>
+    <div class="ares-surum ares-surum-yan">Sürüm v89</div>
   </nav>
 
   <main id="main">
     <button id="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
     <div class="topbar">
+      <button type="button" id="ares-home-btn" class="pill primary" onclick="navigate('dashboard')" hidden>🏠 Ana sayfa</button>
       <div>
         <div class="crumb" id="crumb"></div>
         <h2 id="page-title">Home</h2>
@@ -448,7 +462,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       <button id="close-app-btn" class="pill" onclick="handleTopAction()">💾 Save</button>
     </div>
     <div id="content"></div>
-    <div class="ares-surum">Sürüm v88</div>
+    <div class="ares-surum">Sürüm v89</div>
   </main>
   <nav id="ares-tabbar" aria-label="Ana menü">
     <button type="button" data-tab="dashboard" onclick="navigate('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bugün</button>
@@ -472,8 +486,8 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
 <script src="./assets/program.js?v=79"></script>
 <script src="./assets/dersler.js?v=79"></script>
 <script src="./assets/hub.js?v=85"></script>
-<script src="./assets/gramer.js?v=87"></script>
-<script src="./ares-app.js?v=20261226-v88"></script>
+<script src="./assets/gramer.js?v=89"></script>
+<script src="./ares-app.js?v=20261226-v89"></script>
 <script src="./assets/hatirlatma.js?v=76"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
