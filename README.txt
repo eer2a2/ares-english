@@ -1,3 +1,7 @@
+ARES ENGLISH v81 — SÜRÜM YAZISI (2026-12-26)
+- Ana uygulamada sol menünün ve her sayfanın altında, konuşma sayfasının altında "Sürüm v81" yazar.
+  Her yeni sürümde index.html (2 yer), speaking.html (1 yer) ve ares-admin-sw.js birlikte güncellenmeli.
+
 ARES ENGLISH v77 — ARKADAŞ FOTOĞRAFLARI (2026-12-14)
 - Arkadaşlarımla Konuş: her arkadaşın fotoğrafı ayrı saklanır (state.friendPhotos). Önceden tek bir fotoğraf vardı ve
   her eklenen öncekinin üzerine yazıyor, herkeste aynı görünüyordu. Fotoğrafsız arkadaşta bayrak görünür; fotoğrafı
