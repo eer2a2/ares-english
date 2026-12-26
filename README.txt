@@ -1,3 +1,6 @@
+ARES ENGLISH v82 — ÜNİTE GÖRSELLERİ (2026-12-26)
+- Language Hub 7-12. ünite kart görsellerinin üst kenarındaki eski "Yakında" etiketi kalıntısı kırpıldı.
+
 ARES ENGLISH v81 — SÜRÜM YAZISI (2026-12-26)
 - Ana uygulamada sol menünün ve her sayfanın altında, konuşma sayfasının altında "Sürüm v81" yazar.
   Her yeni sürümde index.html (2 yer), speaking.html (1 yer) ve ares-admin-sw.js birlikte güncellenmeli.
