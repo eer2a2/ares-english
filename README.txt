@@ -1,3 +1,7 @@
+ARES ENGLISH v90 — ZAMANLAR VE DÜZENSİZ FİİLLER YENİLENDİ (2026-12-26)
+- Zamanlar (assets/zamanlar.js): "Ne anlatmak istiyorsun?" → tek kart, zaman çizgisi, alıştırma bağlantısı. Nadir 6 zaman kapalı durur.
+- Düzensiz fiiller (assets/fiiller.js): 17 grup, Gör-Söyle-Yaz, aralıklı tekrar. Eski tablo "Tüm liste" altında. Durum: ares_fiil_v1.
+
 ARES ENGLISH v89 — DOĞAL SES VE ANA SAYFA DÜĞMESİ (2026-12-26)
 - Doğal ses için bekleme 4,5 → 10 sn; hazırlanırken not görünür, robot sese geçilirse nedeni yazar. Gramer'de cümle önceden hazırlanır.
 - Konuşma hızı bir kez Normal'e döner. Üst çubuk masaüstü/tablette sabit, solunda "Ana sayfa".

@@ -151,6 +151,16 @@
 #ares-voice-note[hidden]{display:none}#ares-voice-note .pill{flex-shrink:0}
 @media print{#ares-home-btn,#ares-voice-note{display:none !important}}
 </style>
+<style id="v90-zaman">
+.zm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-items:start}
+.zm-col{margin:0;padding:16px}.zm-col h4{margin:0 0 10px;font-size:18px}
+.zm-btn,.zm-mix{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;font:inherit;font-size:16px;color:inherit;cursor:pointer}
+.zm-btn{padding:10px 14px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}.zm-btn:hover{border-color:#17605F}
+.zm-mix{margin:14px 0;padding:16px 18px}.zm-mix b{font-size:17px}.zm-mix small{display:block;color:var(--ink-soft,#5B6472);font-size:14px;margin-top:2px}
+.zm-rare{padding:16px 18px}.zm-rare summary{cursor:pointer;font-weight:700;min-height:28px}.zm-r{padding:12px 0 0}.zm-r>small{display:block;color:var(--ink-soft,#5B6472)}
+.zm-svg{display:block;width:100%;max-width:440px;margin:14px 0}.zm-rule{font-size:18px;line-height:1.5;margin:8px 0}
+.zm-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:16px 0 4px}.zm-f>div{padding:10px 14px;border-radius:12px;background:var(--paper-dark)}.zm-f small{display:block;color:var(--ink-soft,#5B6472)}
+</style>
 <style id="v83-hub">
 .hub-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}
 .hub-steps button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink-soft,#5B6472);padding:4px 0;min-height:44px;cursor:pointer}
@@ -443,7 +453,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       </details>
     </div>
     <div style="flex:1"></div>
-    <div class="ares-surum ares-surum-yan">Sürüm v89</div>
+    <div class="ares-surum ares-surum-yan">Sürüm v90</div>
   </nav>
 
   <main id="main">
@@ -462,7 +472,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       <button id="close-app-btn" class="pill" onclick="handleTopAction()">💾 Save</button>
     </div>
     <div id="content"></div>
-    <div class="ares-surum">Sürüm v89</div>
+    <div class="ares-surum">Sürüm v90</div>
   </main>
   <nav id="ares-tabbar" aria-label="Ana menü">
     <button type="button" data-tab="dashboard" onclick="navigate('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bugün</button>
@@ -472,7 +482,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
   </nav>
 </div>
 
-<script src="assets/ares-data.js?v=88"></script>
+<script src="assets/ares-data.js?v=90"></script>
 <style>
 .lh-station{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}
 .lh-station>div{padding:16px;border:1px solid var(--paper-dark);border-radius:14px}
@@ -487,13 +497,15 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
 <script src="./assets/dersler.js?v=79"></script>
 <script src="./assets/hub.js?v=85"></script>
 <script src="./assets/gramer.js?v=89"></script>
-<script src="./ares-app.js?v=20261226-v89"></script>
+<script src="./assets/zamanlar.js?v=90"></script>
+<script src="./assets/fiiller.js?v=90"></script>
+<script src="./ares-app.js?v=20261226-v90"></script>
 <script src="./assets/hatirlatma.js?v=76"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';
   const DIRTY_KEY='ares_sync_dirty_at_v1', LAST_KEY='ares_sync_last_at_v1', RELOAD_GUARD='ares_sync_reloaded_v1';
-  const SYNC_EXACT=new Set(['ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal','ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1']);
+  const SYNC_EXACT=new Set(['ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal','ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1']);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;
   let busy=false;
