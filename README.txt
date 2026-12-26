@@ -1,3 +1,8 @@
+ARES ENGLISH v86 — SADE SOL MENÜ (2026-12-26)
+- Menüden kalktı (veriler ve ekranlar duruyor): Gramer Notları, Dikte, Cümle Kur, Gezilerim, Sesli komut, Konu Ekle, Konuşma Refleksi.
+- Kelime Kalıpları ve Kalıp Cümleler, Kelime Defterim sekmelerinde; Phrasal Verbs ve Düzensiz Fiiller, Gramer sekmelerinde.
+- Ayarlar ayrı bir başlık oldu.
+
 ARES ENGLISH v85 — 7. VE 9. ÜNİTE (2026-12-26)
 - 7 (Mind) ve 9 (Money) adım adım derslere çevrildi (assets/hub.js, 8 özgün ders). 4, 7 ve 9'a "Hatırla" eklendi.
 - Kafe günü 4. üniteye, mağaza günü 9. üniteye bağlandı; artık 12 yerin hepsinin ilgili ünitesi var.

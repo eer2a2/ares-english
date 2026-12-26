@@ -364,7 +364,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       <div class="sub" style="margin-top:2px; font-weight:600; opacity:0.85;">Erhan ERBAB</div>
     </div>
     <button type="button" class="ares20-all" onclick="ares20ToggleMenu()">☰ Tüm özellikler</button>
-    <button type="button" class="navitem ares-mobile-tools" onclick="const sidebar = this.closest('nav'); if (!sidebar.classList.contains('ares20-expanded')) ares20ToggleMenu(); const tools = sidebar.querySelector('.ares-more-nav'); tools.open = true; tools.querySelector('summary').scrollIntoView({block:'start'});">🛠️ All tools &amp; settings</button>
+    <button type="button" class="navitem ares-mobile-tools" onclick="const sidebar = this.closest('nav'); if (!sidebar.classList.contains('ares20-expanded')) ares20ToggleMenu(); const tools = sidebar.querySelector('.ares-more-nav'); tools.open = true; tools.querySelector('summary').scrollIntoView({block:'start'});">⚙️ Ayarlar</button>
     <input id="search-mini" placeholder="Kelime veya cümle ara…" oninput="handleGlobalSearchInput(this.value)">
     <div class="navgroup navgroup-core">
       <button type="button" class="navitem study-nav" data-view="dashboard" onclick="navigate('dashboard')">Bugün</button>
@@ -393,7 +393,6 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       <div class="navgroup-title">Speak</div>
       <div class="navitem" onclick="window.location.href='./speaking.html'" style="font-weight:800;"><span class="dot"></span> 🎤 Ares Speaking</div>
       <div class="navitem" onclick="window.location.href='./speaking.html?adaptive=1'" style="font-weight:800;"><span class="dot"></span> 🧠 Adaptive Speaking</div>
-      <div class="navitem" onclick="navigate('dashboard');setTimeout(()=>document.getElementById('micro-task-card')?.scrollIntoView({behavior:'smooth',block:'center'}),150)"><span class="dot"></span> 🎤 Speaking Reflex</div>
        <div class="navitem" data-view="fastenglish" onclick="navigate('fastenglish')"><span class="dot"></span> ⚡ Quick Response</div>
       <div class="navitem" data-view="shadowing" onclick="navigate('shadowing')"><span class="dot"></span> 🎧 Shadowing</div>
     </div>
@@ -405,38 +404,31 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
     </div>
 
     <div class="navgroup">
-      <div class="navgroup-title">More</div>
+      <div class="navgroup-title">Diğer</div>
+      <div class="navitem" data-view="wordbook" onclick="navigate('wordbook')"><span class="dot"></span> 📒 Kelime Defterim</div>
+      <div class="navitem" data-view="journal" onclick="navigate('journal')"><span class="dot"></span> 🖊️ Yazma Günlüğü</div>
+      <a class="navitem" style="text-decoration:none" href="./ace-exams.html"><span class="dot"></span> 🎓 Deneme Sınavları</a>
+      <div id="custom-topics-list"></div>
+    </div>
+
+    <div class="navgroup">
       <details class="ares-more-nav">
-        <summary class="navitem"><span style="display:flex;align-items:center;gap:10px"><span class="dot"></span> 🛠️ All tools & settings</span><span class="chev">›</span></summary>
+        <summary class="navitem"><span style="display:flex;align-items:center;gap:10px"><span class="dot"></span> ⚙️ Ayarlar</span><span class="chev">›</span></summary>
         <div class="ares-more-inner">
-          <a class="navitem" style="text-decoration:none" href="./ace-exams.html">📝 Deneme Sınavları</a>
-          <button type="button" class="navitem" data-view="chunks" onclick="navigate('chunks')">Sentence Patterns</button>
-          <button type="button" class="navitem" data-view="collocations" onclick="navigate('collocations')">Collocations</button>
-          <button type="button" class="navitem" data-view="phrasalhome" onclick="navigate('phrasalhome')">Phrasal Verbs</button>
-          <button type="button" class="navitem" data-view="irregular" onclick="navigate('irregular')">Irregular Verbs</button>
-          <button type="button" class="navitem" data-view="aciklamalar" onclick="navigate('aciklamalar')">Grammar Notes</button>
-          <button type="button" class="navitem" data-view="wordbook" onclick="navigate('wordbook')">My Vocabulary</button>
-          <button type="button" class="navitem" data-view="dictation" onclick="navigate('dictation')">Dictation</button>
-          <button type="button" class="navitem" data-view="builder" onclick="navigate('builder')">Sentence Builder</button>
-          <button type="button" class="navitem" data-view="journal" onclick="navigate('journal')">Writing Journal</button>
-          <button type="button" class="navitem" data-view="trips" onclick="navigate('trips')">My Trips</button>
-          <div id="custom-topics-list"></div>
-          <button type="button" class="navitem" onclick="addCustomTopic()">Add Topic</button>
-          <button type="button" class="navitem" onclick="voiceNavigate(this)">🎙️ Sesli komut</button>
-          <button type="button" class="navitem" onclick="toggleOfflineMode(); this.textContent=document.getElementById('offline-badge')?.textContent||'Çevrimdışı mod'">Çevrimdışı mod</button>
           <button type="button" class="navitem" onclick="toggleDark()"><span id="dark-label">Dark Mode</span></button>
           <button type="button" class="navitem" onclick="toggleSpeechRate()"><span id="rate-label">Speech Speed: Normal</span></button>
-          <button type="button" class="navitem" onclick="showHomeScreenInstructions()">Add to Home Screen</button>
-          <button type="button" class="navitem" onclick="aresReminderOpen()">🔔 Günlük hatırlatma</button>
+          <button type="button" class="navitem" onclick="aresReminderOpen()">Günlük hatırlatma</button>
           <button type="button" class="navitem" onclick="setApiKey()">AI API Key</button>
-          <button type="button" class="navitem" onclick="exportProgress()">Export Progress</button>
-          <button type="button" class="navitem" onclick="document.getElementById('import-file').click()">Import Progress</button>
+          <button type="button" class="navitem" onclick="toggleOfflineMode(); this.textContent=document.getElementById('offline-badge')?.textContent||'Çevrimdışı mod'">Çevrimdışı mod</button>
+          <button type="button" class="navitem" onclick="showHomeScreenInstructions()">Add to Home Screen</button>
+          <button type="button" class="navitem" onclick="exportProgress()">Yedek al</button>
+          <button type="button" class="navitem" onclick="document.getElementById('import-file').click()">Yedeği geri yükle</button>
           <input type="file" id="import-file" accept="application/json" style="display:none" onchange="importProgress(this.files[0])">
         </div>
       </details>
     </div>
     <div style="flex:1"></div>
-    <div class="ares-surum ares-surum-yan">Sürüm v85</div>
+    <div class="ares-surum ares-surum-yan">Sürüm v86</div>
   </nav>
 
   <main id="main">
@@ -454,7 +446,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       <button id="close-app-btn" class="pill" onclick="handleTopAction()">💾 Save</button>
     </div>
     <div id="content"></div>
-    <div class="ares-surum">Sürüm v85</div>
+    <div class="ares-surum">Sürüm v86</div>
   </main>
   <nav id="ares-tabbar" aria-label="Ana menü">
     <button type="button" data-tab="dashboard" onclick="navigate('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bugün</button>
@@ -478,7 +470,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
 <script src="./assets/program.js?v=79"></script>
 <script src="./assets/dersler.js?v=79"></script>
 <script src="./assets/hub.js?v=85"></script>
-<script src="./ares-app.js?v=20261226-v85"></script>
+<script src="./ares-app.js?v=20261226-v86"></script>
 <script src="./assets/hatirlatma.js?v=76"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
@@ -1086,7 +1078,8 @@ function ares20ToggleDetails(b){const d=document.getElementById('ares20-dashboar
   const GROUPS=[
     {views:['repeatcenter','errorclinic','flashcards','mistakes'], tabs:[['repeatcenter','Tekrar listesi'],['errorclinic','Hata kliniği'],['flashcards','Kelime kartları'],['mistakes','Yanlış havuzu']]},
     {views:['quizcenter','generalassessment','placementtest'], tabs:[['quizcenter','Testler'],['generalassessment','Genel değerlendirme'],['placementtest','Seviye testi'],['@./ace-exams.html','Deneme sınavları']]},
-    {views:['wordbook','myenglish','collocations','chunks'], tabs:[['wordbook','Kelime defteri'],['myenglish','Kişisel cümleler'],['collocations','Kelime kalıpları'],['chunks','Kalıp cümleler']]}
+    {views:['wordbook','myenglish','collocations','chunks'], tabs:[['wordbook','Kelime defteri'],['myenglish','Kişisel cümleler'],['collocations','Kelime kalıpları'],['chunks','Kalıp cümleler']]},
+    {views:['tenses','irregular','phrasalhome'], tabs:[['tenses','Zamanlar'],['irregular','Düzensiz fiiller'],['phrasalhome','Phrasal verbs']]}
   ];
   function injectTabs(){
     const c=document.getElementById('content'); if(!c) return;
@@ -1094,6 +1087,8 @@ function ares20ToggleDetails(b){const d=document.getElementById('ares20-dashboar
     const g=GROUPS.find(x=>x.views.includes(cv));
     const old=c.querySelector(':scope > .v68-tabs');
     if(!g){ if(old) old.remove(); return; }
+    // Sekmeli ekranlarda sol menüde grubun ana satırı işaretli kalır
+    document.querySelectorAll('#sidebar .navitem[data-view="'+g.views[0]+'"]').forEach(e=>e.classList.add('active'));
     if(old && old.dataset.view===cv) return;
     if(old) old.remove();
     const html='<nav class="v68-tabs" data-view="'+cv+'" aria-label="Bölüm sekmeleri">'+g.tabs.map(([v,l])=>{
