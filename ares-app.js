@@ -1308,7 +1308,7 @@ function navigate(view, lessonNo, sentenceIdx, remember = true){
     el.classList.toggle('active', el.dataset.view===view && !lessonNo);
   });
   document.querySelectorAll('.lesson-item').forEach(el=>{
-    el.classList.toggle('active', lessonNo && parseInt(el.dataset.n)===lessonNo);
+    el.classList.toggle('active', !!lessonNo && parseInt(el.dataset.n)===lessonNo);
   });
   document.querySelectorAll('.custom-topic-item').forEach(el=> el.classList.remove('active'));
   if(window.innerWidth<=820) document.getElementById('sidebar').classList.remove('open');
