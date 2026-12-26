@@ -148,7 +148,151 @@ feel better|daha iyi hissetmek|I hope you feel better soon.`,
       q:[['How long has the customer been ill?',['For two days','For a week','Since this morning']],['What is the customer allergic to?',['Nuts','Milk','Tablets']],['When should the customer see a doctor?',['If it doesn’t get better','Today','Never']]]},
     x:[['c','I ___ a headache.',['have','am','feel']],['c','I’ve had this cough ___ three days.',['for','since','from']],['c','Do you have anything ___ a sore throat?',['for','to','of']],['c','I’m allergic ___ cats.',['to','for','from']],['c','My back ___.',['hurts','is hurt me','pains me is']],
       ['t','Kendimi iyi hissetmiyorum.','I don’t feel well.','I’m not feeling well.','I don’t feel very well.','I don’t feel good.'],['t','Reçeteye ihtiyacım var mı?','Do I need a prescription?'],['t','Boğazım ağrıyor.','I have a sore throat.','I’ve got a sore throat.','My throat hurts.'],['t','Pazartesiden beri var. (bu öksürük)','I’ve had it since Monday.','I’ve had this cough since Monday.']],
-    say:'You are at a pharmacy. Say what is wrong, how long you have had it, and ask for help.'}
+    say:'You are at a pharmacy. Say what is wrong, how long you have had it, and ask for help.'},
+  '7.1':{t:'Seni ne mutlu eder?',goal:'Seni mutlu eden küçük şeyleri anlat.',
+    w:`cheerful|neşeli|She’s always cheerful in the morning.
+relaxed|rahat, gevşemiş|I feel relaxed by the sea.
+anxious|kaygılı|He feels anxious before exams.
+confused|kafası karışık|I’m confused. Can you explain it again?
+pleased|memnun|We’re pleased with our new flat.
+proud|gururlu|I’m proud of my daughter.
+bored|sıkılmış|The children are bored.
+laugh|gülmek|That film made me laugh.
+smile|gülümsemek|He smiled at the baby.
+mood|ruh hâli|I’m in a good mood today.`,
+    p:[['It always makes me smile.','Beni her zaman gülümsetir.'],['I’m in a good mood today.','Bugün keyfim yerinde.'],['I love the smell of coffee.','Kahvenin kokusunu severim.'],['Small things make me happy.','Küçük şeyler beni mutlu eder.'],['What makes you laugh?','Seni ne güldürür?']],
+    g:{t:'a / an · the · hiçbiri',n:['a / an: herhangi bir tane ya da ilk kez söz edilen. I saw a cat.','the: hangisi olduğunu ikimiz de biliyoruz. The cat was black.','Genel konuşurken çoğul ve sayılamayan isimlerde hiçbiri gelmez. I love cats. Music helps me.'],ex:[['I bought a book. The book is about birds.','Bir kitap aldım. Kitap kuşlar hakkında.'],['Children love animals.','Çocuklar hayvanları sever.'],['Can you open the window?','Pencereyi açar mısın?']],bad:'I love the music. (genel olarak)',ok:'I love music.'},
+    l:{t:'Üç küçük şey',s:'Every night before bed, Nil writes down three good things. She started two years ago, when she was having a difficult time. At first, it was hard. On the first day, she wrote only one thing: a hot shower. Now she finds them everywhere. Yesterday she wrote about a funny message from her sister, the smell of rain, and a stranger who held the door for her. She says the list doesn’t change her life. But it changes what she looks for.',
+      q:[['When does Nil write her list?',['Before bed','At breakfast','At work']],['What did she write on the first day?',['A hot shower','A funny message','The smell of rain']],['What does the list change?',['The things she notices','Her job','Her sister']]]},
+    x:[['c','I had ___ great idea in the shower.',['a','an','the']],['c','Where’s ___ remote control? I can’t find it.',['the','a','an']],['c','___ is good for your mood.',['Music','The music of','A music']],['c','I’m ___. Can you say it again?',['confused','cheerful','proud']],['c','That story always ___ me laugh.',['makes','does','gives']],
+      ['t','Kedileri severim.','I love cats.','I like cats.'],['t','Bugün keyfim yerinde.','I’m in a good mood today.','Today I’m in a good mood.'],['t','Oğlumla gurur duyuyorum.','I’m proud of my son.'],['t','Bir kitap aldım. Kitap çok ilginç.','I bought a book. The book is very interesting.','I bought a book. The book is really interesting.','I bought a book. It is very interesting.']],
+    say:'What three small things made you happy this week? Why?'},
+  '7.2':{t:'Eskiden ve şimdi',goal:'Eski alışkanlıklarını bugünkülerle karşılaştır.',
+    w:`memory|hafıza, anı|I have a bad memory for names.
+attention|dikkat|Pay attention, please.
+screen|ekran|I look at a screen all day.
+download|indirmek|I downloaded a new app.
+look something up|bir şeye bakmak, araştırmak|I’ll look it up on my phone.
+by heart|ezbere|I know her number by heart.
+turn off|kapatmak|I turn off my phone at ten.
+spend time|vakit geçirmek|I spend too much time online.
+map|harita|We used a paper map.
+miss|özlemek|I miss our old street.`,
+    p:[['I used to play outside all day.','Eskiden bütün gün dışarıda oynardım.'],['I didn’t use to have a smartphone.','Eskiden akıllı telefonum yoktu.'],['Did you use to write letters?','Eskiden mektup yazar mıydın?'],['Things are different now.','Artık işler farklı.'],['I don’t do that any more.','Artık onu yapmıyorum.']],
+    g:{t:'used to',n:['Eskiden olup artık olmayan alışkanlıklar ve durumlar için kullanılır.','Olumlu: used to + yalın fiil.','Olumsuz ve soruda d düşer: didn’t use to, Did you use to…?'],ex:[['I used to live in a village.','Eskiden bir köyde yaşardım.'],['She didn’t use to like coffee.','Eskiden kahve sevmezdi.'],['Did they use to work together?','Eskiden birlikte mi çalışırlardı?']],bad:'I am used to play football as a child.',ok:'I used to play football as a child.'},
+    l:{t:'Telefonsuz bir hafta sonu',s:'Last month, my phone fell into the sink on a Friday evening, and the repair shop was closed until Monday. At first, I was really anxious. I used to know ten phone numbers by heart, but now I know only one: my mum’s. On Saturday, I got lost, so I asked a man for directions, and we talked for twenty minutes. On Sunday, I read half a book. I didn’t use to finish books, because I looked at my phone every five minutes. On Monday, I got my phone back. It had sixty messages, and none of them was important.',
+      q:[['What happened to the phone?',['It fell into the sink','Somebody stole it','The writer lost it']],['How many numbers does the writer know now?',['One','Ten','Sixty']],['How were the messages on Monday?',['Not important','All from work','Very sad']]]},
+    x:[['c','I ___ have long hair, but now it’s short.',['used to','use to','am used to']],['c','She didn’t ___ like fish.',['use to','used to','uses to']],['c','___ you use to live here?',['Did','Do','Were']],['c','I don’t know this word. I’ll look it ___.',['up','on','out']],['c','I know the poem ___ heart.',['by','with','from']],
+      ['t','Eskiden İstanbul’da yaşardım.','I used to live in Istanbul.'],['t','Eskiden çay sevmezdim.','I didn’t use to like tea.','I did not use to like tea.'],['t','Telefonumda çok fazla vakit geçiriyorum.','I spend too much time on my phone.'],['t','Eskiden sigara içer miydin?','Did you use to smoke?']],
+    say:'What did you use to do as a child that you don’t do now? What do you miss?'},
+  '7.3':{t:'Öğrenmek ve başarmak',goal:'Zorlanıp başardığın bir şeyi sırayla anlat.',
+    w:`grow up|büyümek|I grew up near the sea.
+give up|vazgeçmek|Don’t give up now!
+drop out|yarıda bırakmak|He dropped out of university.
+bring up|çocuk büyütmek|Her aunt brought her up.
+achievement|başarı|It was a big achievement for me.
+practise|pratik yapmak|I practise every evening.
+fail|başarısız olmak|I failed my first driving test.
+pass|geçmek (sınav)|She passed the exam.
+patient|sabırlı|My teacher was very patient.
+in the end|sonunda|In the end, we did it.`,
+    p:[['I grew up in a small town.','Küçük bir kasabada büyüdüm.'],['I wanted to give up many times.','Birçok kez vazgeçmek istedim.'],['It took me two years.','İki yılımı aldı.'],['In the end, I passed the test.','Sonunda sınavı geçtim.'],['I’m still learning.','Hâlâ öğreniyorum.']],
+    g:{t:'go to school · go to the school',n:['Yerin asıl amacı için gidiyorsan the kullanılmaz: go to school (öğrenci), be in hospital (hasta).','Binadan söz ediyorsan the kullanılır: I went to the school to see the teacher.','Hep the ile: the cinema, the bank, the doctor.','Hiç the almaz: go home, go to work, go to bed.'],ex:[['My son goes to school by bus.','Oğlum okula otobüsle gider.'],['The hospital is near the park.','Hastane parkın yakınında.'],['I went to bed at eleven.','On birde yattım.']],bad:'I go to the work by bus.',ok:'I go to work by bus.'},
+    l:{t:'Altmışında okuma yazma',s:'Hatice grew up on a farm with seven brothers and sisters. She never went to school, because her family needed help with the animals. She brought up four children, and she always asked them to read letters to her. When she was sixty, a free class opened near the mosque. She was the oldest student there. In the first month, she wanted to give up, because the letters looked like insects to her. But her teacher was patient, and her granddaughter practised with her every evening. In the end, Hatice read her first book in one night. It was a children’s book, and she cried on every page.',
+      q:[['Why didn’t Hatice go to school?',['Her family needed help','She was ill','The school was closed']],['Who helped her in the evenings?',['Her granddaughter','Her brother','A neighbour']],['What did she do in the end?',['She read a book','She gave up','She became a teacher']]]},
+    x:[['c','I ___ up in Ankara.',['grew','gave','brought']],['c','Don’t give ___! You’re nearly there.',['up','out','off']],['c','He’s ill. He’s in ___ for a week.',['hospital','the school','a home']],['c','I go to ___ at eight every morning.',['work','the work','a work']],['c','She ___ her exam and had a party.',['passed','failed','dropped']],
+      ['t','Küçük bir köyde büyüdüm.','I grew up in a small village.'],['t','Saat on birde yatarım.','I go to bed at eleven.','I go to bed at eleven o’clock.'],['t','Sonunda sınavı geçti. (kadın)','In the end, she passed the exam.','She passed the exam in the end.','In the end she passed the test.'],['t','Vazgeçmek istemiyorum.','I don’t want to give up.']],
+    say:'Tell me about something difficult that you learned. How did you start, what was hard, and what happened in the end?'},
+  '7.4':{t:'Kelime aklına gelmeyince',goal:'Adını bilmediğin bir nesneyi tarif et, konuşmayı kesme.',
+    w:`made of|-den yapılmış|It’s made of wood.
+metal|metal|The box is made of metal.
+plastic|plastik|I don’t want a plastic bag.
+round|yuvarlak|We have a round table.
+sharp|keskin|Be careful, the knife is sharp.
+handle|kulp, sap|The handle is broken.
+jug|sürahi|There’s some water in the jug.
+frying pan|tava|I need a frying pan for the eggs.
+cut|kesmek|Can you cut the bread?
+forget|unutmak|I always forget his name.`,
+    p:[['I can’t remember the word in English.','İngilizcesini hatırlayamıyorum.'],['It’s a thing you use to open bottles.','Şişe açmak için kullandığın bir şey.'],['It’s made of metal.','Metalden yapılmış.'],['It looks like a big spoon.','Büyük bir kaşığa benziyor.'],['What do you call this in English?','Buna İngilizcede ne denir?']],
+    g:{t:'Bilmediğin kelimeyi anlatmanın 4 yolu',n:['Ne işe yarar: You use it to cut bread.','Neyden yapılmış: It’s made of glass.','Neye benzer: It looks like a small box.','Nerede bulunur: You find it in the kitchen.'],ex:[['You use it to dry your hair.','Saçını kurutmak için kullanırsın.'],['It’s a kind of soup.','Bir tür çorba.'],['It’s like a chair, but bigger.','Sandalye gibi ama daha büyük.']],bad:'It uses for cut bread.',ok:'You use it to cut bread.'},
+    l:{t:'Hırdavatçıda',s:'Hi, can I help you? Yes, please. I’m looking for something, but I can’t remember the word in English. No problem. What do you use it for? You use it to put pictures on the wall. A hammer? No, not that. It’s very small. It’s made of metal, and it’s long and thin. You hit it with the hammer. Ah, a nail! Yes, that’s it. A nail. How many do you need? Just ten, please. And, sorry, one more thing. It’s like a chair, but you stand on it. A ladder! You’re good at this game.',
+      q:[['What does the customer want first?',['Nails','A hammer','A picture']],['What is it made of?',['Metal','Wood','Plastic']],['What is the second thing?',['A ladder','A chair','A wall']]]},
+    x:[['c','You use it ___ cut paper.',['to','for','with']],['c','The table is made ___ wood.',['of','with','by']],['c','It ___ like a small umbrella.',['looks','is look','sees']],['c','Be careful! That knife is very ___.',['sharp','round','plastic']],['c','You forgot a word. What can you say?',['What do you call this in English?','How it say?','English this what?']],
+      ['t','Camdan yapılmış.','It’s made of glass.'],['t','Kelimeyi hatırlayamıyorum.','I can’t remember the word.','I don’t remember the word.'],['t','Onu mutfakta kullanırsın.','You use it in the kitchen.'],['t','Büyük bir kaşığa benziyor.','It looks like a big spoon.','It’s like a big spoon.']],
+    say:'Choose something in your kitchen. Describe it without saying its name.'},
+  '9.1':{t:'Para harcamak',goal:'Harcama alışkanlıklarını ve hayallerini anlat.',
+    w:`spend|harcamak|I spend a lot on books.
+save|biriktirmek|We’re saving for a holiday.
+borrow|ödünç almak|Can I borrow ten pounds?
+lend|ödünç vermek|She lent me some money.
+pay by card|kartla ödemek|Can I pay by card?
+cash|nakit|I don’t have any cash.
+afford|gücü yetmek|I can’t afford a new car.
+cheap|ucuz|This shop is really cheap.
+worth|değer|It’s worth the money.
+waste|israf|It was a waste of money.`,
+    p:[['I spend most of my money on food.','Paramın çoğunu yemeğe harcıyorum.'],['I’m saving up for a trip.','Bir gezi için para biriktiriyorum.'],['I can’t afford it at the moment.','Şu an ona gücüm yetmiyor.'],['If I had more time, I would travel more.','Daha çok vaktim olsa daha çok gezerdim.'],['Is it worth the money?','Parasına değer mi?']],
+    g:{t:'If I had…, I would…',n:['Şu an gerçek olmayan ya da pek olası olmayan durumlar için kullanılır.','If + geçmiş zaman, would + yalın fiil.','Biçim geçmiş ama anlam şimdiki zaman.','be fiilinde were kullanılabilir: If I were you, I’d wait.'],ex:[['If I had a garden, I would grow tomatoes.','Bahçem olsa domates yetiştirirdim.'],['What would you do if you lost your phone?','Telefonunu kaybetsen ne yapardın?'],['If I were you, I’d take the train.','Yerinde olsam trene binerdim.']],bad:'If I would have money, I would buy it.',ok:'If I had money, I would buy it.'},
+    l:{t:'Bulunan cüzdan',s:'Yesterday I asked my friends a question. What would you do if you found a wallet with five hundred pounds in it? Omar said he would take it to the police. Jess said she would look for a name inside and call the person. My brother was honest. He said, if nobody saw me, I would buy a bike! Everybody laughed. Then my friend Lin told us a true story. Last year, she lost her wallet on a bus. An old man found it, and he took three buses to bring it back to her. He didn’t want any money. He just asked for a cup of tea.',
+      q:[['What would Omar do?',['Take it to the police','Buy a bike','Call the owner']],['What did Lin lose?',['Her wallet','Her phone','Her bus ticket']],['What did the old man want?',['A cup of tea','Some money','Nothing at all']]]},
+    x:[['c','If I ___ a car, I would drive to the sea.',['had','have','would have']],['c','I spend a lot of money ___ coffee.',['on','for','at']],['c','Can you ___ me five pounds? I’ll pay you back.',['lend','borrow','afford']],['c','If I were you, I ___ buy it.',['wouldn’t','won’t','don’t']],['c','Can I pay ___ card?',['by','in','on']],
+      ['t','Kartla ödeyebilir miyim?','Can I pay by card?'],['t','Bir ev için para biriktiriyoruz.','We’re saving for a house.','We’re saving up for a house.','We are saving money for a house.'],['t','Daha çok param olsa seyahat ederdim.','If I had more money, I would travel.','I would travel if I had more money.'],['t','Buna gücüm yetmiyor.','I can’t afford this.','I can’t afford it.']],
+    say:'What do you spend most of your money on? What would you do if you had a free month and enough money?'},
+  '9.2':{t:'Yardım etmek',goal:'İnsanları ve kurumları tarif et: who, which, that.',
+    w:`charity|yardım kuruluşu|She works for a charity.
+donate|bağışlamak|We donated our old clothes.
+raise money|para toplamak|The school raised money for books.
+volunteer|gönüllü|The volunteers cook every Friday.
+support|desteklemek|We support a local animal shelter.
+give away|bedava vermek|He gave away his old bike.
+earn|kazanmak (çalışarak)|She earns more than me.
+owe|borçlu olmak|I owe you a coffee.
+in need|ihtiyaç sahibi|They help families in need.
+kind|iyi kalpli|That was very kind of you.`,
+    p:[['It’s a group that helps street animals.','Sokak hayvanlarına yardım eden bir grup.'],['She’s the woman who runs the kitchen.','Mutfağı yöneten kadın o.'],['I’d like to help, but I don’t have much time.','Yardım etmek isterim ama çok vaktim yok.'],['How can I help?','Nasıl yardımcı olabilirim?'],['Every little helps.','Azı da işe yarar.']],
+    g:{t:'who · which · that',n:['İnsanlar için who: a man who helps people.','Şeyler için which: a shop which sells old books.','that ikisinin de yerine geçer.','Ardından özne geliyorsa atılabilir: the book (that) I bought.'],ex:[['I have a friend who speaks five languages.','Beş dil konuşan bir arkadaşım var.'],['This is the bag that I bought in Malta.','Bu, Malta’da aldığım çanta.'],['It’s an app which teaches English.','İngilizce öğreten bir uygulama.']],bad:'I have a friend which lives in London.',ok:'I have a friend who lives in London.'},
+    l:{t:'Askıda ekmek',s:'There’s a small bakery in my street that has a basket on the wall. If you buy two loaves of bread, you can put one in the basket. Then someone who doesn’t have money can take it. They don’t have to ask, and nobody looks at them. The baker, who is a very quiet man, started this after a hard winter. Now children bring him drawings, and the café next door does the same thing with soup. He says it isn’t charity. He calls it being a good neighbour.',
+      q:[['What is in the basket?',['Bread','Money','Drawings']],['Who can take it?',['Anyone who needs it','Only children','Only the baker’s friends']],['What does the café give?',['Soup','Coffee','Bread']]]},
+    x:[['c','I know a man ___ makes guitars.',['who','which','where']],['c','This is the phone ___ I want.',['that','who','what']],['c','They ___ money for the hospital last year.',['raised','owed','earned from']],['c','I ___ you ten pounds. I’ll pay you tomorrow.',['owe','earn','donate']],['c','She gave ___ all her old books.',['away','off to','in']],
+      ['t','Üç dil konuşan bir arkadaşım var.','I have a friend who speaks three languages.','I have a friend that speaks three languages.','I’ve got a friend who speaks three languages.'],['t','Eski kıyafetlerimizi bağışladık.','We donated our old clothes.','We gave away our old clothes.'],['t','Sana bir kahve borçluyum.','I owe you a coffee.'],['t','Nasıl yardımcı olabilirim?','How can I help?','How can I help you?']],
+    say:'Tell me about a person or a group that helps others. What do they do, and why do you like it?'},
+  '9.3':{t:'Beceri takası',goal:'Neler yapabildiğini anlat, bir iyilik iste.',
+    w:`swap|takas etmek|Let’s swap seats.
+favour|iyilik|Can you do me a favour?
+fix|tamir etmek|He can fix anything.
+teach|öğretmek|She teaches me Spanish.
+make a decision|karar vermek|I need to make a decision.
+do the shopping|alışveriş yapmak|I do the shopping on Saturdays.
+make a mistake|hata yapmak|Everybody makes mistakes.
+do the ironing|ütü yapmak|I hate doing the ironing.
+in return|karşılığında|What would you like in return?
+useful|yararlı|That’s a very useful skill.`,
+    p:[['Could you do me a favour?','Bana bir iyilik yapar mısın?'],['I’m good at fixing computers.','Bilgisayar tamirinde iyiyim.'],['I can teach you Turkish in return.','Karşılığında sana Türkçe öğretebilirim.'],['Learning new things keeps me happy.','Yeni şeyler öğrenmek beni mutlu ediyor.'],['That sounds fair.','Kulağa adil geliyor.']],
+    g:{t:'make mi, do mu?',n:['make: ortaya bir şey çıkarırsın. make a cake, make a plan, make a mistake, make a decision.','do: iş, görev, etkinlik. do the shopping, do homework, do the washing up, do a favour.','Kalıp olarak ezberlemek en kolayı.'],ex:[['I made dinner and she did the washing up.','Yemeği ben yaptım, bulaşığı o yıkadı.'],['Don’t worry about making mistakes.','Hata yapmaktan çekinme.'],['Have you done your homework?','Ödevini yaptın mı?']],bad:'I did a mistake.',ok:'I made a mistake.'},
+    l:{t:'Bir saat, bir saat',s:'In our building, nobody pays for small jobs. We have a list on the wall instead. If you help someone for an hour, you get an hour back. Last week I fixed Mrs Kaya’s computer. She doesn’t know anything about computers, but she makes wonderful cakes, so I asked for a birthday cake in return. The student on the second floor teaches English, and my wife does his ironing. She enjoys ironing, believe it or not. The best thing isn’t saving money. It’s knowing the names of all my neighbours.',
+      q:[['What do people use instead of money?',['Hours','Cakes','Cards']],['What did the speaker get for the computer job?',['A birthday cake','An English lesson','Some money']],['What is the best thing for the speaker?',['Knowing the neighbours','Saving money','Learning English']]]},
+    x:[['c','Can you ___ me a favour?',['do','make','give to']],['c','I ___ a terrible mistake at work.',['made','did','had done to']],['c','___ is a useful skill.',['Cooking','Cook','To cooking']],['c','Who ___ the shopping in your house?',['does','makes','do']],['c','I’m good ___ fixing things.',['at','in','to']],
+      ['t','Bir karar vermeliyim.','I need to make a decision.','I have to make a decision.','I must make a decision.','I should make a decision.'],['t','Karşılığında ne istersin?','What would you like in return?','What do you want in return?'],['t','Ütü yapmaktan nefret ederim.','I hate doing the ironing.','I hate ironing.'],['t','Herkes hata yapar.','Everybody makes mistakes.','Everyone makes mistakes.']],
+    say:'What could you teach or do for a neighbour? What would you like in return?'},
+  '9.4':{t:'Mağazada',goal:'Kıyafet dene, sorununu söyle, iade iste.',
+    w:`size|beden|Do you have this in a bigger size?
+try on|denemek (kıyafet)|Can I try this on?
+fit|uymak (beden)|These jeans don’t fit me.
+suit|yakışmak|That colour suits you.
+receipt|fiş|I’ve still got the receipt.
+refund|para iadesi|I’d like a refund, please.
+exchange|değiştirmek|Can I exchange it for a blue one?
+return|iade etmek|I’d like to return this shirt.
+fitting room|deneme kabini|Where’s the fitting room?
+tight|dar|It’s too tight.`,
+    p:[['I’m just looking, thanks.','Sadece bakıyorum, teşekkürler.'],['Can I try this on?','Bunu deneyebilir miyim?'],['Do you have it in a medium?','Bunun orta bedeni var mı?'],['I’d like to return this, please.','Bunu iade etmek istiyorum, lütfen.'],['It’s too small for me.','Bana çok küçük.']],
+    g:{t:'fit · suit · this one / these',n:['fit: bedeni uyuyor. It fits me.','suit: yakışıyor. It suits you.','Tek parça için this one, it; pantolon ve ayakkabı gibi çiftler için these, them.'],ex:[['These shoes don’t fit me.','Bu ayakkabılar bana olmuyor.'],['Blue really suits you.','Mavi sana çok yakışıyor.'],['I’ll take them.','Onları alıyorum.']],bad:'This trousers doesn’t fit me.',ok:'These trousers don’t fit me.'},
+    l:{t:'Kazağı değiştirmek',s:'Hello. Can I help you? Yes, I’d like to return this jumper, please. I bought it on Monday. Is there a problem with it? Well, it’s a present for my dad, but it’s too tight, and he doesn’t like the colour. I see. Have you got the receipt? Yes, here it is. Thank you. Would you like a refund, or would you like to exchange it? Do you have it in a large, in dark green? Let me check. You’re lucky, this is the last one. Great, I’ll take it. If it doesn’t fit, you can come back until the end of January.',
+      q:[['Who is the jumper for?',['Her dad','Her brother','Herself']],['What is wrong with it?',['It’s too tight','It’s too long','It’s dirty']],['What does she do in the end?',['She exchanges it','She gets a refund','She keeps it']]]},
+    x:[['c','Can I try this ___?',['on','up','out of']],['c','These trousers ___ too long.',['are','is','be']],['c','That jacket really ___ you. You look great!',['suits','fits to','likes']],['c','I’d like to return this. Here’s the ___.',['receipt','recipe','size']],['c','Do you have these ___ a size 42?',['in','on','at']],
+      ['t','Bunu iade etmek istiyorum.','I’d like to return this.','I want to return this.','I would like to return it.'],['t','Deneme kabini nerede?','Where is the fitting room?','Where are the fitting rooms?','Where is the changing room?'],['t','Bunun daha büyük bedeni var mı?','Do you have this in a bigger size?','Do you have a bigger size?','Do you have this in a larger size?','Have you got this in a bigger size?'],['t','Bana çok dar.','It’s too tight for me.','It’s too tight.']],
+    say:'You bought a jacket, but there is a problem. Explain it to the shop assistant and ask for a refund or an exchange.'}
   };
   // "Hatırla" modu: içeriği zaten dolu olan üniteler için kısa tekrar
   const R={
@@ -191,12 +335,25 @@ air conditioning|klima|Is there air conditioning?
 miss|kaçırmak|I missed my train.
 unlucky|şanssız|We were unlucky with the weather.`,
     x:[['c','I was ___ for the bus when it started to rain.',['waiting','wait','waited']],['c','I enjoy ___ new places.',['visiting','to visit','visit']],['c','What time ___ the next train?',['is','does','has']],['t','Yağmur yağarken yürüyordum.','I was walking when it was raining.','I was walking while it was raining.','While it was raining, I was walking.'],['t','Tren değiştirmem gerekiyor mu?','Do I have to change trains?','Do I need to change trains?'],['t','Deniz manzaralı bir oda istiyorum.','I’d like a room with a sea view.','I want a room with a sea view.'],['t','Dört numaralı peron mu dediniz?','Did you say platform four?','Did you say platform number four?']]},
-  5:{t:'Work',lesson:'5-review'}, 6:{t:'Health',lesson:'6-review'}
+  4:{t:'Socialising',lesson:'4-review',w:`go for a drink|bir şeyler içmeye gitmek|Shall we go for a drink?
+hang out|takılmak|We hang out in the park.
+fancy|canı istemek|Do you fancy a coffee?
+be free|müsait olmak|Are you free on Saturday?
+cosy|sıcak, rahat|It’s a small, cosy café.
+peaceful|huzurlu|The garden is very peaceful.
+invite|davet etmek|I invited all my friends.
+arrange|ayarlamak|Let’s arrange a day.
+stay in|evde kalmak|I’m staying in tonight.
+probably|muhtemelen|I’ll probably be late.
+might|-ebilir (olasılık)|It might rain later.
+What a shame!|Ne yazık!|You can’t come? What a shame!`,
+    x:[['c','We ___ dinner with friends tonight.',['are having','have had','having']],['c','Do you ___ going for a walk?',['fancy','want','like to']],['c','___ called you last night?',['Who','Who did','Whom does']],['t','Cumartesi müsait misin?','Are you free on Saturday?'],['t','Bu akşam arkadaşlarımla buluşuyorum.','I’m meeting my friends tonight.','I’m meeting my friends this evening.','I am meeting some friends tonight.','I am meeting with my friends tonight.'],['t','Nerede buluşalım?','Where shall we meet?','Where should we meet?'],['t','Üzgünüm, gelemem.','I’m sorry, I can’t come.','Sorry, I can’t come.','I’m sorry, I can’t make it.','Sorry, I can’t make it.']]},
+  5:{t:'Work',lesson:'5-review'}, 6:{t:'Health',lesson:'6-review'}, 7:{t:'Mind',lesson:'7-review'}, 9:{t:'Money',lesson:'9-review'}
   };
   const parse=s=>s.split('\n').map(x=>{const p=x.split('|');return {en:p[0].trim(),tr:p[1].trim(),ex:p[2].trim()};});
   Object.keys(L).forEach(k=>{L[k].w=parse(L[k].w);});
-  [1,2,3].forEach(k=>{R[k].w=parse(R[k].w);});
-  [5,6].forEach(u=>{const ks=Object.keys(L).filter(k=>k.startsWith(u+'.'));R[u].w=[].concat(...ks.map(k=>L[k].w));R[u].x=[].concat(...ks.map(k=>L[k].x));});
+  [1,2,3,4].forEach(k=>{R[k].w=parse(R[k].w);});
+  [5,6,7,9].forEach(u=>{const ks=Object.keys(L).filter(k=>k.startsWith(u+'.'));R[u].w=[].concat(...ks.map(k=>L[k].w));R[u].x=[].concat(...ks.map(k=>L[k].x));});
 
   // Konuşma hedefleri: 2-12. ünitelerdeki konuşma düğmeleri doğru dersin konusunu açsın diye
   const T={
@@ -322,7 +479,7 @@ unlucky|şanssız|We were unlucky with the weather.`,
     again(){startRecall(H.unit);draw(true);},
     speak(teacher){const id=H.mode==='hatirla'?R[H.unit].lesson:H.id;if(H.mode==='ders')save(s=>{const a=s.steps[id]=s.steps[id]||[];if(!a.includes(4))a.push(4);});(teacher?lhTheresa:lhFriendSpeak)(id);},
     // ---------- 60 günlük program bağlantısı (speaking.html)
-    forScene(id){const u={socialising:1,school:5,supermarket:6,restaurant:6,pharmacy:6,directions:3,hotel:3,train:3,airport:3,passport:3}[id];return u?{unit:u,title:R[u].t,last:(load().recall[u]||{}).d||''}:null;},
+    forScene(id){const u={socialising:1,cafe:4,shopping:9,school:5,supermarket:6,restaurant:6,pharmacy:6,directions:3,hotel:3,train:3,airport:3,passport:3}[id];return u?{unit:u,title:R[u].t,last:(load().recall[u]||{}).d||''}:null;},
     // Bu üniteyi çalıştıysa Ares kelimelerini ve takıldığı cümleleri konuşmaya katar
     focus(id){const f=this.forScene(id);if(!f)return '';const s=load(),u=f.unit,ks=Object.keys(L).filter(k=>unitOf(k)===u&&(s.steps[k]||[]).includes(0));if(!s.recall[u]&&!ks.length)return '';
       const pool=s.recall[u]?R[u].w:[].concat(...ks.map(k=>L[k].w)),miss=s.miss[u]||[];

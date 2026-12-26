@@ -1,3 +1,7 @@
+ARES ENGLISH v85 — 7. VE 9. ÜNİTE (2026-12-26)
+- 7 (Mind) ve 9 (Money) adım adım derslere çevrildi (assets/hub.js, 8 özgün ders). 4, 7 ve 9'a "Hatırla" eklendi.
+- Kafe günü 4. üniteye, mağaza günü 9. üniteye bağlandı; artık 12 yerin hepsinin ilgili ünitesi var.
+
 ARES ENGLISH v84 — ÖZGÜN METİNLER (2026-12-26)
 - Language Hub 1-4. ünitelerde ders kitabından alınmış okuma, dinleme, e-posta, alıştırma ve fotoğraflar çıkarıldı;
   aynı konu ve gramerle Ares için yazılmış özgün metinler ve alıştırmalar kondu. Kaydedilmiş kişisel cevaplar korunur.
