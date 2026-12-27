@@ -1,3 +1,7 @@
+ARES ENGLISH v93 — CANLI RASTGELE DURUM VE KARAKTERLER (2026-12-27)
+- Rastgele durum artık Canlı Sohbet ile aynı gerçek zamanlı sesi kullanır (Gemini Live). Anahtar yoksa eski yazılı ekran açılır. Diğer okumalar da doğal sese geçti.
+- Karşıdaki kişinin huyu değişir: anlayışlı, bahaneci/aceleci, inatçı/yanlış anlayan. Karışık, Kolay, Zor seçimi: ares_huy_v1. 60 günlük program etkilenmez.
+
 ARES ENGLISH v92 — SENARYOLAR TEK YERDE (2026-12-27)
 - Senaryolar: iki başlık, çakışmayan 24 konu (assets/hayat.js ARES_TOPICS). Günlük Hayat 12 yeni sahne, Yurtdışı mevcut 12 sahne. Her konuda "Adım adım öğren" ve "Rastgele durum".
 - Eski iki listedeki 148 kısa durum birleşti, 23 tekrar çıktı, yeni konulara 48 durum eklendi. 60 günlük program değişmedi.
