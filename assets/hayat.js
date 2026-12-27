@@ -238,6 +238,7 @@ add('lost','👛','Kaybolan telefon ya da cüzdan','A2–B1','Officer','Orus','a
 ['a similar item was found today and you ask for one special detail','you need to see some ID','the form is only in English and you help him fill it in','you ask if he has already called his bank'],
 [['café','waiter','You left your umbrella in the café yesterday. Ask if they found it.','Hi, welcome back! What can I get you?'],['phone call','bank employee','You lost your bank card. Ask them to block it.','Hello, card services. How can I help?'],['taxi company','taxi company clerk','You left your bag in a taxi. Describe the taxi and the bag.','City Taxi, good evening.'],['street','stranger','You found a wallet on the street. Return it to its owner.','Excuse me! Have you seen a brown wallet?']]);
 
+window.ARES_ADD=add;  // assets/grup.js aynı yazımı kullanır
 // ---------- Senaryolar ekranı: iki başlık, çakışmayan konular
 const T=(id,cats)=>({id,cats:cats||[]});
 window.ARES_TOPICS={
