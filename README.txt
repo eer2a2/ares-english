@@ -1,3 +1,7 @@
+ARES ENGLISH v92 — SENARYOLAR TEK YERDE (2026-12-27)
+- Senaryolar: iki başlık, çakışmayan 24 konu (assets/hayat.js ARES_TOPICS). Günlük Hayat 12 yeni sahne, Yurtdışı mevcut 12 sahne. Her konuda "Adım adım öğren" ve "Rastgele durum".
+- Eski iki listedeki 148 kısa durum birleşti, 23 tekrar çıktı, yeni konulara 48 durum eklendi. 60 günlük program değişmedi.
+
 ARES ENGLISH v91 — İKİNCİ KULAK (2026-12-27)
 - Ses tanıma yanlış duyarsa hata yazılmaz: bilgisayarda kayıt Gemini'ye yeniden yazdırılır, telefonda mikrofon kayda geçer. "Doğru söyledim" düğmesi eklendi.
 
