@@ -1,3 +1,6 @@
+ARES ENGLISH v91 — İKİNCİ KULAK (2026-12-27)
+- Ses tanıma yanlış duyarsa hata yazılmaz: bilgisayarda kayıt Gemini'ye yeniden yazdırılır, telefonda mikrofon kayda geçer. "Doğru söyledim" düğmesi eklendi.
+
 ARES ENGLISH v90 — ZAMANLAR VE DÜZENSİZ FİİLLER YENİLENDİ (2026-12-26)
 - Zamanlar (assets/zamanlar.js): "Ne anlatmak istiyorsun?" → tek kart, zaman çizgisi, alıştırma bağlantısı. Nadir 6 zaman kapalı durur.
 - Düzensiz fiiller (assets/fiiller.js): 17 grup, Gör-Söyle-Yaz, aralıklı tekrar. Eski tablo "Tüm liste" altında. Durum: ares_fiil_v1.
