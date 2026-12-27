@@ -453,7 +453,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       </details>
     </div>
     <div style="flex:1"></div>
-    <div class="ares-surum ares-surum-yan">Sürüm v93</div>
+    <div class="ares-surum ares-surum-yan">Sürüm v94</div>
   </nav>
 
   <main id="main">
@@ -472,7 +472,7 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
       <button id="close-app-btn" class="pill" onclick="handleTopAction()">💾 Save</button>
     </div>
     <div id="content"></div>
-    <div class="ares-surum">Sürüm v93</div>
+    <div class="ares-surum">Sürüm v94</div>
   </main>
   <nav id="ares-tabbar" aria-label="Ana menü">
     <button type="button" data-tab="dashboard" onclick="navigate('dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bugün</button>
@@ -499,13 +499,13 @@ body.dark span.pill{background:rgba(255,255,255,.06)}
 <script src="./assets/gramer.js?v=89"></script>
 <script src="./assets/zamanlar.js?v=90"></script>
 <script src="./assets/fiiller.js?v=90"></script>
-<script src="./ares-app.js?v=20261227-v93"></script>
+<script src="./ares-app.js?v=20261227-v94"></script>
 <script src="./assets/hatirlatma.js?v=76"></script>
 <script id="ares-stage10-sync-hotfix">
 (function(){
   'use strict';
   const DIRTY_KEY='ares_sync_dirty_at_v1', LAST_KEY='ares_sync_last_at_v1', RELOAD_GUARD='ares_sync_reloaded_v1';
-  const SYNC_EXACT=new Set(['ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal','ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1']);
+  const SYNC_EXACT=new Set(['ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal','ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1','ares_izle_v1']);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;
   let busy=false;

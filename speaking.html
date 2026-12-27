@@ -85,10 +85,11 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v93</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v94</div>
 </main></div>
 <script src="./assets/sahneler.js?v=80"></script>
-<script src="./assets/hayat.js?v=93"></script>
+<script src="./assets/hayat.js?v=94"></script>
+<script src="./assets/grup.js?v=94"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
 let state={turns:0,minutes:0,mistakes:[],partner:'silhouette',emoji:'🙂',photo:'',mode:'guided',role:null,abroad:null,roleChat:[],abroadChat:[],dailyStats:{},scenarioStats:{role:{},abroad:{}},lastReports:{},lastEvalSignature:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -528,13 +529,31 @@ function renderRoleTopics(){
  const el=$('roleTopics'),runs=sceneRuns(),S=ARES_SCENES;$('roleControlCard').dataset.mode=topicMode;if(topicMode!=='chat'){$('roleSample').style.display='none';$('roleRepeat').hidden=true}
  if(topicMode==='list'){
   const t=ARES_TOPICS[topicTab];
-  el.innerHTML=`<div class="v72-scn-tabs" role="group" aria-label="Senaryo türü">${Object.keys(ARES_TOPICS).map(k=>`<button class="pill ${k===topicTab?'active':''}" type="button" aria-pressed="${k===topicTab}" onclick="v92Tab('${k}')">${ARES_TOPICS[k].icon} ${ARES_TOPICS[k].title}</button>`).join('')}</div>`+t.groups.map(g=>`<h3 class="v92-h">${g.t}</h3><div class="v92-grid">${g.items.map(x=>{const o=S[x.id];return `<button type="button" class="v92-card" onclick="v92Topic('${x.id}')"><span aria-hidden="true">${o.icon}</span><b>${esc(o.title)}</b><small>${o.level}${runs[x.id]?' · ✓ '+runs[x.id]:''}</small></button>`}).join('')}</div>`).join('');
+  el.innerHTML=`<div class="v72-scn-tabs" role="group" aria-label="Senaryo türü">${Object.keys(ARES_TOPICS).map(k=>`<button class="pill ${k===topicTab?'active':''}" type="button" aria-pressed="${k===topicTab}" onclick="v92Tab('${k}')">${ARES_TOPICS[k].icon} ${ARES_TOPICS[k].title}</button>`).join('')}</div>${t.note?`<p class="sub">${t.note}</p>`:''}${t.watch?`<button type="button" class="v92-go" onclick="v94Watch()"><span aria-hidden="true">📺</span><span><b>Dizi izlerken</b><small>${watchSum()}</small></span></button>`:''}`+t.groups.map(g=>`<h3 class="v92-h">${g.t}</h3><div class="v92-grid">${g.items.map(x=>{const o=S[x.id];return `<button type="button" class="v92-card" onclick="v92Topic('${x.id}')"><span aria-hidden="true">${o.icon}</span><b>${esc(o.title)}</b><small>${o.ep?o.ep+'. bölüm · '+o.who:o.level}${runs[x.id]?' · ✓\u00a0'+runs[x.id]:''}</small></button>`}).join('')}</div>`).join('');
   return;
  }
+ if(topicMode==='watch')return renderWatch(el,runs);
  const o=S[topicId],n=ARES_SITS(topicId,roles,abroad).length;
  const head=`<button class="pill" type="button" onclick="v92Tab()">← Konular</button><div class="v92-top"><span aria-hidden="true">${o.icon}</span><div><b>${esc(o.title)}</b><small>${o.level}${runs[topicId]?' · ✓ '+runs[topicId]+' kez yaptın':''}</small></div></div>`;
  el.innerHTML=topicMode==='chat'?head:head+`<p class="sub">${esc(o.intro)}</p><button type="button" class="v92-go v92-first" onclick="v92Learn('${topicId}')"><span aria-hidden="true">🎧</span><span><b>Adım adım öğren</b><small>Dinle, kalıpları öğren, yardımla konuş, sonra serbest konuş · ~10 dk</small></span></button><button type="button" class="v92-go" onclick="pickRole('${topicId}')"><span aria-hidden="true">🎲</span><span><b>Rastgele durum</b><small>${n} kısa durumdan biri gelir, ${key()?'canlı ve doğal sesle konuşursun':'hemen konuşmaya başlarsın'} · 3–5 dk</small></span></button>`+(key()?`<p class="sub" style="margin:16px 0 8px">Karşındaki kişi nasıl olsun?</p><div class="row" role="group" aria-label="Karşındaki kişi">${[['mix','🎲 Karışık'],['easy','🙂 Kolay'],['hard','😤 Zor']].map(x=>`<button type="button" class="pill ${window.v93Huy()===x[0]?'good':''}" aria-pressed="${window.v93Huy()===x[0]}" onclick="v93Huy('${x[0]}');v92Topic(${'\''+topicId+'\''})">${x[1]}</button>`).join('')}</div>`:'');
 }
+// v94: dizi izlerken duyulan kalıpları işaretleme · çalışılan bölümlerin kalıpları gelir, hiç yoksa 1. bölümünkiler
+const WKEY='ares_izle_v1';
+function wLoad(){let o={};try{o=JSON.parse(localStorage.getItem(WKEY)||'{}')||{}}catch(e){}o.h=o.h||{};o.own=Array.isArray(o.own)?o.own:[];return o}
+function wSave(o){try{localStorage.setItem(WKEY,JSON.stringify(o));localStorage.setItem('ares_sync_dirty_at_v1',String(Date.now()))}catch(e){}}
+function watchSum(){const o=wLoad(),n=Object.keys(o.h).filter(k=>o.h[k]>0).length;return n||o.own.length?`${n} kalıbı dizide yakaladın${o.own.length?' · '+o.own.length+' cümle kaydettin':''}`:'Öğrendiğin kalıpları Friends’te duydukça işaretle'}
+let wList=[];
+function renderWatch(el,runs){
+ const o=wLoad(),ids=ARES_TOPICS.grup.groups[0].items.map(x=>x.id),done=ids.filter(i=>runs[i]);wList=[].concat(...(done.length?done:ids.slice(0,1)).map(i=>ARES_SCENES[i].phrases));
+ el.innerHTML=`<button class="pill" type="button" onclick="v92Tab('grup')">← Bölümler</button><div class="v92-top"><span aria-hidden="true">📺</span><div><b>Dizi izlerken</b><small>${watchSum()}</small></div></div><p class="sub">Friends’ten istediğin bölümü aç. Bu kalıplardan birini duyunca <b>Duydum</b>’a bas. ${done.length?'Yeni bölüm çalıştıkça liste uzar.':'Şimdilik 1. bölümün kalıpları var, bölüm çalıştıkça liste uzar.'}</p>`+wList.map((x,i)=>`<div class="v94-w"><div><b>${esc(x.en)}</b><small>${esc(x.tr)}</small></div><button type="button" class="pill ${o.h[x.en]?'good':''}" onclick="v94Heard(${i})">${o.h[x.en]?'✓ '+o.h[x.en]+' kez':'👂 Duydum'}</button></div>`).join('')+`<h3 class="v92-h">Hoşuna giden bir cümle mi duydun?</h3><textarea class="answerbox" id="v94Own" rows="2" placeholder="Kısa bir cümle yaz…"></textarea><div class="row" style="margin-top:8px"><button type="button" class="pill primary" onclick="v94Add()">💾 Tekrarıma ekle</button></div><div class="speech-status" id="v94St" aria-live="polite"></div>`+o.own.map((x,i)=>`<div class="v94-w"><div><b>${esc(x.en)}</b><small>${esc(x.d)}</small></div><button type="button" class="pill" onclick="v94Del(${i})" aria-label="Sil">🗑️</button></div>`).join('');
+}
+window.v94Watch=()=>{stopVoice();topicTab='grup';topicMode='watch';renderRoleTopics();$('role').scrollIntoView({block:'start'})};
+window.v94Heard=i=>{const o=wLoad(),k=wList[i].en;o.h[k]=(o.h[k]||0)+1;wSave(o);renderRoleTopics()};
+window.v94Add=()=>{const t=$('v94Own').value.trim().replace(/\s+/g,' ');if(!t){$('v94St').textContent='Önce cümleyi yaz.';return}if(t.length>120){$('v94St').textContent='Biraz uzun oldu. Tek ve kısa bir cümle yaz.';return}
+ const o=wLoad(),d=dayKey();if(!o.own.some(x=>x.en===t))o.own.unshift({en:t,d});o.own=o.own.slice(0,60);wSave(o);
+ try{const s=JSON.parse(localStorage.getItem('ares_sahne_v1')||'{}')||{};s.review=(Array.isArray(s.review)?s.review:[]).filter(r=>r.better!==t);s.review.unshift({said:'',better:t,tr:'Dizide duyduğun cümle',date:d,ok:0,scene:''});s.review=s.review.slice(0,40);localStorage.setItem('ares_sahne_v1',JSON.stringify(s))}catch(e){}
+ renderRoleTopics();$('v94St').textContent='Eklendi. Yarınki tekrarında karşına çıkacak.'};
+window.v94Del=i=>{const o=wLoad(),x=o.own.splice(i,1)[0];wSave(o);try{const s=JSON.parse(localStorage.getItem('ares_sahne_v1')||'{}')||{};if(x&&Array.isArray(s.review)){s.review=s.review.filter(r=>r.better!==x.en);localStorage.setItem('ares_sahne_v1',JSON.stringify(s))}}catch(e){}renderRoleTopics()};
 window.v92Tab=k=>{stopVoice();if(k)topicTab=k;else if(topicId)topicTab=topicHome(topicId)||topicTab;topicMode='list';renderRoleTopics();$('role').scrollIntoView({block:'start'})};
 window.v92Topic=id=>{stopVoice();topicId=id;topicTab=topicHome(id)||topicTab;topicMode='topic';renderRoleTopics();$('role').scrollIntoView({block:'start'})};
 window.v92Learn=id=>{document.querySelector('#nav button[data-view="sahne"]').click();window.v74Home(id);$('sahne').scrollIntoView({block:'start'})};
@@ -2089,7 +2108,8 @@ $('emojiGrid').innerHTML=emojis.map(e=>`<button onclick="setEmoji('${e}')">${e}<
 <style id="v92-style">
 #roleControlCard:not([style*="display: none"]):not([data-mode="chat"]) ~ #roleChatCard,#roleControlCard:not([data-mode="chat"]) #roleTools{display:none}
 .v92-h{margin:18px 0 8px;font-size:16px;color:#13233A}
-.v92-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.v92-doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.v92-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.v92-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.v94-w{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EEE9DE}.v94-w b{display:block;font-size:16px}.v94-w small{color:#5B6472;font-size:13px}.v94-w .pill{flex:none}
 .v92-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;border:1px solid #E3DED2;background:#fff;text-align:left;color:#13233A;min-height:104px}
 .v92-card span{font-size:26px}.v92-card b{font-size:15px;line-height:1.3}.v92-card small,.v92-top small,.v92-go small{color:#5B6472;font-size:13px}
 .v92-top{display:flex;gap:12px;align-items:center;margin:14px 0 8px}.v92-top>span{font-size:38px}.v92-top b{display:block;font-size:20px;color:#13233A}
@@ -2104,7 +2124,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif !important}
 .pill.primary,.pill.good{background:var(--v72-teal) !important;border-color:var(--v72-teal) !important;color:#fff !important}
 .nav button.active{background:var(--v72-teal) !important}
 .v72-hidden-nav{display:none !important}
-.v72-scn-tabs{display:flex;gap:8px;margin:0 0 12px}
+.v72-scn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .v72-scn-tabs .pill.active{background:#13233A !important;color:#fff !important;border-color:#13233A !important}
 .v72-repeat{margin-top:14px;padding:14px;border-radius:14px;background:#E4F1EF}
 .v72-repeat .v72-line{margin:6px 0;font-size:17px}
@@ -2705,7 +2725,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   function pickTemper(id){
     const t=tGet(); let k=t.mode==='easy'||t.mode==='hard'?t.mode:'';
     if(!k){ const w=[['easy',35],['mid',40],['hard',25]].filter(x=>x[0]!==t.last); let n=Math.random()*w.reduce((a,x)=>a+x[1],0); k=w[0][0]; for(const x of w){ k=x[0]; if((n-=x[1])<0) break; } }
-    tSet({last:k}); return k==='easy'||CONFLICT.includes(id)?k:k+(FIRM.includes(id)?'Firm':'Info');
+    tSet({last:k}); return k==='easy'||CONFLICT.includes(id)||SCENES[id].fam===''?k:k+(SCENES[id].fam||(FIRM.includes(id)?'Firm':'Info'));
   }
   // Adım adım çalışmanın serbest adımı: programda karakter sakin kalır, serbest çalışmada huyu değişir
   function setTemper(){ if(!inProg()&&!S.temper&&(scene().mood||tGet().mode==='hard')) S.temper=pickTemper(S.sceneId); }
@@ -3203,9 +3223,9 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   window.v93Sit=function(id,sit){
     if(!hasKey()||!SCENES[id]||!('WebSocket' in window)||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) return false;
     unlockAudio(); pfQueue=[]; D=null; stopAll(); try{ lvStop(); }catch(e){}
-    const b=SCENES[id], who=sit.role.charAt(0).toUpperCase()+sit.role.slice(1), temper=pickTemper(id);
-    let voice=/\b(her|she)\b/i.test(sit.p)?VOICES[Math.floor(Math.random()*4)]:VOICES[Math.floor(Math.random()*8)];
-    S={sceneId:id,sit,temper,sitScene:Object.assign({},b,{who,voice,role:'a '+sit.role+' (place: '+sit.place+')',mood:''}),
+    const b=SCENES[id], who=sit.who||sit.role.charAt(0).toUpperCase()+sit.role.slice(1), temper=pickTemper(id);
+    let voice=sit.voice?sit.voice:/\b(her|she)\b/i.test(sit.p)?VOICES[Math.floor(Math.random()*4)]:VOICES[Math.floor(Math.random()*8)];
+    S={sceneId:id,sit,temper,sitScene:Object.assign({},b,{who,voice,role:(sit.roleAi||'a '+sit.role)+' (place: '+sit.place+')',mood:''}),
       sitPlan:{title:'Rastgele durum',goal:sit.p,situation:'This is described from the LEARNER\'s side ("you" and "your" mean Erhan, not you): "'+sit.p+'" You play the other person ('+sit.role+'). Do not mention or solve his problem before he does, unless your first words already do. Your first words are: "'+sit.starter+'"',phrases:[]},
       step:'',i:0,t0:Date.now(),warm:[],wi:0,fails:[],turns:0,usedHint:0,usedTr:0,ai:false,live:false,aiMsgs:[],aiTurn:null,aiCount:0,first:'free'};
     HOME_ID=id; go('free'); return true;

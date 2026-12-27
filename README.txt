@@ -1,3 +1,7 @@
+ARES ENGLISH v94 — ARKADAŞ GRUBU (2026-12-27)
+- Senaryolar'a üçüncü başlık: özgün karakterlerle (Ben, Nora, Priya, Sam) 10 bölüm, 50 günlük kalıp, 30 kısa durum (assets/grup.js).
+- "Dizi izlerken": duyulan kalıbı işaretleme, duyulan cümleyi tekrar listesine ekleme. Durum: ares_izle_v1 (eşitlenir).
+
 ARES ENGLISH v93 — CANLI RASTGELE DURUM VE KARAKTERLER (2026-12-27)
 - Rastgele durum artık Canlı Sohbet ile aynı gerçek zamanlı sesi kullanır (Gemini Live). Anahtar yoksa eski yazılı ekran açılır. Diğer okumalar da doğal sese geçti.
 - Karşıdaki kişinin huyu değişir: anlayışlı, bahaneci/aceleci, inatçı/yanlış anlayan. Karışık, Kolay, Zor seçimi: ares_huy_v1. 60 günlük program etkilenmez.
