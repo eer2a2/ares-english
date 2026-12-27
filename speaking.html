@@ -85,10 +85,10 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v92</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v93</div>
 </main></div>
 <script src="./assets/sahneler.js?v=80"></script>
-<script src="./assets/hayat.js?v=92"></script>
+<script src="./assets/hayat.js?v=93"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
 let state={turns:0,minutes:0,mistakes:[],partner:'silhouette',emoji:'🙂',photo:'',mode:'guided',role:null,abroad:null,roleChat:[],abroadChat:[],dailyStats:{},scenarioStats:{role:{},abroad:{}},lastReports:{},lastEvalSignature:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -459,6 +459,8 @@ function cleanSpeechText(t){return String(t??'').replace(/^Ares:\s*/i,'').replac
 window.speak=t=>{
  stopVoice();
  const text=cleanSpeechText(t); if(!text)return false;
+ // v93: doğal ses; gelmezse say() kendisi cihaz sesine döner
+ if(window.__aresSay&&key()){const who=String((state.role&&$('role').classList.contains('active')&&state.role.role)||'');window.__aresSay(text,'ai',/^(Theresa|Tu[gğ]ba|Yuna|Clara|Sienna|Danielli|Larrisa|Gabrieli|Bianca)/i.test(who)?'Leda':'Puck');return true}
  try{
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return false;
   window.speechSynthesis.cancel();
@@ -531,13 +533,13 @@ function renderRoleTopics(){
  }
  const o=S[topicId],n=ARES_SITS(topicId,roles,abroad).length;
  const head=`<button class="pill" type="button" onclick="v92Tab()">← Konular</button><div class="v92-top"><span aria-hidden="true">${o.icon}</span><div><b>${esc(o.title)}</b><small>${o.level}${runs[topicId]?' · ✓ '+runs[topicId]+' kez yaptın':''}</small></div></div>`;
- el.innerHTML=topicMode==='chat'?head:head+`<p class="sub">${esc(o.intro)}</p><button type="button" class="v92-go v92-first" onclick="v92Learn('${topicId}')"><span aria-hidden="true">🎧</span><span><b>Adım adım öğren</b><small>Dinle, kalıpları öğren, yardımla konuş, sonra serbest konuş · ~10 dk</small></span></button><button type="button" class="v92-go" onclick="pickRole('${topicId}')"><span aria-hidden="true">🎲</span><span><b>Rastgele durum</b><small>${n} kısa durumdan biri gelir, hemen konuşmaya başlarsın · 3–5 dk</small></span></button>`;
+ el.innerHTML=topicMode==='chat'?head:head+`<p class="sub">${esc(o.intro)}</p><button type="button" class="v92-go v92-first" onclick="v92Learn('${topicId}')"><span aria-hidden="true">🎧</span><span><b>Adım adım öğren</b><small>Dinle, kalıpları öğren, yardımla konuş, sonra serbest konuş · ~10 dk</small></span></button><button type="button" class="v92-go" onclick="pickRole('${topicId}')"><span aria-hidden="true">🎲</span><span><b>Rastgele durum</b><small>${n} kısa durumdan biri gelir, ${key()?'canlı ve doğal sesle konuşursun':'hemen konuşmaya başlarsın'} · 3–5 dk</small></span></button>`+(key()?`<p class="sub" style="margin:16px 0 8px">Karşındaki kişi nasıl olsun?</p><div class="row" role="group" aria-label="Karşındaki kişi">${[['mix','🎲 Karışık'],['easy','🙂 Kolay'],['hard','😤 Zor']].map(x=>`<button type="button" class="pill ${window.v93Huy()===x[0]?'good':''}" aria-pressed="${window.v93Huy()===x[0]}" onclick="v93Huy('${x[0]}');v92Topic(${'\''+topicId+'\''})">${x[1]}</button>`).join('')}</div>`:'');
 }
 window.v92Tab=k=>{stopVoice();if(k)topicTab=k;else if(topicId)topicTab=topicHome(topicId)||topicTab;topicMode='list';renderRoleTopics();$('role').scrollIntoView({block:'start'})};
 window.v92Topic=id=>{stopVoice();topicId=id;topicTab=topicHome(id)||topicTab;topicMode='topic';renderRoleTopics();$('role').scrollIntoView({block:'start'})};
 window.v92Learn=id=>{document.querySelector('#nav button[data-view="sahne"]').click();window.v74Home(id);$('sahne').scrollIntoView({block:'start'})};
 window.v92Open=(tab,id)=>{document.querySelector('#nav button[data-view="role"]').click();if(id)v92Topic(id);else v92Tab(tab||topicTab)};
-window.pickRole=id=>{stopVoice();const pool=ARES_SITS(id,roles,abroad);if(!pool.length)return;topicId=id;topicMode='chat';state.role=smartPick('role',pool,state.role);markScenarioSeen('role',state.role);state.roleChat=[];$('roleFeedback').style.display='none';hideSampleDialogue('role');if($('roleRepeat'))$('roleRepeat').hidden=true;save();renderScenario('role');renderRoleTopics()}
+window.pickRole=id=>{stopVoice();const pool=ARES_SITS(id,roles,abroad);if(!pool.length)return;topicId=id;state.role=smartPick('role',pool,state.role);markScenarioSeen('role',state.role);state.roleChat=[];save();if(key()&&window.v93Sit){document.querySelector('#nav button[data-view="sahne"]').click();if(window.v93Sit(id,state.role)){topicMode='topic';return}document.querySelector('#nav button[data-view="role"]').click()}topicMode='chat';topicId=id;$('roleFeedback').style.display='none';hideSampleDialogue('role');if($('roleRepeat'))$('roleRepeat').hidden=true;renderScenario('role');renderRoleTopics()}
 window.newRole=()=>pickRole(topicId)
 window.resetRole=()=>{stopVoice();state.roleChat=[];save();renderScenario('role')}
 
@@ -2683,7 +2685,32 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   const P=window.ARES_PROGRAM||null;
   const pInfo=()=>P?P.info(load()):null;
   const inProg=()=>!!(S&&S.prog);
-  const variant=()=>S&&S.prog&&S.prog.plan.situation?S.prog.plan:null;
+  const variant=()=>S&&S.sit?S.sitPlan:S&&S.prog&&S.prog.plan.situation?S.prog.plan:null;
+  // v93: karşıdaki kişinin huyu. Karışık: %35 anlayışlı, %40 bahaneci/aceleci, %25 inatçı; arka arkaya aynısı gelmez.
+  // Tartışma çıkabilecek konularda inatçı, bilgi alınan konularda (yol sorma, eczane…) yanlış anlayan biri gelir.
+  const CONFLICT=['neighbour','flat','repair','hotel','restaurant','cafe','shopping','supermarket','airport','train'];
+  const FIRM=['sorry','sayno','plans','misunderstanding','interview','passport'];  // karşıdaki haklı ya da ısrarcı taraf
+  const TEMPER={
+    easy:{tr:'🙂 anlayışlı',ai:'You are a reasonable person today. Still react like a real person: be a little surprised first and ask ONE question about it. Agree or help only after his answer. Do not apologise in your very first reply.'},
+    mid:{tr:'🤔 bahaneci',ai:'Today you make excuses. In your first two replies do NOT apologise and do NOT agree: play it down, blame something else or find a small difficulty. Agree only after he has explained why it matters and suggested something fair.'},
+    hard:{tr:'😤 inatçı',ai:'Today you are stubborn and a little impatient. For at least your first four replies do NOT apologise and do NOT agree: deny it, disagree, blame others or say it is not your problem, with a different reason each time. Sound annoyed, but never insult, threaten or swear. If he stays calm, gives a clear reason and offers a fair solution, give in only PARTLY, unwillingly. If he just gives up, do not suddenly become nice.'},
+    midFirm:{tr:'🧐 kolay ikna olmayan',ai:'Today you are not convinced easily. Do not accept his first answer: ask why, or ask for one more detail or one more try. Accept after he explains himself clearly.'},
+    hardFirm:{tr:'😤 zor ikna olan',ai:'Today you are hard to convince and a little impatient. For at least your first four replies do NOT accept what he says: doubt it, insist or push back, with a different reason each time. Sound serious, but never insult, threaten or swear. Accept only if he stays calm and gives a clear reason or a fair solution.'},
+    midInfo:{tr:'⏱️ aceleci',ai:'Today you are busy and in a hurry. Give short, incomplete answers, so he has to ask again for the missing detail. You are not rude.'},
+    hardInfo:{tr:'🙉 yanlış anlayan',ai:'Today you do not listen carefully. Misunderstand him twice in a believable way, so he has to correct you and say it differently. Then help him properly.'}};
+  const TKEY='ares_huy_v1';
+  const tGet=()=>{ try{ return JSON.parse(localStorage.getItem(TKEY)||'{}')||{}; }catch(e){ return {}; } };
+  const tSet=o=>{ try{ localStorage.setItem(TKEY,JSON.stringify(Object.assign(tGet(),o))); }catch(e){} };
+  window.v93Huy=v=>{ if(v) tSet({mode:v}); return tGet().mode||'mix'; };
+  function pickTemper(id){
+    const t=tGet(); let k=t.mode==='easy'||t.mode==='hard'?t.mode:'';
+    if(!k){ const w=[['easy',35],['mid',40],['hard',25]].filter(x=>x[0]!==t.last); let n=Math.random()*w.reduce((a,x)=>a+x[1],0); k=w[0][0]; for(const x of w){ k=x[0]; if((n-=x[1])<0) break; } }
+    tSet({last:k}); return k==='easy'||CONFLICT.includes(id)?k:k+(FIRM.includes(id)?'Firm':'Info');
+  }
+  // Adım adım çalışmanın serbest adımı: programda karakter sakin kalır, serbest çalışmada huyu değişir
+  function setTemper(){ if(!inProg()&&!S.temper&&(scene().mood||tGet().mode==='hard')) S.temper=pickTemper(S.sceneId); }
+  const temperAi=()=>S&&S.temper?'\nYour character TODAY (most important, stay consistent): '+TEMPER[S.temper].ai:'';
+  const VOICES=['Kore','Aoede','Leda','Zephyr','Puck','Charon','Orus','Fenrir'];
   const sTitle=()=>{ const v=variant(); return v?v.title+' · '+scene().title:scene().title; };
   function pSave(fn){ const st=load(); st.prog=P.norm(st.prog); fn(st.prog); store(st); }
   const elapsed=()=>Math.min(60,(S.baseMin||0)+(Date.now()-S.t0)/60000);
@@ -2768,7 +2795,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   function b64bytes(b){ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
   function bytesB64(u8){ let s=''; const CH=0x8000; for(let i=0;i<u8.length;i+=CH) s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH)); return btoa(s); }
   const MALE=['Puck','Charon','Orus','Fenrir'];
-  function staffVoice(){ const sc=S&&SCENES[S.sceneId]||SCENES[HOME_ID]||{}; return sc.voice||'Kore'; }
+  function staffVoice(){ const sc=S&&scene()||SCENES[HOME_ID]||{}; return sc.voice||'Kore'; }
   function youVoice(){ return staffVoice()==='Orus'?'Puck':'Orus'; }
   const ckey=(v,t)=>'https://ares-tts.invalid/'+v+'/'+encodeURIComponent(t);
   async function ttsBytes(text,voice){
@@ -2841,12 +2868,12 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     });
   }
   // who: 'ai' = karşı taraf, 'me' = öğrencinin söyleyeceği cümle
-  async function say(text,who){
+  async function say(text,who,vo){
     const tok=++playToken;
     try{ speechSynthesis.cancel(); }catch(e){} stopAudio();
     try{ micStop(); window.stopVoice&&window.stopVoice(); }catch(e){}
     text=String(text||'').replace(/…/g,'').trim(); if(!text) return;
-    const voice=who==='ai'?staffVoice():youVoice();
+    const voice=vo||(who==='ai'?staffVoice():youVoice());
     if(hasKey()&&Date.now()>=ttsOffUntil){
       const u=await Promise.race([ttsBytes(text,voice),new Promise(r=>setTimeout(()=>r('slow'),10000))]);
       if(tok!==playToken) return;
@@ -2855,6 +2882,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     if(tok!==playToken) return;
     await browserSay(text,who==='me'?.95:1,tok);
   }
+  window.__aresSay=(t,who,vo)=>{ unlockAudio(); listToken++; say(t,who,vo); };
   window.v74Say=(t,who)=>{ unlockAudio(); listToken++; say(t,who||'me'); };
   // Arka planda önceden indir (yalnızca karşı tarafın replikleri; kota dostu)
   let pfQueue=[], pfBusy=false;
@@ -3010,9 +3038,10 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
 
   // ---------- durum
   let S=null;
-  const scene=()=>SCENES[(S&&S.sceneId)||HOME_ID||SCENE_ORDER[0]];
+  const scene=()=>S&&S.sit?S.sitScene:SCENES[(S&&S.sceneId)||HOME_ID||SCENE_ORDER[0]];
   const cur=()=>{ if(!S) return null; if(S.step==='guided') return scene().guided[S.i]; if(S.step==='free'&&!S.ai) return scene().free[S.i]; if(S.step==='free'&&S.ai) return S.aiTurn||null; return null; };
   function stepBar(){
+    if(S.sit) return '';
     if(inProg()){
       const full=S.prog.mode==='full';
       const st=full?[['warm','Tekrar'],['learn','Öğren'],['free','Konuş'],['free2','2. tur'],['end','Rapor']]:[['warm','Tekrar'],['free','Konuş'],['end','Rapor']];
@@ -3170,6 +3199,18 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     saveNext();
   }
   window.v74Home=renderHome;
+  // v93: Senaryolar › Rastgele durum. Canlı sohbetle aynı gerçek zamanlı ses; anahtar yoksa false döner, eski ekran açılır.
+  window.v93Sit=function(id,sit){
+    if(!hasKey()||!SCENES[id]||!('WebSocket' in window)||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) return false;
+    unlockAudio(); pfQueue=[]; D=null; stopAll(); try{ lvStop(); }catch(e){}
+    const b=SCENES[id], who=sit.role.charAt(0).toUpperCase()+sit.role.slice(1), temper=pickTemper(id);
+    let voice=/\b(her|she)\b/i.test(sit.p)?VOICES[Math.floor(Math.random()*4)]:VOICES[Math.floor(Math.random()*8)];
+    S={sceneId:id,sit,temper,sitScene:Object.assign({},b,{who,voice,role:'a '+sit.role+' (place: '+sit.place+')',mood:''}),
+      sitPlan:{title:'Rastgele durum',goal:sit.p,situation:'This is described from the LEARNER\'s side ("you" and "your" mean Erhan, not you): "'+sit.p+'" You play the other person ('+sit.role+'). Do not mention or solve his problem before he does, unless your first words already do. Your first words are: "'+sit.starter+'"',phrases:[]},
+      step:'',i:0,t0:Date.now(),warm:[],wi:0,fails:[],turns:0,usedHint:0,usedTr:0,ai:false,live:false,aiMsgs:[],aiTurn:null,aiCount:0,first:'free'};
+    HOME_ID=id; go('free'); return true;
+  };
+  window.v93Again=function(){ if(S&&S.sit) window.v93Sit(S.sceneId,S.sit); };
   window.v74Start=function(first,id){
     unlockAudio(); pfQueue=[];
     S={sceneId:id&&SCENES[id]?id:(HOME_ID||todayScene()),step:'',i:0,t0:Date.now(),warm:dueReview(),wi:0,fails:[],turns:0,usedHint:0,usedTr:0,ai:false,live:false,aiMsgs:[],aiTurn:null,aiCount:0,first};
@@ -3290,7 +3331,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   // ---------- 3 ve 4 (çevrimdışı): sıra sıra konuşma
   function transcript(){ return (S.log||[]).map(x=>`<div class="v74-bubble ${x.me?'me':'ai'}">${x.me?'':`<b>${esc(scene().who)}:</b> `}${esc(x.t)}${x.tr?`<div class="sub">${esc(x.tr)}</div>`:''}</div>`).join(''); }
   function turnUI(turn,free){
-    const label=S.step==='guided'?`3 · YARDIMLI KONUŞ · ${S.i+1} / ${scene().guided.length}`:`${inProg()?(S.pass===2?'İKİNCİ TUR':'ARES’LE KONUŞ'):'4 · SERBEST KONUŞ'}${S.ai?'':' · '+(S.i+1)+' / '+scene().free.length}`;
+    const label=S.step==='guided'?`3 · YARDIMLI KONUŞ · ${S.i+1} / ${scene().guided.length}`:`${inProg()?(S.pass===2?'İKİNCİ TUR':'ARES’LE KONUŞ'):S.sit?'RASTGELE DURUM':'4 · SERBEST KONUŞ'}${S.ai?'':' · '+(S.i+1)+' / '+scene().free.length}`;
     const hintBtn=turn.target?`<button class="pill" type="button" id="v74HintBtn" onclick="v74Hint()">💡 İpucu</button>`:`<button class="pill" type="button" id="v74HintBtn" onclick="v74AiHint()">💡 Ne diyebilirim?</button>`;
     return `<div class="card"><div class="tiny">${label}</div>
       ${free?'<p class="sub" style="margin:6px 0 0">Bu kez ipuçları kapalı. Takılırsan yine açabilirsin.'+(variant()&&!S.ai?' Bugünün yeni durumu için API anahtarı gerekiyor; şimdilik sahnenin kendisini konuşuyoruz.':'')+'</p>':''}
@@ -3469,11 +3510,11 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   function lvSystem(){
     const sc=scene(), v=variant(), mem=window.__aresMemory(5,true);
     return `You are ${sc.role}. This is a live spoken role-play with Erhan, a Turkish adult learning English (about A2 level). Stay in your role the whole time; never say that this is practice and never mention AI.
-Speak slowly and clearly, with simple everyday words and a warm, natural tone. Keep every turn SHORT: one or two short sentences, then let him answer.
+Speak slowly and clearly, with simple everyday words and ${S.temper&&S.temper!=='easy'?'a realistic, natural tone that fits your character':'a warm, natural tone'}. Keep every turn SHORT: one or two short sentences, then let him answer.
 ${v?`TODAY'S SITUATION (this replaces your normal routine): ${v.situation}`:`The situation: ${sc.flow}.
-At a natural moment, add this small complication: ${S.twist}.${sc.mood?'\nYour attitude (keep it realistic): '+sc.mood:''}`}${S.pass===2?'\nHe has just done this conversation once. Do the SAME situation again with nearly the same questions, a little more briefly, so he can say it better this time.':''}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
+At a natural moment, add this small complication: ${S.twist}.${sc.mood?'\nYour attitude (keep it realistic): '+sc.mood:''}`}${S.pass===2?'\nHe has just done this conversation once. Do the SAME situation again with nearly the same questions, a little more briefly, so he can say it better this time.':''}${temperAi()}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
 Never correct his English and never explain grammar. If you don't understand him, politely ask him to say it again. If he is silent or stuck, ask a simple yes/no question. If he speaks Turkish, answer in simple English as if you did not understand Turkish.
-When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.prog.mode==='full'?'8–10':'6–8'} of his turns), say a short, natural goodbye.`;
+When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11':S.pass===2?'5–6':inProg()&&S.prog.mode==='full'?'8–10':'6–8'} of his turns), say a short, natural goodbye.`;
   }
   function lvConnect(){
     const model=LIVE_MODELS[LV.idx]; LV.setup=false;
@@ -3501,7 +3542,7 @@ When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.pro
       else{ lvStop(); lvStatus('Bağlantı kapandı. Düzeltmeleri görebilirsin.',''); const b=$('v75End'); if(b){ b.textContent='✓ Düzeltmeleri gör →'; } }
     };
   }
-  const lvMax=()=>inProg()?(S.prog.mode==='short'?7:S.pass===2?5:10):7;
+  const lvMax=()=>/^hard/.test(S.temper||'')?9:inProg()?(S.prog.mode==='short'?7:S.pass===2?5:10):7;
   async function lvReady(){
     try{
       LV.mic=await openMic(pcm=>{ if(LV.setup) lvSend({realtimeInput:{audio:{data:bytesB64(new Uint8Array(pcm.buffer)),mimeType:'audio/pcm;rate=16000'}}}); },
@@ -3509,7 +3550,7 @@ When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.pro
     }catch(e){ lvStop(); lvStatus(micError(e),'err'); return; }
     LV.t0=Date.now(); LV.timer=setInterval(()=>{ if(Date.now()-LV.t0>lvMax()*60*1000){ lvDone(); window.v75LiveEnd(); } },2000);
     lvStatus(scene().who+' başlıyor…','on');
-    lvSend({realtimeInput:{text:'(Start the role-play now: greet the customer in one short, natural sentence and ask your first question.)'}});
+    lvSend({realtimeInput:{text:S.sit?'(Start the role-play now. Say exactly this, in character: "'+S.sit.starter+'")':'(Start the role-play now: greet the other person in one short, natural sentence and ask your first question.)'}});
   }
   function lvFail(why){
     lvStop();
@@ -3526,15 +3567,15 @@ When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.pro
   }
   window.v75LiveEnd=function(){ lvStop(); go('end'); };
   async function startLive(){
-    const sc=scene();
+    setTemper(); const sc=scene();
     S.ai=true; S.live=true; S.aiMsgs=[]; S.log=[]; S.aiTurn={ai:''}; S.twist=sc.twists[Math.floor(Math.random()*sc.twists.length)];
     endSession(); SES.useRec=true;  // ses tanıma oturumu kapanır; bundan sonra mikrofon kayıtla çalışır
     Object.assign(LV,{ws:null,mic:null,playAt:0,srcs:[],setup:false,idx:0,cur:{user:null,ai:null},userTurns:0,closing:false,done:false});
     const C=window.AudioContext||window.webkitAudioContext;
     try{ LV.ctx=new C({sampleRate:24000}); }catch(e){ LV.ctx=new C(); }
     try{ await LV.ctx.resume(); }catch(e){}
-    body(`<div class="card"><div class="tiny">${inProg()?(S.pass===2?'İKİNCİ TUR':'ARES’LE KONUŞ')+' · CANLI':'4 · SERBEST KONUŞ · CANLI'}</div>
-      <div class="v74-task">${sc.icon} <b>${esc(sTitle())}</b>: ${variant()?esc(variant().goal)+' ':''}${esc(sc.who)} seninle sesli konuşacak. Telefonla konuşur gibi cevap ver, istersen sözünü kesebilirsin.${inProg()?'':' Bir sürpriz de olabilir!'}</div>
+    body(`<div class="card"><div class="tiny">${inProg()?(S.pass===2?'İKİNCİ TUR':'ARES’LE KONUŞ')+' · CANLI':S.sit?'RASTGELE DURUM · CANLI':'4 · SERBEST KONUŞ · CANLI'}</div>
+      <div class="v74-task">${S.sit?`<b style="display:block;font-size:19px;margin-bottom:6px">${esc(S.sit.p)}</b>`:`${sc.icon} <b>${esc(sTitle())}</b>: ${variant()?esc(variant().goal)+' ':''}`}${esc(sc.who)} seninle sesli konuşacak. Telefonla konuşur gibi cevap ver, istersen sözünü kesebilirsin.${inProg()?'':S.temper?' Nasıl biri çıkacağı sürpriz.':' Bir sürpriz de olabilir!'}</div>
       <div class="v75-st" id="v75St"><span class="v75-dot"></span><span id="v75StT">Bağlanıyor…</span></div>
       <div class="v75-level" aria-hidden="true"><i id="v75Lv"></i></div>
       <div class="v75-log" id="v75Log" aria-live="polite"></div>
@@ -3553,7 +3594,7 @@ When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.pro
   }
   // Yazılı yedek mod (canlı bağlantı kurulamazsa)
   function startFreeText(){
-    const sc=scene();
+    setTemper(); const sc=scene();
     S.ai=true; S.live=false; S.aiMsgs=[]; S.log=[]; S.aiCount=0;
     if(!S.twist) S.twist=sc.twists[Math.floor(Math.random()*sc.twists.length)];
     if(variant()) return startVariantText();
@@ -3574,7 +3615,7 @@ When the situation is finished (after about ${S.pass===2?'5–6':inProg()&&S.pro
     const sc=scene(), v=variant(), mem=window.__aresMemory(5,true);
     const system=`You are ${sc.role}. The other person is a Turkish beginner (A1–A2) practising spoken English in a role-play.
 Rules: reply in 1–2 SHORT, simple sentences (max 18 words). Speak naturally. Never correct their English and never explain grammar.
-${v?`Today's situation: ${v.situation}`:`The situation: ${sc.flow}. At a natural moment, add this small complication: ${S.twist}.${sc.mood?' Your attitude: '+sc.mood:''}`}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
+${v?`Today's situation: ${v.situation}`:`The situation: ${sc.flow}. At a natural moment, add this small complication: ${S.twist}.${sc.mood?' Your attitude: '+sc.mood:''}`}${temperAi()}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
 If they seem lost, ask a simpler yes/no question.
 When the situation is finished and you have said goodbye (or after their 7th reply), end your message with the token [END].`;
     return quickText(system,S.aiMsgs.map(m=>({role:m.role,parts:[{text:m.text}]})),120);
@@ -3594,7 +3635,7 @@ When the situation is finished and you have said goodbye (or after their 7th rep
       res.innerHTML=`<p>Bağlantı kurulamadı (${esc(e.message)}).</p><div class="v74-actions"><button class="pill" type="button" onclick="v74Check()">Tekrar dene</button><button class="pill" type="button" onclick="v74Offline()">İnternetsiz devam et</button></div>`;
     }
   }
-  window.v74Offline=function(){ S.ai=false; S.live=false; S.i=0; S.log=[]; renderTurn(); };
+  window.v74Offline=function(){ S.sit=null; S.temper=''; S.ai=false; S.live=false; S.i=0; S.log=[]; renderTurn(); };
   window.v74AiHint=async function(){
     const box=$('v74HintBox'); S.usedHint++; box.innerHTML='<p class="sub">Düşünüyorum…</p>';
     try{
@@ -3644,7 +3685,7 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
     // kaydet
     saveFixes(fixes);
     const st=load(), t=today();
-    st.runs[S.sceneId]=(st.runs[S.sceneId]||0)+1; st.last=t; st.lastBy=st.lastBy||{}; st.lastBy[S.sceneId]=t;
+    st.last=t; st.lastBy=st.lastBy||{}; if(!S.sit){ st.runs[S.sceneId]=(st.runs[S.sceneId]||0)+1; st.lastBy[S.sceneId]=t; }
     st.history.unshift({date:t,scene:S.sceneId,minutes,turns:S.turns,hints:S.usedHint,tr:S.usedTr,ai:!!S.ai}); st.history=st.history.slice(0,60);
     if(inProg()){ st.prog=P.norm(load().prog); if(!P.info(st).doneToday&&st.prog.days.length===S.prog.n-1) st.prog.days.push({n:S.prog.n,d:t,s:S.sceneId,m:S.prog.mode,min:minutes,turns:S.turns}); delete st.prog.cur; }
     store(st); saveNext();
@@ -3661,7 +3702,7 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
     }catch(e){}
 
     S.fixes=fixes;
-    body(`<div class="card"><div class="tiny">SONUÇ</div><div class="v74-big">🎉 ${inProg()?'Gün '+S.prog.n+' tamam!':'Sahne tamamlandı'}</div>
+    body(`<div class="card"><div class="tiny">SONUÇ</div><div class="v74-big">🎉 ${inProg()?'Gün '+S.prog.n+' tamam!':S.sit?'Konuşma bitti':'Sahne tamamlandı'}</div>${S.temper&&S.turns?`<p class="sub">Karşındaki bugün: <b>${TEMPER[S.temper].tr}</b> biriydi.</p>`:''}
       ${inProg()?`<div class="v78-bar"><i style="width:${pInfo().pct}%"></i></div><p class="sub">60 günün ${pInfo().done}. günü${pInfo().streak>1?' · 🔥 '+pInfo().streak+' gün üst üste':''}</p>`:''}
       <p class="sub">Bugün yaklaşık <b>${minutes} dakika</b> İngilizce konuştun · ${S.turns} cevap${S.usedHint?` · ${S.usedHint} ipucu`:''}${S.usedTr?` · ${S.usedTr} kez Türkçe yardım`:''}</p>
       ${inProg()&&S.words1!=null&&S.prog.mode==='full'?`<div class="v74-task">İlk turda <b>${S.words1}</b>, ikinci turda <b>${words2}</b> kelime konuştun.</div>`:''}
@@ -3669,7 +3710,7 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
       <h3 style="margin:16px 0 4px">${fixes.length?'Bu cümleleri doğal haliyle bir kez söyle':'Düzeltmeler'}</h3>
       ${fixes.length?fixHtml(fixes):`<p class="${failed?'sub':'v74-good'}">${noFix(failed)}</p>`}
       ${fixes.length?'<p class="sub">Bir sonraki çalışmaya bu cümlelerle ısınarak başlayacağız. Tekrar listende de görünecekler.</p>':''}
-      <div class="v74-actions"><button class="pill primary" type="button" onclick="v74Home()">Bitti</button>${inProg()?'':`<button class="pill" type="button" onclick="v74Start('guided','${S.sceneId}')">🔁 Sahneyi tekrar et</button>`}</div></div>`);
+      <div class="v74-actions">${S.sit?`<button class="pill primary" type="button" onclick="pickRole('${S.sceneId}')">🎲 Başka durum</button><button class="pill" type="button" onclick="v93Again()">🔁 Aynı durum</button><button class="pill" type="button" onclick="v92Open('','${S.sceneId}')">← Konular</button>`:`<button class="pill primary" type="button" onclick="v74Home()">Bitti</button>`}${inProg()||S.sit?'':`<button class="pill" type="button" onclick="v74Start('guided','${S.sceneId}')">🔁 Sahneyi tekrar et</button>`}</div></div>`);
     try{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&navigator.vibrate) navigator.vibrate(30); }catch(e){}
     top();
   }
