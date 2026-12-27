@@ -89,7 +89,7 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v90</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v91</div>
 </main></div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
@@ -2731,7 +2731,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
   const numWords=n=>{ n=+n; return n<20?NUM[n]:TENS[Math.floor(n/10)]+(n%10?' '+NUM[n%10]:''); };
   // Kesme işaretleri yok sayılır, rakamlar yazıya çevrilir ("43" = "forty three")
-  function words(s){ return String(s||'').toLowerCase().replace(/t[üu]rk[iıi̇]+ye/g,'turkey').replace(/[’'`]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\b\d{1,2}\b/g,m=>numWords(m)).split(/\s+/).filter(Boolean); }
+  function words(s){ return String(s||'').toLowerCase().replace(/t[üu]rk[iıi̇]+ye/g,'turkey').replace(/[’'`]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\b(my name is|i am|im|this is) +(air ?han|er ?han|ear ?han|air hand|aaron|aron|erin|arhan|orhan|earhart|erhart|ehan|urban)\b/g,'$1 erhan').replace(/\b\d{1,2}\b/g,m=>numWords(m)).split(/\s+/).filter(Boolean); }
   function norm(s){ return words(s).join(' '); }
   function overlap(target,said){ const t=words(target), s=new Set(words(said)); if(!t.length) return 0; return Math.round(t.filter(w=>s.has(w)).length/t.length*100); }
   function grade(turn,said){
@@ -2874,10 +2874,39 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     if(b){ if(!b.dataset.label) b.dataset.label=b.textContent; b.classList.toggle('mic-live',!!live); b.textContent=live?'⏹ Bitir':b.dataset.label; }
     if(st&&msg!=null) st.textContent=msg;
   }
+  // İkinci kulak (v91): bilgisayarda ses tanıma çalışırken cümle ayrıca kaydedilir. Cevap tutmazsa kayıt Gemini'ye
+  // yazdırılır, daha iyi eşleşen metin kullanılır. Telefonda iki mikrofon aynı anda açılamadığı için orada
+  // yanlış duyulan ilk cevaptan sonra mikrofon doğrudan kayıtla çalışır (SES.useRec).
+  const AUX={tok:0,mic:null,chunks:[],outId:'',lang:'',last:null};
+  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+  function auxStart(outId,lang){
+    auxStop(); AUX.last=null; if(isMobile||!hasKey()||!navigator.mediaDevices) return;
+    const tok=++AUX.tok; AUX.chunks=[]; AUX.outId=outId; AUX.lang=lang;
+    openMic(p=>{ if(AUX.tok===tok&&AUX.chunks.length<80) AUX.chunks.push(p); }).then(m=>{ if(AUX.tok!==tok) m.stop(); else AUX.mic=m; }).catch(()=>{});
+  }
+  function auxStop(){
+    AUX.tok++; if(AUX.mic){ try{ AUX.mic.stop(); }catch(e){} AUX.mic=null; }
+    if(AUX.outId&&AUX.chunks.length>2){ const o=$(AUX.outId); AUX.last={outId:AUX.outId,lang:AUX.lang,chunks:AUX.chunks,text:o?(o.value||'').trim():'',used:false}; }
+    AUX.outId=''; AUX.chunks=[];
+  }
+  const STT=lang=>'You are a speech-to-text engine. Transcribe exactly what the speaker says'+(lang==='tr-TR'?' (Turkish)':' (English, possibly with mistakes; do NOT correct anything). The speaker is Turkish; names such as Erhan, Emma, Ares, Türkiye or Ankara may occur')+'. If there is no speech, return a single dash. Return only the transcript, no quotes.';
+  // true dönerse kontrol ikinci dinlemeden sonra kendiliğinden yeniden çalışır
+  function secondEar(outId,score,rerun,box){
+    const a=AUX.last, el=$(outId); if(!a||a.used||a.outId!==outId||!el||(el.value||'').trim()!==a.text||!hasKey()) return false;
+    a.used=true; if(box) box.innerHTML='<p class="sub">Emin olmak için kaydını bir daha dinliyorum…</p>';
+    quickText(STT(a.lang),[{inlineData:{mimeType:'audio/wav',data:bytesB64(wavFromPcm(a.chunks))}},{text:'Transcribe this audio.'}],120)
+      .then(t=>t.split('\n')[0].replace(/^["“]|["”]$/g,'').trim(),()=>'')
+      .then(t=>{ if($(outId)!==el) return; if(t&&t!=='-'&&score(t)>score(a.text)) el.value=t; rerun(); });
+    return true;
+  }
+  // Duyulan şey beklenen cevaba hiç benzemiyorsa bu öğrencinin değil, ses tanımanın hatasıdır
+  const misheard=(pct,said)=>pct<20&&words(said).length<=2;
+  function useBetterEar(){ if(isMobile&&hasKey()&&!SES.useRec){ endSession(); SES.useRec=true; } }
   function tClear(){ SES.timers.forEach(clearTimeout); SES.timers=[]; }
   // Hedefi bırak; check=true ise söyleneni kontrol et
   function release(check,msg){
     const t=SES.t; if(!t) return;
+    auxStop();
     tClear(); SES.base=SES.len; SES.prefix=SES.full;
     const out=$(t.outId), text=out?(out.value||'').trim():'';
     tUI(false, text?'':(msg||'Seni duyamadım. Tekrar dokunup konuş.'));
@@ -2950,6 +2979,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     if(!SES.rec){ SES.rec=makeRec(lang); SES.lang=lang; if(!SES.rec){ alert('Bu tarayıcı ses tanımayı desteklemiyor. Cümleyi yazabilirsin.'); return; } }
     const out=$(outId); if(out) out.value='';
     SES.t={outId,btnId,stId,heard:false};
+    auxStart(outId,lang);
     SES.base=SES.len; SES.prefix=SES.full;
     tUI(true,'Dinliyorum… konuşman bitince kendiliğinden durur.');
     if(!SES.running){
@@ -3063,6 +3093,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     const good=h=>{ if(!D.tried) D.ok++; D.tried=9; r.innerHTML='<p class="v74-good">✓ Doğru!</p>'+(h||'')+next; };
     if(D.tried===9) return;
     if(LS.right(q,said)) return good();
+    if(secondEar('v79Ans',t=>LS.right(q,t)?200:overlap(q.ok[0],t),()=>{ if(D===me&&D.step==='q'&&D.i===i) window.v79Check(); },r)) return;
     let note='', better=q.ok[0], judged=false;
     if(hasKey()){
       r.innerHTML='<p class="sub">Bakıyorum…</p>';
@@ -3207,9 +3238,10 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     stopMic('v74WarmMic','v74WarmSt');
     const r=S.warm[S.wi], said=($('v74WarmText').value||'').trim(), box=$('v74WarmRes');
     if(!said){ box.innerHTML='<p class="sub">Önce cümleyi söyle ya da yaz.</p>'; return; }
-    const p=overlap(r.better,said); $('v74WarmT').innerHTML=marked(r.better,said);
+    const p=overlap(r.better,said); if(!passPct(r.better,p)&&secondEar('v74WarmText',t=>overlap(r.better,t),()=>window.v74WarmCheck(),box)) return;
+    $('v74WarmT').innerHTML=marked(r.better,said);
     if(passPct(r.better,p)){ const st=load(); const it=st.review.find(x=>x.better===r.better); if(it){ it.ok=(it.ok||0)+1; store(st); } box.innerHTML='<p class="v74-good">✓ Oldu! Bu cümle yerine oturuyor.</p><div class="v74-actions"><button class="pill primary" type="button" onclick="v74WarmNext()">Devam →</button></div>'; }
-    else box.innerHTML=`<p>Sarı kelimeler duyulmadı (%${p}). Bir kez daha dene.</p>`;
+    else{ if(misheard(p,said)) useBetterEar(); box.innerHTML=`<p>${misheard(p,said)?`“${esc(said)}” diye duydum, galiba yanlış duydum. Tekrar söyle.`:'Sarı kelimeler duyulmadı. Bir kez daha dene.'}</p><div class="v74-actions"><button class="pill" type="button" onclick="v74WarmNext()">✓ Doğru söyledim → Devam</button></div>`; }
   };
   window.v74WarmNext=function(){ stopMic('v74WarmMic','v74WarmSt'); S.wi++; renderWarm(); };
 
@@ -3245,13 +3277,15 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
       <div class="v74-actions"><button class="pill primary" type="button" onclick="v74Go('${v?'free':'guided'}')">Hazırım → Konuşalım</button></div></div>`);
   }
   window.v78Reveal=i=>{ $('v74PT'+i).textContent=S.ph[i].en; };
+  window.v74PTrust=function(i){ $('v74P'+i).classList.add('ok'); $('v74PT'+i).textContent=S.ph[i].en; $('v74PR'+i).innerHTML='<p class="v74-good">✓ Tamam!</p>'; };
   window.v74PCheck=function(i){
     stopMic('v74PM'+i,'v74PSt'+i);
     const p=S.ph[i], said=($('v74PS'+i).value||'').trim(), r=$('v74PR'+i);
     if(!said){ r.innerHTML='<p class="sub">Önce söyle ya da yaz.</p>'; return; }
-    const pct=overlap(p.en,said); $('v74PT'+i).innerHTML=marked(p.en,said);
+    const pct=overlap(p.en,said); if(!passPct(p.en,pct)&&secondEar('v74PS'+i,t=>overlap(p.en,t),()=>window.v74PCheck(i),r)) return;
+    $('v74PT'+i).innerHTML=marked(p.en,said);
     if(passPct(p.en,pct)){ $('v74P'+i).classList.add('ok'); r.innerHTML='<p class="v74-good">✓ Çok iyi!</p>'; }
-    else r.innerHTML=`<p class="sub">Sarı kelimeler duyulmadı (%${pct}). Tekrar dinleyip bir daha dene.</p>`;
+    else{ if(misheard(pct,said)) useBetterEar(); r.innerHTML=`<p class="sub">${misheard(pct,said)?`“${esc(said)}” diye duydum, galiba yanlış duydum. Tekrar söyle.`:'Sarı kelimeler duyulmadı. Tekrar dinleyip bir daha dene.'}</p><button class="pill" type="button" onclick="v74PTrust(${i})">✓ Doğru söyledim</button>`; }
   };
 
   // ---------- 3 ve 4 (çevrimdışı): sıra sıra konuşma
@@ -3305,12 +3339,19 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
       S.log=S.log||[]; S.log.push({t:turn.ai,tr:S.step==='guided'?turn.aitr:''}); S.log.push({me:true,t:said});
       res.innerHTML=`<p class="v74-good">✓ ${exact?'Harika!':'Anlaşıldı!'}</p>${exact?'':`<p class="sub">Daha doğal hali: <b>${esc(turn.target)}</b> <button class="pill" type="button" style="padding:4px 10px" onclick="v74Say(${att(turn.target)})">🔊</button></p>`}<div class="v74-actions"><button class="pill primary" type="button" id="v74Next" onclick="v74Next()">Devam →</button></div>`;
       const n=$('v74Next'); if(n) n.focus();
+    }else if(secondEar('v74Ans',t=>{ const x=grade(turn,t); return x.pct+(x.pass?100:0); },()=>window.v74Check(),res)){
+      return;
+    }else if(misheard(g.pct,said)&&!g.keysOk){
+      useBetterEar();
+      res.innerHTML=`<p><b>Seni yanlış duydum galiba.</b> “${esc(said)}” diye duydum. Bunu hata saymadım.</p><div class="v74-actions"><button class="pill primary" type="button" onclick="v74Mic('v74Ans','v74AnsMic','v74AnsSt')">🎤 Tekrar söyle</button><button class="pill" type="button" onclick="v74Trust()">✓ Doğru söyledim</button></div>`;
     }else{
       S.tries=(S.tries||0)+1; if(!S.firstWrong) S.firstWrong=said;
-      res.innerHTML=`<p>Tam olmadı. Sarı kelimeleri eksik duydum:</p><div class="v74-hint">${marked(g.closest,said)}</div><p class="sub">${S.hint<3?'İpucu düğmesiyle cümlenin başını ya da tamamını görebilirsin.':'Cümleyi dinle, sonra bir daha söyle.'}</p><div class="v74-actions">${S.tries>=2?`<button class="pill" type="button" onclick="v74Skip()">Bu sefer geç →</button>`:''}</div>`;
+      res.innerHTML=`<p>Tam olmadı. Sarı kelimeleri eksik duydum:</p><div class="v74-hint">${marked(g.closest,said)}</div><p class="sub">${S.hint<3?'İpucu düğmesiyle cümlenin başını ya da tamamını görebilirsin.':'Cümleyi dinle, sonra bir daha söyle.'}</p><div class="v74-actions"><button class="pill" type="button" onclick="v74Trust()">✓ Doğru söyledim, yanlış duydu</button>${S.tries>=2?`<button class="pill" type="button" onclick="v74Skip()">Bu sefer geç →</button>`:''}</div>`;
       if(S.tries>=2&&S.hint<3){ S.hint=3; S.turnHint=true; showHint(); }
     }
   };
+  // Öğrenci doğru söylediğini belirtirse hata yazılmaz
+  window.v74Trust=function(){ const t=cur(); if(!t) return; stopMic(); S.turns++; S.log=S.log||[]; S.log.push({t:t.ai,tr:S.step==='guided'?t.aitr:''}); S.log.push({me:true,t:t.target}); S.turnHint=false; window.v74Next(); };
   window.v74Next=function(){ S.tries=0; S.firstWrong=''; S.i++; S.keepLog=true; renderTurn(); };
   window.v74Skip=function(){ const t=cur(); S.fails.push({said:S.firstWrong||($('v74Ans').value||'').trim(),better:t.target,tr:'Görev: '+t.task,weak:true}); S.log=S.log||[]; S.log.push({t:t.ai}); S.log.push({me:true,t:t.target}); S.tries=0; S.firstWrong=''; S.i++; S.keepLog=true; renderTurn(); };
 
@@ -3378,9 +3419,9 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
       ui(false,'Yazıya döküyorum…');
       try{
         const wav=wavFromPcm(chunks);
-        const text=(await quickText('You are a speech-to-text engine. Transcribe exactly what the speaker says'+(lang==='tr-TR'?' (Turkish)':' (English, possibly with mistakes; do NOT correct anything)')+'. Return only the transcript, no quotes.',[{inlineData:{mimeType:'audio/wav',data:bytesB64(wav)}},{text:'Transcribe this audio.'}],120)).split('\n')[0].replace(/^["“]|["”]$/g,'').trim();
-        out.value=text; ui(false,text?'':'Anlaşılamadı. Tekrar dene ya da yaz.');
-        if(text) autoCheck(outId);
+        const text=(await quickText(STT(lang),[{inlineData:{mimeType:'audio/wav',data:bytesB64(wav)}},{text:'Transcribe this audio.'}],120)).split('\n')[0].replace(/^["“]|["”]$/g,'').trim();
+        const ok=text&&text!=='-'; out.value=ok?text:''; ui(false,ok?'':'Anlaşılamadı. Tekrar dene ya da yaz.');
+        if(ok) autoCheck(outId);
       }catch(e){ ui(false,'Yazıya dökülemedi. Tekrar dene ya da yaz.'); }
     };
     RM.stop=done;
@@ -3637,7 +3678,8 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
     stopMic('v74FM'+i,'v74FSt'+i);
     const f=S.fixes[i], said=($('v74FS'+i).value||'').trim(), r=$('v74FR'+i);
     if(!said){ r.innerHTML='<p class="sub">Önce söyle ya da yaz.</p>'; return; }
-    const p=overlap(f.better,said); $('v74FT'+i).innerHTML=marked(f.better,said);
+    const p=overlap(f.better,said); if(!passPct(f.better,p)&&secondEar('v74FS'+i,t=>overlap(f.better,t),()=>window.v74FCheck(i),r)) return;
+    $('v74FT'+i).innerHTML=marked(f.better,said);
     r.innerHTML=passPct(f.better,p)?'<p class="v74-good">✓ Çok iyi!</p>':`<p class="sub">Sarı kelimeler duyulmadı (%${p}). Bir daha dene.</p>`;
   };
 
