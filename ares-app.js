@@ -9770,7 +9770,7 @@ document.addEventListener('click', function(e){
   const RELOAD_GUARD='ares_sync_reloaded_v1';
   const SYNC_EXACT=new Set([
     'ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal',
-    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1','ares_izle_v1'
+    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1','ares_izle_v1','ares_foto_v1','ares_ders_v1'
   ]);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;
@@ -9792,9 +9792,10 @@ document.addEventListener('click', function(e){
     }
     return {storage, clientUpdatedAt:Date.now(), appVersion:10};
   }
+  const mergePhotos=v=>{try{const a=JSON.parse(localStorage.getItem('ares_foto_v1')||'{}')||{},b=JSON.parse(v)||{};Object.keys(b).forEach(n=>{if(b[n]&&(!a[n]||(b[n].t||0)>(a[n].t||0)))a[n]=b[n];});return JSON.stringify(a);}catch(e){return localStorage.getItem('ares_foto_v1')||v;}};
   function applySnapshot(state){
     const rows=state&&state.storage; if(!rows||typeof rows!=='object')return false;
-    Object.entries(rows).forEach(([k,v])=>{if(syncableKey(k)&&typeof v==='string')localStorage.setItem(k,v);});
+    Object.entries(rows).forEach(([k,v])=>{if(syncableKey(k)&&typeof v==='string')localStorage.setItem(k,k==='ares_foto_v1'?mergePhotos(v):v);});
     return Object.keys(rows).length>0;
   }
   function markDirty(){
