@@ -42,7 +42,7 @@
 <section class="view" id="live"><div class="top"><div><h1>🎙️ Canlı Sohbet</h1><div class="sub">Telefonla konuşur gibi: sen konuşursun, Ares sesli cevap verir. Sözünü kesebilirsin.</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
 <div id="v73LiveLesson"></div>
 <div class="card" id="v73LiveSetup"><div class="tiny">KONU</div><div class="v73-chips" id="v73Topics"></div>
-<div class="v73-opts"><label>Cevap verirken <select data-v78wait onchange="v78SetWait(this.value)"><option value="long">Sabırlı: düşünmemi beklesin</option><option value="normal">Normal</option></select></label><label>Konuşma hızı <select id="v73Speed"><option value="slow">Yavaş ve net</option><option value="normal">Normal</option></select></label><label>Ses <select id="v73Voice"><option value="Kore">Kadın (Kore)</option><option value="Puck">Erkek (Puck)</option><option value="Aoede">Kadın (Aoede)</option><option value="Charon">Erkek (Charon)</option></select></label></div>
+<div class="v73-opts"><label>Cevap verirken <select data-v78wait onchange="v78SetWait(this.value)"><option value="long">Sabırlı: düşünmemi beklesin</option><option value="normal">Normal</option></select></label><label>Konuşma hızı <select id="v73Speed"><option value="slow">Yavaş ve net</option><option value="normal">Normal</option></select></label><label>Ses <select id="v73Voice"><option value="Kore">Kadın 1</option><option value="Puck">Erkek 1</option><option value="Aoede">Kadın 2</option><option value="Charon">Erkek 2</option></select></label></div>
 <p class="sub">🎧 Kulaklık takarsan Ares kendi sesini duymaz, sohbet daha akıcı olur. Bir oturum en fazla 14 dakika sürer.</p></div>
 <div class="card"><div class="v73-status" id="v73Status"><span class="v73-dot"></span><span id="v73StatusText">Hazır</span><span class="v73-timer" id="v73Timer"></span></div>
 <div class="v73-level" aria-hidden="true"><i id="v73Level"></i></div>
@@ -85,11 +85,12 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v95</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v96</div>
 </main></div>
 <script src="./assets/sahneler.js?v=80"></script>
 <script src="./assets/hayat.js?v=94"></script>
 <script src="./assets/grup.js?v=94"></script>
+<script src="./assets/parca.js?v=96"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
 let state={turns:0,minutes:0,mistakes:[],partner:'silhouette',emoji:'🙂',photo:'',mode:'guided',role:null,abroad:null,roleChat:[],abroadChat:[],dailyStats:{},scenarioStats:{role:{},abroad:{}},lastReports:{},lastEvalSignature:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -532,7 +533,7 @@ function renderRoleTopics(){
  const el=$('roleTopics'),runs=sceneRuns(),S=ARES_SCENES;$('roleControlCard').dataset.mode=topicMode;if(topicMode!=='chat'){$('roleSample').style.display='none';$('roleRepeat').hidden=true}
  if(topicMode==='list'){
   const t=ARES_TOPICS[topicTab];
-  el.innerHTML=`<div class="v72-scn-tabs" role="group" aria-label="Senaryo türü">${Object.keys(ARES_TOPICS).map(k=>`<button class="pill ${k===topicTab?'active':''}" type="button" aria-pressed="${k===topicTab}" onclick="v92Tab('${k}')">${ARES_TOPICS[k].icon} ${ARES_TOPICS[k].title}</button>`).join('')}</div>${t.note?`<p class="sub">${t.note}</p>`:''}${t.watch?`<button type="button" class="v92-go" onclick="v94Watch()"><span aria-hidden="true">📺</span><span><b>Dizi izlerken</b><small>${watchSum()}</small></span></button><button type="button" class="v92-go" id="friendsDoor" style="display:${window.ARES_FRIENDS_ALLOWED?'flex':'none'}" onclick="openFriendsHome()"><span aria-hidden="true">👥</span><span><b>Arkadaşlarımla Konuş</b><small>Tuğba, Arda, Yuna ve diğerleri · fotoğrafları burada</small></span></button>`:''}`+t.groups.map(g=>`<h3 class="v92-h">${g.t}</h3><div class="v92-grid">${g.items.map(x=>{const o=S[x.id];return `<button type="button" class="v92-card" onclick="v92Topic('${x.id}')"><span aria-hidden="true">${o.icon}</span><b>${esc(o.title)}</b><small>${o.ep?o.ep+'. bölüm · '+o.who:o.level}${runs[x.id]?' · ✓\u00a0'+runs[x.id]:''}</small></button>`}).join('')}</div>`).join('');
+  el.innerHTML=`<div class="v72-scn-tabs" role="group" aria-label="Senaryo türü">${Object.keys(ARES_TOPICS).map(k=>`<button class="pill ${k===topicTab?'active':''}" type="button" aria-pressed="${k===topicTab}" onclick="v92Tab('${k}')">${ARES_TOPICS[k].icon} ${ARES_TOPICS[k].title}</button>`).join('')}</div>${t.note?`<p class="sub">${t.note}</p>`:''}${t.watch?`<button type="button" class="v92-go" onclick="v94Watch()"><span aria-hidden="true">📺</span><span><b>Dizi izlerken</b><small>${watchSum()}</small></span></button><button type="button" class="v92-go" id="friendsDoor" style="display:${window.ARES_FRIENDS_ALLOWED?'flex':'none'}" onclick="openFriendsHome()"><span aria-hidden="true">👥</span><span><b>Arkadaşlarımla Konuş</b><small>Tuğba, Arda, Yuna ve diğerleriyle İngilizce sohbet et</small></span></button>`:''}`+t.groups.map(g=>`<h3 class="v92-h">${g.t}</h3><div class="v92-grid">${g.items.map(x=>{const o=S[x.id];return `<button type="button" class="v92-card" onclick="v92Topic('${x.id}')"><span aria-hidden="true">${o.icon}</span><b>${esc(o.title)}</b><small>${o.ep?o.ep+'. bölüm · '+o.who:o.level}${runs[x.id]?' · ✓\u00a0'+runs[x.id]:''}</small></button>`}).join('')}</div>`).join('');
   return;
  }
  if(topicMode==='watch')return renderWatch(el,runs);
@@ -733,7 +734,7 @@ function fLoad(){try{return JSON.parse(localStorage.getItem(FKEY)||'{}')||{}}cat
 function fGet(n){const x=fLoad()[n];return x&&x.u||''}
 function fSet(n,u){const o=fLoad();o[n]={u,t:Date.now()};try{localStorage.setItem(FKEY,JSON.stringify(o));localStorage.setItem('ares_sync_dirty_at_v1',String(Date.now()));return true}catch(e){alert('Fotoğraf kaydedilemedi: cihazda yer kalmamış olabilir.');return false}}
 (()=>{const old=state.friendPhotos;if(!old||!Object.keys(old).length)return;const o=fLoad();Object.keys(old).forEach(n=>{if(old[n]&&!o[n])o[n]={u:old[n],t:1}});try{localStorage.setItem(FKEY,JSON.stringify(o));delete state.friendPhotos;localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}})();
-function renderPartner(){const a=$('roleAvatar');if(!a)return;const who=currentPerson();if(who){const ph=fGet(who);const pp=COURSEBOOK_PEOPLE.find(p=>p.name===who);a.innerHTML=ph?`<img class="partner-photo" src="${ph}" alt="${esc(who)}"><div class="row" style="justify-content:center;margin-top:6px"><button class="pill" type="button" onclick="removeFriendPhoto()">🗑️ ${esc(who)} fotoğrafını kaldır</button></div>`:`<div class="partner-emoji">${pp?pp.flag:'👩‍🏫'}</div><div class="sub" style="text-align:center">${esc(who)} için fotoğraf yok · 📷 Fotoğraf ile ekle</div>`;return}if(state.partner==='photo'&&state.photo)a.innerHTML=`<img class="partner-photo" src="${state.photo}">`;else if(state.partner==='emoji')a.innerHTML=`<div class="partner-emoji">${state.emoji}</div>`;else a.innerHTML='<div class="partner-silhouette"></div>'}
+function renderPartner(){const a=$('roleAvatar');if(!a)return;const who=currentPerson();if(who){const ph=fGet(who);const pp=COURSEBOOK_PEOPLE.find(p=>p.name===who);a.innerHTML=ph?`<img class="partner-photo" src="${ph}" alt="${esc(who)}"><div class="row" style="justify-content:center;margin-top:6px"><button class="pill" type="button" onclick="removeFriendPhoto()">🗑️ ${esc(who)} fotoğrafını kaldır</button></div>`:`<div class="partner-emoji">${pp?pp.flag:'👩‍🏫'}</div><div style="text-align:center;color:#fff;font-size:15px">${esc(who)} için fotoğraf yok · 📷 Fotoğraf ile ekle</div>`;return}if(state.partner==='photo'&&state.photo)a.innerHTML=`<img class="partner-photo" src="${state.photo}">`;else if(state.partner==='emoji')a.innerHTML=`<div class="partner-emoji">${state.emoji}</div>`;else a.innerHTML='<div class="partner-silhouette"></div>'}
 window.removeFriendPhoto=()=>{const who=currentPerson();if(!who)return;fSet(who,'');renderPartner();if(typeof renderFriendPeople==='function')renderFriendPeople()}
 window.setPartner=p=>{state.partner=p;save();renderPartner()};window.setEmoji=e=>{state.partner='emoji';state.emoji=e;save();renderPartner()}
 window.loadPhoto=file=>{if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=360;c.width=s;c.height=s;const ctx=c.getContext('2d'),sc=Math.max(s/im.width,s/im.height),w=im.width*sc,h=im.height*sc;ctx.drawImage(im,(s-w)/2,(s-h)/2,w,h);const url=c.toDataURL('image/jpeg',.78);const who=currentPerson();if(who){fSet(who,url)}else{state.photo=url;state.partner='photo'}save();renderPartner();if(typeof renderFriendPeople==='function')renderFriendPeople();const pi=$('photoInput');if(pi)pi.value=''};im.src=r.result};r.readAsDataURL(file)}
@@ -2116,6 +2117,9 @@ $('emojiGrid').innerHTML=emojis.map(e=>`<button onclick="setEmoji('${e}')">${e}<
   <a href="./index.html?view=studyprogress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>İlerleme</a>
 </nav>
 <style id="v92-style">
+.v96{margin:12px 0;padding:14px;border-radius:14px;border:1px solid #E3DED2;background:#fff}.v96-line{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:46px;align-items:center}
+.v96-line b,.v96-tray button{font-size:18px;padding:10px 14px;border-radius:12px;line-height:1.25}.v96-line b{background:var(--v72-teal);color:#fff;font-weight:600}.v96-line i{min-width:56px;text-align:center;padding:9px 12px;border-radius:12px;border:2px dashed #C9C2B2;color:#5B6472;font-style:normal;font-size:18px}
+.v96-tray{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.v96-tray button{border:1px solid #BFB8A8;background:#FBF7EE;color:#13233A;min-height:46px;box-shadow:0 2px 0 #DDD5C3}
 #roleControlCard:not([style*="display: none"]):not([data-mode="chat"]) ~ #roleChatCard,#roleControlCard:not([data-mode="chat"]) #roleTools{display:none}
 .v92-h{margin:18px 0 8px;font-size:16px;color:#13233A}
 .v92-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.v92-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
@@ -3309,7 +3313,7 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
   }
   const toSahne=()=>{ document.querySelector('#nav button[data-view="sahne"]').click(); $('sahne').scrollIntoView({block:'start'}); };
   window.v95New=async function(id){
-    unlockAudio(); const tok=++newTok; if(S&&S.step!=='end') stopAll(); S=null; toSahne();
+    unlockAudio(); const tok=++newTok; stopAll(); try{ lvStop(); }catch(e){} S=null; toSahne();
     const b=SCENES[id], ok=()=>tok===newTok&&!S&&$('sahne').classList.contains('active')&&$('v95Wait');
     body(`<div class="card" id="v95Wait"><div class="v74-scene"><div class="v74-ico" aria-hidden="true">${b.icon}</div><div><div class="tiny">${esc(b.title.toLocaleUpperCase('tr-TR'))}</div><div class="v74-big">Yeni konun hazırlanıyor…</div><div class="sub">Diyalog, kalıplar ve sorular yazılıyor. 10–30 saniye sürebilir.</div></div></div></div>`);
     try{
@@ -3326,7 +3330,7 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
     }
   };
   window.v95Olds=id=>lLoad().cache.map((x,i)=>({i,id:x.id,title:x.l.title,d:x.d})).filter(x=>x.id===id).slice(0,5);
-  window.v95Again=function(i){ const r=lLoad().cache[i]; if(!r) return; unlockAudio(); newTok++; S=null; toSahne(); startLesson(r); };
+  window.v95Again=function(i){ const r=lLoad().cache[i]; if(!r) return; unlockAudio(); newTok++; stopAll(); try{ lvStop(); }catch(e){} S=null; toSahne(); startLesson(r); };
   window.v93Again=function(){ if(S&&S.sit) window.v93Sit(S.sceneId,S.sit); };
   window.v74Start=function(first,id){
     unlockAudio(); pfQueue=[];
@@ -3449,19 +3453,51 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
   function transcript(){ return (S.log||[]).map(x=>`<div class="v74-bubble ${x.me?'me':'ai'}">${x.me?'':`<b>${esc(scene().who)}:</b> `}${esc(x.t)}${x.tr?`<div class="sub">${esc(x.tr)}</div>`:''}</div>`).join(''); }
   function turnUI(turn,free){
     const label=S.step==='guided'?`3 · YARDIMLI KONUŞ · ${S.i+1} / ${scene().guided.length}`:`${inProg()?(S.pass===2?'İKİNCİ TUR':'ARES’LE KONUŞ'):S.sit?'RASTGELE DURUM':'4 · SERBEST KONUŞ'}${S.ai?'':' · '+(S.i+1)+' / '+scene().free.length}`;
-    const hintBtn=turn.target?`<button class="pill" type="button" id="v74HintBtn" onclick="v74Hint()">💡 İpucu</button>`:`<button class="pill" type="button" id="v74HintBtn" onclick="v74AiHint()">💡 Ne diyebilirim?</button>`;
+    const hintBtn=turn.target?`<button class="pill" type="button" id="v74HintBtn" onclick="v74Hint()">💡 İpucu</button>${canBuild(turn)?'<button class="pill" type="button" id="v96Btn" onclick="v96Open()">🧱 Parça parça kur</button>':''}`:`<button class="pill" type="button" id="v74HintBtn" onclick="v74AiHint()">💡 Ne diyebilirim?</button>`;
     return `<div class="card"><div class="tiny">${label}</div>
       ${free?'<p class="sub" style="margin:6px 0 0">Bu kez ipuçları kapalı. Takılırsan yine açabilirsin.'+(variant()&&!S.ai?' Bugünün yeni durumu için API anahtarı gerekiyor; şimdilik sahnenin kendisini konuşuyoruz.':'')+'</p>':''}
       <div id="v74Log">${transcript()}</div>
       <div class="v74-bubble ai"><b>${esc(scene().who)}:</b> ${esc(turn.ai)} <button class="pill" type="button" style="padding:4px 10px" onclick="v74Say(${att(turn.ai)},'ai')" aria-label="Tekrar dinle">🔊</button>${turn.aitr&&!free?`<div class="sub">${esc(turn.aitr)}</div>`:''}</div>
-      ${turn.task?`<div class="v74-task">Senin sıran: <b>${esc(turn.task)}</b><div id="v74HintBox"></div></div>`:'<div class="v74-task">Senin sıran: cevap ver.<div id="v74HintBox"></div></div>'}
+      ${turn.task?`<div class="v74-task">Senin sıran: <b>${esc(turn.task)}</b><div id="v74HintBox"></div></div><div id="v96Box"></div>`:'<div class="v74-task">Senin sıran: cevap ver.<div id="v74HintBox"></div></div>'}
       <textarea class="answerbox v74-say" id="v74Ans" placeholder="İngilizce söyle ya da yaz…"></textarea>
       <div class="speech-status" id="v74AnsSt"></div>
       <div class="v74-actions"><button class="pill v74-mic" id="v74AnsMic" type="button" onclick="v74Mic('v74Ans','v74AnsMic','v74AnsSt')">🎤 Konuş</button><button class="pill primary" type="button" onclick="v74Check()">✔ ${S.ai?'Gönder':'Kontrol'}</button>${hintBtn}<button class="pill" type="button" onclick="v74TrOpen()">🇹🇷 Türkçe söyle</button></div>
       <div id="v74TrBox" hidden><div class="v74-tr"><div class="tiny">NE DEMEK İSTİYORSUN? TÜRKÇE SÖYLE</div><textarea class="answerbox" id="v74TrText" rows="2" placeholder="Örn: büyük bir kahve istiyorum"></textarea><div class="v74-actions"><button class="pill" type="button" id="v74TrMicBtn" onclick="v74TrMic()">🎤 Türkçe söyle</button><button class="pill primary" type="button" onclick="v74Translate()">🇬🇧 İngilizcesi ne?</button></div><div id="v74TrResult" aria-live="polite"></div></div></div>
       <div id="v74Res" aria-live="polite"></div></div>`;
   }
+  // ---------- v96: parça parça kur · cümle parçaları doğru sıraya dizilir, sonra sesli söylenir
+  // Seviye 1: bütün parçalar karışık · 2: ilk parça hazır, son parça gizli · 3: yalnızca ilk parça. 4 başarıda bir üst seviye.
+  const BKEY='ares_parca_v1'; let B=null;
+  const bGet=()=>{ const o=jget(BKEY,{})||{}; return {lv:Math.min(3,Math.max(1,o.lv||1)),ok:o.ok||0,n:o.n||0}; };
+  const bSet=o=>{ jset(BKEY,o); try{ localStorage.setItem('ares_sync_dirty_at_v1',String(Date.now())); }catch(e){} };
+  const chunks=t=>t&&t.target&&window.ARES_PARCA?window.ARES_PARCA(t.target):[];
+  function canBuild(t){ return chunks(t).length>1; }
+  const clean=x=>x.replace(/[.,!?]+$/,'');
+  window.v96Open=function(lv){
+    const p=chunks(cur()); if(p.length<2) return; stopMic('v74AnsMic','v74AnsSt');
+    lv=lv||bGet().lv; if(p.length<3&&lv===2) lv=3;
+    const from=lv===1?0:1, to=lv===1?p.length:lv===2?p.length-1:1;
+    let tray=p.slice(from,to).map((t,k)=>({t:clean(t),k})); 
+    if(tray.length>1){ const o=tray.map(x=>x.t).join('|'); for(let n=0;n<8;n++){ tray.sort(()=>Math.random()-.5); if(tray.map(x=>x.t).join('|')!==o) break; } }
+    B={turn:cur(),p,lv,put:from,to,tray,msg:'',done:to<=from}; S.turnHint=true; S.usedHint++; drawBuild();
+  };
+  function drawBuild(){
+    const box=$('v96Box'); if(!box||!B) return; const full=B.put>=B.to, hid=B.p.length-B.to;
+    box.innerHTML=`<div class="v96"><div class="tiny">🧱 PARÇA PARÇA KUR${B.lv>1?' · '+B.lv+'. SEVİYE':''}</div>
+      <div class="v96-line" aria-live="polite">${B.p.map((t,k)=>k<B.put?`<b>${esc(t)}</b>`:`<i aria-label="boş parça">${k===B.put&&!full?'?':'…'}</i>`).join(' ')}</div>
+      ${full?`<p class="sub"><b>${hid?(hid===1?'Son parçayı':'Gerisini')+' sen ekle:':'Oldu!'}</b> ${hid?'cümlenin tamamını sesli söyle.':'Şimdi tamamını iki kez sesli söyle.'}</p><div class="v74-actions"><button class="pill v74-mic" type="button" onclick="v74Mic('v74Ans','v74AnsMic','v74AnsSt')">🎤 Söyle</button>${hid?`<button class="pill" type="button" onclick="v96Open(1)">Bütün parçaları ver</button>`:`<button class="pill" type="button" onclick="v74Say(${att(B.turn.target)},'me')">🔊 Dinle</button>`}</div>`
+        :`<p class="sub">${B.msg||(B.put===0?'Cümle hangi parçayla başlıyor? Önce kim, ne yapıyor.':'Sıradaki parçaya dokun.')}</p><div class="v96-tray">${B.tray.map((x,i)=>x.used?'':`<button type="button" onclick="v96Tap(${i})">${esc(x.t)}</button>`).join('')}</div>`}</div>`;
+  }
+  window.v96Tap=function(i){
+    if(!B) return; const x=B.tray[i]; if(!x||x.used) return;
+    if(norm(x.t)===norm(B.p[B.put])){ x.used=true; B.put++; B.msg=''; if(B.put>=B.to&&B.to===B.p.length) say(B.turn.target,'me'); }
+    else B.msg=B.put===0?'Bu sonra geliyor. İngilizce cümle <b>kim + ne yapıyor</b> ile başlar.':'Bu biraz sonra. Sıra: ne yapıyor → neyi → <b>nerede, ne zaman</b>.';
+    drawBuild();
+  };
+  // Cümle sesli söylenip kabul edilince sayılır
+  function buildDone(turn,ok){ if(!B||B.turn!==turn) return; if(ok&&B.put>=B.to&&S.hint<3){ const o=bGet(); o.n++; if(B.lv>=o.lv||B.p.length<3) o.ok++; if(o.ok>=4&&o.lv<3){ o.lv++; o.ok=0; } bSet(o); } B=null; const b=$('v96Box'); if(b) b.innerHTML=''; }
   function renderTurn(){
+    B=null;
     const list=S.step==='guided'?scene().guided:scene().free;
     if(S.i===0&&!S.keepLog) S.log=[];
     S.keepLog=false;
@@ -3489,6 +3525,7 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
     if(S.ai) return aiSend(said);
     const turn=cur(), g=grade(turn,said);
     if(g.pass){
+      buildDone(turn,g.pct>=75);
       S.turns++;
       const exact=g.pct>=90;
       if(!exact || S.turnHint || S.firstWrong) S.fails.push({said:S.firstWrong||said,better:turn.target,tr:'Görev: '+turn.task,weak:!exact||!!S.firstWrong});
@@ -3503,7 +3540,7 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
       res.innerHTML=`<p><b>Seni yanlış duydum galiba.</b> “${esc(said)}” diye duydum. Bunu hata saymadım.</p><div class="v74-actions"><button class="pill primary" type="button" onclick="v74Mic('v74Ans','v74AnsMic','v74AnsSt')">🎤 Tekrar söyle</button><button class="pill" type="button" onclick="v74Trust()">✓ Doğru söyledim</button></div>`;
     }else{
       S.tries=(S.tries||0)+1; if(!S.firstWrong) S.firstWrong=said;
-      res.innerHTML=`<p>Tam olmadı. Sarı kelimeleri eksik duydum:</p><div class="v74-hint">${marked(g.closest,said)}</div><p class="sub">${S.hint<3?'İpucu düğmesiyle cümlenin başını ya da tamamını görebilirsin.':'Cümleyi dinle, sonra bir daha söyle.'}</p><div class="v74-actions"><button class="pill" type="button" onclick="v74Trust()">✓ Doğru söyledim, yanlış duydu</button>${S.tries>=2?`<button class="pill" type="button" onclick="v74Skip()">Bu sefer geç →</button>`:''}</div>`;
+      res.innerHTML=`<p>Tam olmadı. Sarı kelimeleri eksik duydum:</p><div class="v74-hint">${marked(g.closest,said)}</div><p class="sub">${S.hint<3?'🧱 ile parça parça kurabilir ya da 💡 ile cümlenin başını görebilirsin.':'Cümleyi dinle, sonra bir daha söyle.'}</p><div class="v74-actions"><button class="pill" type="button" onclick="v74Trust()">✓ Doğru söyledim, yanlış duydu</button>${S.tries>=2?`<button class="pill" type="button" onclick="v74Skip()">Bu sefer geç →</button>`:''}</div>`;
       if(S.tries>=2&&S.hint<3){ S.hint=3; S.turnHint=true; showHint(); }
     }
   };

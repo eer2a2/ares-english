@@ -1,3 +1,7 @@
+ARES ENGLISH v96 — PARÇA PARÇA KUR (2026-12-28)
+- Yardımlı adımda "Parça parça kur": cümle 2–5 parçaya bölünür (assets/parca.js), sıraya dizilir, sesli söylenir. 4 başarıda bir parçalar azalır (ares_parca_v1).
+- Ses adları sadeleşti, "fotoğraf yok" yazısı okunur oldu, Arkadaşlarımla Konuş açıklaması düzeldi.
+
 ARES ENGLISH v95 — BİTMEYEN KONULAR VE KAYBOLAN FOTOĞRAF (2026-12-28)
 - Çalışılmış konularda "Yeni konuyla çalış": Gemini aynı başlıkta yeni olay, diyalog, 5 kalıp ve 5 soru yazar (ares_ders_v1). Rastgele durumlar azalınca yenileri üretilir.
 - Konuşma sayfasındaki değişiklikler eşitlemeye işaretlenmiyordu, ana sayfa eski bulut kaydını üzerine yazabiliyordu: düzeltildi.
