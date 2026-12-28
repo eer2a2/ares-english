@@ -1,3 +1,6 @@
+ARES ENGLISH v99 — GENÇ REHBER SESİ (2026-12-29)
+- rehber-ses.html: genç ve dinamik okuyuş, yeni sesler. Önceki sesin hazır bölümleri korunur.
+
 ARES ENGLISH v98 — REHBER METNİ (2026-12-28)
 - Rehber anlatımı profesyonel tanıtım diliyle yeniden yazıldı, ses tonu ve ses seçenekleri buna göre ayarlandı.
 
