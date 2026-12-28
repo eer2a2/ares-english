@@ -11,13 +11,13 @@ button:disabled{opacity:.5}.p{background:var(--t);border-color:var(--t);color:#f
 <div class="c"><h2>1. Sesi seç</h2><p class="s">Dokun, aynı cümleyi o sesten dinle. En son dinlediğin seçili kalır.</p><div class="v" id="v"></div><p id="vs" class="s" aria-live="polite" style="margin:10px 0 0"></p></div>
 <div class="c"><h2>2. Anlatımı hazırla</h2><p class="s">10 bölüm sırayla hazırlanır, birkaç dakika sürer. Bu sırada sayfayı kapatma.</p><button class="p" id="go">Hazırla</button><div class="bar"><i id="b"></i></div><p id="st" class="s" aria-live="polite"></p><div id="l"></div></div>
 <div class="c"><h2>3. Dosyayı indir</h2><p class="s">İnen <b>Ares-Rehber-Ses.wav</b> dosyasını Claude sohbetine ekle.</p><button class="p" id="dl" disabled>Dosyayı indir</button><p id="ds" class="s" aria-live="polite" style="margin:10px 0 0"></p></div>
-</main><script src="./assets/rehber-metin.js?v=97"></script><script>
+</main><script src="./assets/rehber-metin.js?v=97b"></script><script>
 (()=>{'use strict';
-const $=i=>document.getElementById(i),T=window.ARES_REHBER,R=24000,CN='ares-rehber-ses-v1';
-const V=[['Sulafat','Kadın 1'],['Puck','Erkek 1'],['Aoede','Kadın 2'],['Charon','Erkek 2'],['Leda','Kadın 3'],['Achird','Erkek 3']];
+const $=i=>document.getElementById(i),T=window.ARES_REHBER,R=24000,CN='ares-rehber-ses-v2';
+const V=[['Kore','Kadın 1'],['Charon','Erkek 1'],['Sulafat','Kadın 2'],['Iapetus','Erkek 2'],['Aoede','Kadın 3'],['Orus','Erkek 3']];
 const MODELS=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
-const SAMPLE='Merhaba! Bu videoda uygulamayı birlikte gezeceğiz. Hiç zor değil, göreceksin.';
-const STYLE='Aşağıdaki Türkçe metni seslendir. İyi bir arkadaşına uygulamayı gösteren, sıcakkanlı ve rahat biri gibi konuş. Ana dili Türkçe olan birinin doğal hızı ve vurgusuyla, akıcı biçimde oku; heceleme, haber spikeri gibi okuma. Metne bir şey ekleme:\n\n';
+const SAMPLE='Ares English’in amacı kelime ezberletmek değil, İngilizceyi konuşarak öğretmek.';
+const STYLE='Aşağıdaki Türkçe metni profesyonel bir seslendirme sanatçısı olarak oku. Kurumsal tanıtım filmi ve eğitim videosu üslubunda: kendinden emin, net, sakin ve sıcak bir ton. İstanbul Türkçesiyle, doğal vurgu ve akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Cümle aralarında kısa ve doğal duraklar ver. Metne hiçbir şey ekleme:\n\n';
 const key=()=>['ing_defter_api_key','ing_defter_api_key_local_backup','ing_defter_api_key_backup','gemini_api_key','api_key'].map(k=>{try{return (localStorage.getItem(k)||'').trim()}catch(e){return ''}}).find(k=>k)||'';
 let voice='',busy=false,ctx=null,src=null,parts=T.map(()=>null);
 try{voice=localStorage.getItem('ares_rehber_ses')||''}catch(e){}
