@@ -1,3 +1,6 @@
+ARES ENGLISH v98 — REHBER METNİ (2026-12-28)
+- Rehber anlatımı profesyonel tanıtım diliyle yeniden yazıldı, ses tonu ve ses seçenekleri buna göre ayarlandı.
+
 ARES ENGLISH v97 — REHBER SESİ (2026-12-28)
 - rehber-ses.html: rehber videosunun Türkçe anlatımını kullanıcının kendi Gemini anahtarıyla hazırlar, tek WAV indirir (metin: assets/rehber-metin.js). Geçici sayfa; video bitince kaldırılacak.
 
