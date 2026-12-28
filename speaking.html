@@ -64,7 +64,7 @@
 <section class="view" id="quick"><div class="top"><div><h1>⚡ Hızlı Cevap</h1><div class="sub">Uzun düşünmeden cevap ver.</div></div><div class="timer" id="quickTimer">10</div></div>
 <div class="card"><div class="prompt" id="quickQ">What did you do after work yesterday?</div><div class="row"><button class="pill" onclick="speak(document.getElementById('quickQ').textContent)">🔊 Dinle</button><button class="pill" onclick="newQuick()">🔀 Yeni soru</button><button class="pill" onclick="startTimer(5)">⏱️ 5 sn</button><button class="pill" onclick="startTimer(10)">10 sn</button><button class="pill" onclick="startTimer(20)">20 sn</button></div><textarea class="answerbox" id="quickText"></textarea><div class="speechbar"><button class="pill" id="quickMicBtn" onclick="startVoice('quickText','quickMicBtn','quickSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('quickMicBtn','quickSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="evalQuick()">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('quick')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="quickSpeechStatus"></div><div id="quickFeedback" class="feedback" style="display:none"></div></div></section>
 
-<section class="view" id="friends" style="display:none"><div class="top"><div><h1>👥 Arkadaşlarımla Konuş</h1><div class="sub">Kayıtlı arkadaşlarından birini seç ve İngilizce doğal sohbet et. Bu, gerçek kişiye mesaj göndermez; Ares onun rolünü canlandırır.</div></div></div><div class="card"><b>Konuşma konusu</b><div class="row" style="margin-top:12px"><button class="pill" onclick="setFriendTopic('catchup')">☕ Günlük sohbet</button><button class="pill" onclick="setFriendTopic('malta')">🇲🇹 Malta anıları</button><button class="pill" onclick="setFriendTopic('travel')">✈️ Seyahat</button><button class="pill" onclick="setFriendTopic('plans')">📅 Hafta sonu planları</button></div><p class="sub" id="friendTopicStatus">Seçili: Günlük sohbet</p></div><div class="card"><b>Konuşma partnerini seç</b><div id="friendPersonGrid" class="grid" style="margin-top:14px"></div></div></section>
+<section class="view" id="friends" style="display:none"><div class="top"><div><h1>👥 Arkadaşlarımla Konuş</h1><div class="sub">Kayıtlı arkadaşlarından birini seç ve İngilizce doğal sohbet et. Bu, gerçek kişiye mesaj göndermez; Ares onun rolünü canlandırır.</div></div></div><div class="card"><b>Konuşma konusu</b><div class="row" style="margin-top:12px"><button class="pill" onclick="setFriendTopic('catchup')">☕ Günlük sohbet</button><button class="pill" onclick="setFriendTopic('malta')">🇲🇹 Malta anıları</button><button class="pill" onclick="setFriendTopic('travel')">✈️ Seyahat</button><button class="pill" onclick="setFriendTopic('plans')">📅 Hafta sonu planları</button></div><p class="sub" id="friendTopicStatus">Seçili: Günlük sohbet</p></div><div class="card"><b>Konuşma partnerini seç</b><div id="friendPersonGrid" class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))"></div></div></section>
 <section class="view" id="languagehub"><div class="top"><div><h1>📘 Language Hub Konuşma</h1><div class="sub">Language Hub B1 derslerini gerçek konuşmalarla çalış.</div></div></div>
 <div class="card"><div class="tiny">UNIT 1 · RELATIONSHIPS</div><div class="prompt">Konuyu öğren → kendi hayatına uyarla → gerçek bir kişiyle konuş</div><p class="sub">Her ders, Language Hub hedefini Ares'in konuşma motoruyla çalıştırır. Konuşma partnerini gerçek arkadaş isimlerinden seçebilirsin.</p></div>
 <div class="grid">
@@ -85,7 +85,7 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v94</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v95</div>
 </main></div>
 <script src="./assets/sahneler.js?v=80"></script>
 <script src="./assets/hayat.js?v=94"></script>
@@ -180,7 +180,10 @@ const abroad=[
 const quickQs=['What did you do after work yesterday?','What do you usually do when you feel tired?','Describe your perfect weekend in three sentences.','What was the best part of your last trip?','Which is more important: speaking correctly or speaking confidently? Why?','How do you relax after a stressful day?','What makes a good manager?'];
 const surpriseQs=['A waiter brings the wrong meal. Explain the problem politely and ask for a solution.','You missed your train. Ask a station employee what your options are.','Someone you have just met asks why you are learning English. Answer naturally and ask them a question back.','Your hotel room is noisy. Call reception and ask for another room.','A friend says learning English after 40 is too difficult. Respond naturally.','You meet another traveller at breakfast. Start a conversation and keep it going.'];
 const chunks=['Let me think…','To be honest…','I see your point, but…','What I mean is…','It depends on…'];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}updateStats();updateDailyFocus()}
+// v95: ares_v36 değişince eşitleme işareti konur; yoksa ana sayfa buluttaki eski kaydı üzerine yazıyordu.
+// Yalnızca sayfaya dokunulduktan sonra: açılıştaki otomatik kayıtlar başka cihazın yeni kaydını ezmesin.
+let touched=false;['pointerdown','keydown','touchstart'].forEach(t=>document.addEventListener(t,()=>{touched=true},{capture:true,passive:true}));
+function save(){try{const j=JSON.stringify(state);if(touched&&j!==localStorage.getItem(KEY))localStorage.setItem('ares_sync_dirty_at_v1',String(Date.now()));localStorage.setItem(KEY,j)}catch(e){}updateStats();updateDailyFocus()}
 const API_KEY_STORAGE='ing_defter_api_key',API_KEY_STORAGE_BACKUP='ing_defter_api_key_local_backup',API_KEY_BACKUP='ing_defter_api_key_backup',API_KEY_LEGACY_KEYS=['gemini_api_key','api_key','claude_api_key','ing_api_key'];
 function saveKey(v){v=String(v||'').trim();if(!v)return;try{localStorage.setItem(API_KEY_STORAGE,v);localStorage.setItem(API_KEY_STORAGE_BACKUP,v)}catch(e){}try{document.cookie=API_KEY_BACKUP+'='+encodeURIComponent(v)+'; Max-Age=31536000; Path=/; SameSite=Strict; Secure'}catch(e){}}
 function key(){let v='';try{v=(localStorage.getItem(API_KEY_STORAGE)||'').trim();if(v)return v;v=(localStorage.getItem(API_KEY_STORAGE_BACKUP)||'').trim();if(v){saveKey(v);return v}for(const k of API_KEY_LEGACY_KEYS){v=(localStorage.getItem(k)||'').trim();if(v){saveKey(v);return v}}}catch(e){}try{const p=document.cookie.split('; ').find(x=>x.startsWith(API_KEY_BACKUP+'='));if(p){v=decodeURIComponent(p.slice(API_KEY_BACKUP.length+1)).trim();if(v){saveKey(v);return v}}}catch(e){}return ''}
@@ -505,7 +508,7 @@ const SAMPLE_DIALOGUES={
  'Language school':{lines:[['Teacher','Hi. Tell me a little about yourself.'],['You','I’m Erhan. I’m from Türkiye and I work in Ankara.'],['Teacher','Why are you studying English?'],['You','I want to speak more naturally and confidently.'],['Teacher','What is the most difficult part for you?'],['You','Speaking. I understand quite well, but I can’t always answer quickly.'],['Teacher','What do you hope to improve here?'],['You','I’d like to become more confident in real conversations.']],chunks:['I want to speak more …','The most difficult part for me is …','I’d like to become more …']}
 };
 function sampleForScenario(s){const o=s.scene&&(window.ARES_SCENES||{})[s.scene];if(o)return {lines:o.dialogue,chunks:o.phrases.slice(0,3).map(x=>x.en)};return SAMPLE_DIALOGUES[s.cat]||SAMPLE_DIALOGUES.Socialising}
-window.__aresState=()=>state;window.__aresKey=key;window.__aresReport=aiReport;window.__aresModels=GEMINI_MODELS;window.__aresErr=hErr;window.__aresSample=sampleForScenario;
+window.__aresState=()=>state;window.__aresLists=[roles,abroad];window.__aresKey=key;window.__aresReport=aiReport;window.__aresModels=GEMINI_MODELS;window.__aresErr=hErr;window.__aresSample=sampleForScenario;
 window.showSampleDialogue=kind=>{
  const s=state[kind],box=$(kind+'Sample');if(!s||!box)return;
  const d=sampleForScenario(s);const lines=d.lines.map(x=>`<div class="msg ${x[0]==='You'?'me':'ai'}"><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join('');
@@ -529,13 +532,13 @@ function renderRoleTopics(){
  const el=$('roleTopics'),runs=sceneRuns(),S=ARES_SCENES;$('roleControlCard').dataset.mode=topicMode;if(topicMode!=='chat'){$('roleSample').style.display='none';$('roleRepeat').hidden=true}
  if(topicMode==='list'){
   const t=ARES_TOPICS[topicTab];
-  el.innerHTML=`<div class="v72-scn-tabs" role="group" aria-label="Senaryo türü">${Object.keys(ARES_TOPICS).map(k=>`<button class="pill ${k===topicTab?'active':''}" type="button" aria-pressed="${k===topicTab}" onclick="v92Tab('${k}')">${ARES_TOPICS[k].icon} ${ARES_TOPICS[k].title}</button>`).join('')}</div>${t.note?`<p class="sub">${t.note}</p>`:''}${t.watch?`<button type="button" class="v92-go" onclick="v94Watch()"><span aria-hidden="true">📺</span><span><b>Dizi izlerken</b><small>${watchSum()}</small></span></button>`:''}`+t.groups.map(g=>`<h3 class="v92-h">${g.t}</h3><div class="v92-grid">${g.items.map(x=>{const o=S[x.id];return `<button type="button" class="v92-card" onclick="v92Topic('${x.id}')"><span aria-hidden="true">${o.icon}</span><b>${esc(o.title)}</b><small>${o.ep?o.ep+'. bölüm · '+o.who:o.level}${runs[x.id]?' · ✓\u00a0'+runs[x.id]:''}</small></button>`}).join('')}</div>`).join('');
+  el.innerHTML=`<div class="v72-scn-tabs" role="group" aria-label="Senaryo türü">${Object.keys(ARES_TOPICS).map(k=>`<button class="pill ${k===topicTab?'active':''}" type="button" aria-pressed="${k===topicTab}" onclick="v92Tab('${k}')">${ARES_TOPICS[k].icon} ${ARES_TOPICS[k].title}</button>`).join('')}</div>${t.note?`<p class="sub">${t.note}</p>`:''}${t.watch?`<button type="button" class="v92-go" onclick="v94Watch()"><span aria-hidden="true">📺</span><span><b>Dizi izlerken</b><small>${watchSum()}</small></span></button><button type="button" class="v92-go" id="friendsDoor" style="display:${window.ARES_FRIENDS_ALLOWED?'flex':'none'}" onclick="openFriendsHome()"><span aria-hidden="true">👥</span><span><b>Arkadaşlarımla Konuş</b><small>Tuğba, Arda, Yuna ve diğerleri · fotoğrafları burada</small></span></button>`:''}`+t.groups.map(g=>`<h3 class="v92-h">${g.t}</h3><div class="v92-grid">${g.items.map(x=>{const o=S[x.id];return `<button type="button" class="v92-card" onclick="v92Topic('${x.id}')"><span aria-hidden="true">${o.icon}</span><b>${esc(o.title)}</b><small>${o.ep?o.ep+'. bölüm · '+o.who:o.level}${runs[x.id]?' · ✓\u00a0'+runs[x.id]:''}</small></button>`}).join('')}</div>`).join('');
   return;
  }
  if(topicMode==='watch')return renderWatch(el,runs);
- const o=S[topicId],n=ARES_SITS(topicId,roles,abroad).length;
+ const o=S[topicId],n=ARES_SITS(topicId,roles,abroad).length,fresh=!!(key()&&runs[topicId]&&window.v95New),olds=window.v95Olds?window.v95Olds(topicId):[];if(topicMode==='topic'&&window.v95Fill)window.v95Fill(topicId,roles,abroad,state.scenarioStats.role||{});
  const head=`<button class="pill" type="button" onclick="v92Tab()">← Konular</button><div class="v92-top"><span aria-hidden="true">${o.icon}</span><div><b>${esc(o.title)}</b><small>${o.level}${runs[topicId]?' · ✓ '+runs[topicId]+' kez yaptın':''}</small></div></div>`;
- el.innerHTML=topicMode==='chat'?head:head+`<p class="sub">${esc(o.intro)}</p><button type="button" class="v92-go v92-first" onclick="v92Learn('${topicId}')"><span aria-hidden="true">🎧</span><span><b>Adım adım öğren</b><small>Dinle, kalıpları öğren, yardımla konuş, sonra serbest konuş · ~10 dk</small></span></button><button type="button" class="v92-go" onclick="pickRole('${topicId}')"><span aria-hidden="true">🎲</span><span><b>Rastgele durum</b><small>${n} kısa durumdan biri gelir, ${key()?'canlı ve doğal sesle konuşursun':'hemen konuşmaya başlarsın'} · 3–5 dk</small></span></button>`+(key()?`<p class="sub" style="margin:16px 0 8px">Karşındaki kişi nasıl olsun?</p><div class="row" role="group" aria-label="Karşındaki kişi">${[['mix','🎲 Karışık'],['easy','🙂 Kolay'],['hard','😤 Zor']].map(x=>`<button type="button" class="pill ${window.v93Huy()===x[0]?'good':''}" aria-pressed="${window.v93Huy()===x[0]}" onclick="v93Huy('${x[0]}');v92Topic(${'\''+topicId+'\''})">${x[1]}</button>`).join('')}</div>`:'');
+ el.innerHTML=topicMode==='chat'?head:head+`<p class="sub">${esc(o.intro)}</p>${fresh?`<button type="button" class="v92-go v92-first" onclick="v95New('${topicId}')"><span aria-hidden="true">✨</span><span><b>Yeni konuyla çalış</b><small>Aynı başlıkta yeni bir olay: yeni diyalog, yeni kalıplar · ~10 dk</small></span></button>`:''}<button type="button" class="v92-go ${fresh?'':'v92-first'}" onclick="v92Learn('${topicId}')"><span aria-hidden="true">🎧</span><span><b>${fresh?'İlk dersi tekrarla':'Adım adım öğren'}</b><small>${fresh?'Daha önce çalıştığın ders':'Dinle, kalıpları öğren, yardımla konuş, sonra serbest konuş · ~10 dk'}</small></span></button><button type="button" class="v92-go" onclick="pickRole('${topicId}')"><span aria-hidden="true">🎲</span><span><b>Rastgele durum</b><small>${n} kısa durumdan biri gelir, ${key()?'canlı ve doğal sesle konuşursun':'hemen konuşmaya başlarsın'} · 3–5 dk</small></span></button>`+(key()?`<p class="sub" style="margin:16px 0 8px">Karşındaki kişi nasıl olsun?</p><div class="row" role="group" aria-label="Karşındaki kişi">${[['mix','🎲 Karışık'],['easy','🙂 Kolay'],['hard','😤 Zor']].map(x=>`<button type="button" class="pill ${window.v93Huy()===x[0]?'good':''}" aria-pressed="${window.v93Huy()===x[0]}" onclick="v93Huy('${x[0]}');v92Topic(${'\''+topicId+'\''})">${x[1]}</button>`).join('')}</div>`:'')+(olds.length?`<h3 class="v92-h">Önceki konuların</h3>${olds.map(x=>`<div class="v94-w"><div><b>${esc(x.title)}</b><small>${esc(x.d)}</small></div><button type="button" class="pill" onclick="v95Again(${x.i})">🔁 Tekrar</button></div>`).join('')}`:'');
 }
 // v94: dizi izlerken duyulan kalıpları işaretleme · çalışılan bölümlerin kalıpları gelir, hiç yoksa 1. bölümünkiler
 const WKEY='ares_izle_v1';
@@ -557,7 +560,7 @@ window.v94Del=i=>{const o=wLoad(),x=o.own.splice(i,1)[0];wSave(o);try{const s=JS
 window.v92Tab=k=>{stopVoice();if(k)topicTab=k;else if(topicId)topicTab=topicHome(topicId)||topicTab;topicMode='list';renderRoleTopics();$('role').scrollIntoView({block:'start'})};
 window.v92Topic=id=>{stopVoice();topicId=id;topicTab=topicHome(id)||topicTab;topicMode='topic';renderRoleTopics();$('role').scrollIntoView({block:'start'})};
 window.v92Learn=id=>{document.querySelector('#nav button[data-view="sahne"]').click();window.v74Home(id);$('sahne').scrollIntoView({block:'start'})};
-window.v92Open=(tab,id)=>{document.querySelector('#nav button[data-view="role"]').click();if(id)v92Topic(id);else v92Tab(tab||topicTab)};
+window.v92Open=(tab,id)=>{$('friends').style.display='none';document.querySelector('#nav button[data-view="role"]').click();if(id)v92Topic(id);else v92Tab(tab||topicTab)};
 window.pickRole=id=>{stopVoice();const pool=ARES_SITS(id,roles,abroad);if(!pool.length)return;topicId=id;state.role=smartPick('role',pool,state.role);markScenarioSeen('role',state.role);state.roleChat=[];save();if(key()&&window.v93Sit){document.querySelector('#nav button[data-view="sahne"]').click();if(window.v93Sit(id,state.role)){topicMode='topic';return}document.querySelector('#nav button[data-view="role"]').click()}topicMode='chat';topicId=id;$('roleFeedback').style.display='none';hideSampleDialogue('role');if($('roleRepeat'))$('roleRepeat').hidden=true;renderScenario('role');renderRoleTopics()}
 window.newRole=()=>pickRole(topicId)
 window.resetRole=()=>{stopVoice();state.roleChat=[];save();renderScenario('role')}
@@ -724,10 +727,16 @@ window.savePracticeRecord=kind=>{
 window.newSurprise=()=>{$('surprisePrompt').textContent=surpriseQs[Math.floor(Math.random()*surpriseQs.length)];$('surpriseText').value='';$('surpriseFeedback').style.display='none'}
 window.evalSurprise=()=>evaluatePractice('surprise')
 const emojis=['🙂','👩‍💼','🧑‍💼','👩‍🍳','🧑‍🍳','👩‍🏫','🧑‍🏫','🧔','👩','🧑'];function currentPerson(){const r=state.role;if(!r)return null;if(r.theresa)return 'Theresa';const m=String(r.role||'').match(/^([^,]+),/);const n=m&&m[1].trim();return n&&(n==='Theresa'||COURSEBOOK_PEOPLE.some(p=>p.name===n))?n:null}
-function renderPartner(){const a=$('roleAvatar');if(!a)return;state.friendPhotos=state.friendPhotos||{};const who=currentPerson();if(who){const ph=state.friendPhotos[who];const pp=COURSEBOOK_PEOPLE.find(p=>p.name===who);a.innerHTML=ph?`<img class="partner-photo" src="${ph}" alt="${esc(who)}"><div class="row" style="justify-content:center;margin-top:6px"><button class="pill" type="button" onclick="removeFriendPhoto()">🗑️ ${esc(who)} fotoğrafını kaldır</button></div>`:`<div class="partner-emoji">${pp?pp.flag:'👩‍🏫'}</div><div class="sub" style="text-align:center">${esc(who)} için fotoğraf yok · 📷 Fotoğraf ile ekle</div>`;return}if(state.partner==='photo'&&state.photo)a.innerHTML=`<img class="partner-photo" src="${state.photo}">`;else if(state.partner==='emoji')a.innerHTML=`<div class="partner-emoji">${state.emoji}</div>`;else a.innerHTML='<div class="partner-silhouette"></div>'}
-window.removeFriendPhoto=()=>{const who=currentPerson();if(!who||!state.friendPhotos)return;delete state.friendPhotos[who];save();renderPartner();if(typeof renderFriendPeople==='function')renderFriendPeople()}
+// v95: fotoğraflar ares_foto_v1 içinde {isim:{u:resim,t:zaman}}; eşitlemede isim isim birleşir, silinen u:'' olarak kalır
+const FKEY='ares_foto_v1';
+function fLoad(){try{return JSON.parse(localStorage.getItem(FKEY)||'{}')||{}}catch(e){return {}}}
+function fGet(n){const x=fLoad()[n];return x&&x.u||''}
+function fSet(n,u){const o=fLoad();o[n]={u,t:Date.now()};try{localStorage.setItem(FKEY,JSON.stringify(o));localStorage.setItem('ares_sync_dirty_at_v1',String(Date.now()));return true}catch(e){alert('Fotoğraf kaydedilemedi: cihazda yer kalmamış olabilir.');return false}}
+(()=>{const old=state.friendPhotos;if(!old||!Object.keys(old).length)return;const o=fLoad();Object.keys(old).forEach(n=>{if(old[n]&&!o[n])o[n]={u:old[n],t:1}});try{localStorage.setItem(FKEY,JSON.stringify(o));delete state.friendPhotos;localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}})();
+function renderPartner(){const a=$('roleAvatar');if(!a)return;const who=currentPerson();if(who){const ph=fGet(who);const pp=COURSEBOOK_PEOPLE.find(p=>p.name===who);a.innerHTML=ph?`<img class="partner-photo" src="${ph}" alt="${esc(who)}"><div class="row" style="justify-content:center;margin-top:6px"><button class="pill" type="button" onclick="removeFriendPhoto()">🗑️ ${esc(who)} fotoğrafını kaldır</button></div>`:`<div class="partner-emoji">${pp?pp.flag:'👩‍🏫'}</div><div class="sub" style="text-align:center">${esc(who)} için fotoğraf yok · 📷 Fotoğraf ile ekle</div>`;return}if(state.partner==='photo'&&state.photo)a.innerHTML=`<img class="partner-photo" src="${state.photo}">`;else if(state.partner==='emoji')a.innerHTML=`<div class="partner-emoji">${state.emoji}</div>`;else a.innerHTML='<div class="partner-silhouette"></div>'}
+window.removeFriendPhoto=()=>{const who=currentPerson();if(!who)return;fSet(who,'');renderPartner();if(typeof renderFriendPeople==='function')renderFriendPeople()}
 window.setPartner=p=>{state.partner=p;save();renderPartner()};window.setEmoji=e=>{state.partner='emoji';state.emoji=e;save();renderPartner()}
-window.loadPhoto=file=>{if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=360;c.width=s;c.height=s;const ctx=c.getContext('2d'),sc=Math.max(s/im.width,s/im.height),w=im.width*sc,h=im.height*sc;ctx.drawImage(im,(s-w)/2,(s-h)/2,w,h);const url=c.toDataURL('image/jpeg',.78);const who=currentPerson();if(who){state.friendPhotos=state.friendPhotos||{};state.friendPhotos[who]=url}else{state.photo=url;state.partner='photo'}save();renderPartner();if(typeof renderFriendPeople==='function')renderFriendPeople();const pi=$('photoInput');if(pi)pi.value=''};im.src=r.result};r.readAsDataURL(file)}
+window.loadPhoto=file=>{if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=360;c.width=s;c.height=s;const ctx=c.getContext('2d'),sc=Math.max(s/im.width,s/im.height),w=im.width*sc,h=im.height*sc;ctx.drawImage(im,(s-w)/2,(s-h)/2,w,h);const url=c.toDataURL('image/jpeg',.78);const who=currentPerson();if(who){fSet(who,url)}else{state.photo=url;state.partner='photo'}save();renderPartner();if(typeof renderFriendPeople==='function')renderFriendPeople();const pi=$('photoInput');if(pi)pi.value=''};im.src=r.result};r.readAsDataURL(file)}
 function renderMistakes(){$('mistakeList').innerHTML=state.mistakes.length?state.mistakes.map((m,i)=>`<div style="padding:10px 0;border-bottom:1px solid #ddd"><b>Sen:</b> ${esc(m.a)}<br><b>Daha doğal:</b> ${esc(m.b)} <button class="pill" onclick="removeMistake(${i})">✓ Öğrendim</button></div>`).join(''):'Henüz önemli bir düzeltme yok.'}
 window.removeMistake=i=>{state.mistakes.splice(i,1);save();renderMistakes()};window.clearMistakes=()=>{state.mistakes=[];save();renderMistakes()}
 const COURSEBOOK_PEOPLE=[
@@ -762,9 +771,9 @@ let coursebookLesson=null,coursebookPerson='Yuna';
 let friendTopic='catchup';
 const FRIEND_TOPICS={catchup:{label:'Günlük sohbet',place:'a café',goal:'Catch up naturally, ask how your friend is doing and share recent news.',starter:n=>`Hey Erhan! It's ${n}. How have you been lately?`},malta:{label:'Malta anıları',place:'Malta',goal:'Talk about memories from Malta, English classes and friends. Ask one question at a time.',starter:n=>`Hey Erhan! Do you ever miss our days in Malta?`},travel:{label:'Seyahat',place:'an online call',goal:'Discuss past trips and future travel ideas, ask natural follow-up questions.',starter:n=>`Hey Erhan! Have you travelled anywhere interesting recently?`},plans:{label:'Hafta sonu planları',place:'a friendly chat',goal:'Talk about weekend plans and invite your friend to do something.',starter:n=>`Hey Erhan! Do you have any plans for the weekend?`}};
 window.setFriendTopic=t=>{if(!FRIEND_TOPICS[t])return;friendTopic=t;const el=$('friendTopicStatus');if(el)el.textContent='Seçili: '+FRIEND_TOPICS[t].label;};
-function renderFriendPeople(){const el=$('friendPersonGrid');if(!el)return;el.innerHTML=COURSEBOOK_PEOPLE.filter(p=>p.name!=='Erhan').map(p=>`<button class="topic" style="padding:16px;text-align:left" onclick="launchFriendChat('${p.name.replace(/'/g,"\'")}')">${state.friendPhotos&&state.friendPhotos[p.name]?`<img src="${state.friendPhotos[p.name]}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block">`:`<span style="font-size:26px">${p.flag}</span><br>`}<b>${esc(p.name)}</b><br><span class="sub">${esc(p.country)}</span></button>`).join('')+`<button class="topic" style="padding:16px;text-align:left" onclick="launchTheresaCheck('1.4')"><span style="font-size:26px">👩‍🏫</span><br><b>Theresa</b><br><span class="sub">Öğretmenle pratik</span></button>`;}
-window.launchFriendChat=name=>{if(!window.ARES_FRIENDS_ALLOWED){alert("Bu bölüm için yönetici izni gerekiyor.");return;}const person=COURSEBOOK_PEOPLE.find(p=>p.name===name);if(!person)return;const topic=FRIEND_TOPICS[friendTopic];coursebookTeacherMode=false;coursebookLesson=null;state.role={cat:'Friends · '+topic.label,place:topic.place,role:`${person.name}, a friendly English-speaking classmate from ${person.country}`,p:topic.goal,starter:topic.starter(person.name)};state.roleChat=[];save();document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));$('role').classList.add('active');document.querySelector('#nav button[data-view="friends"]')?.classList.add('active');$('rolePageTitle').textContent='👥 '+person.name+' ile Sohbet';$('rolePageSub').textContent='Ares, '+person.name+' rolünde konuşur; gerçek kişiye mesaj gönderilmez.';$('roleControlCard').style.display='none';$('coursebookRoleBar').innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><b>👥 '+esc(person.name)+' · '+esc(topic.label)+'</b><button class="pill" onclick="openFriendsHome()">← Arkadaşlar</button></div></div>';renderScenario('role');$('roleText')?.focus();};
-window.openFriendsHome=()=>{if(!window.ARES_FRIENDS_ALLOWED){alert("Bu bölüm için yönetici izni gerekiyor.");return;}stopVoice();document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));$('friends').classList.add('active');document.querySelector('#nav button[data-view="friends"]')?.classList.add('active');renderFriendPeople();};
+function renderFriendPeople(){const el=$('friendPersonGrid');if(!el)return;const rank=p=>fGet(p.name)?0:p.country==='Türkiye'?1:2;/* fotoğraflılar, sonra Türkiye'dekiler üstte */el.innerHTML=COURSEBOOK_PEOPLE.filter(p=>p.name!=='Erhan').sort((a,b)=>rank(a)-rank(b)).map(p=>`<button class="topic" style="padding:14px;text-align:left" onclick="launchFriendChat('${p.name.replace(/'/g,"\'")}')">${fGet(p.name)?`<img src="${fGet(p.name)}" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;display:block">`:`<span style="font-size:26px">${p.flag}</span><br>`}<b>${esc(p.name)}</b><br><span class="sub">${esc(p.country)}</span></button>`).join('')+`<button class="topic" style="padding:16px;text-align:left" onclick="launchTheresaCheck('1.4')"><span style="font-size:26px">👩‍🏫</span><br><b>Theresa</b><br><span class="sub">Öğretmenle pratik</span></button>`;}
+window.launchFriendChat=name=>{if(!window.ARES_FRIENDS_ALLOWED){alert("Bu bölüm için yönetici izni gerekiyor.");return;}const person=COURSEBOOK_PEOPLE.find(p=>p.name===name);if(!person)return;const topic=FRIEND_TOPICS[friendTopic];coursebookTeacherMode=false;coursebookLesson=null;state.role={cat:'Friends · '+topic.label,place:topic.place,role:`${person.name}, a friendly English-speaking classmate from ${person.country}`,p:topic.goal,starter:topic.starter(person.name)};state.roleChat=[];save();$('friends').style.display='none';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));$('role').classList.add('active');document.querySelector('#nav button[data-view="friends"]')?.classList.add('active');$('rolePageTitle').textContent='👥 '+person.name+' ile Sohbet';$('rolePageSub').textContent='Ares, '+person.name+' rolünde konuşur; gerçek kişiye mesaj gönderilmez.';$('roleControlCard').style.display='none';$('coursebookRoleBar').innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><b>👥 '+esc(person.name)+' · '+esc(topic.label)+'</b><button class="pill" onclick="openFriendsHome()">← Arkadaşlar</button></div></div>';renderScenario('role');$('roleText')?.focus();};
+window.openFriendsHome=()=>{if(!window.ARES_FRIENDS_ALLOWED){alert("Bu bölüm için yönetici izni gerekiyor.");return;}stopVoice();document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));$('friends').classList.add('active');$('friends').style.display='block';document.querySelector('#nav button[data-view="friends"]')?.classList.add('active');renderFriendPeople();$('friends').scrollIntoView({block:'start'});};
 renderFriendPeople();
 
 function coursebookPersonButtons(){return COURSEBOOK_PEOPLE.map(p=>`<button class="pill ${p.name===coursebookPerson?'good':''}" onclick="selectCoursebookPerson('${p.name.replace(/'/g,"\\'")}')">${p.flag} ${esc(p.name)}</button>`).join('')}
@@ -2044,6 +2053,7 @@ $('emojiGrid').innerHTML=emojis.map(e=>`<button onclick="setEmoji('${e}')">${e}<
  function applyAccess(ok){
    window.ARES_FRIENDS_ALLOWED=!!ok;
    if(nav)nav.style.display=ok?'block':'none';
+   const door=document.getElementById('friendsDoor');if(door)door.style.display=ok?'flex':'none';
    if(section)section.style.display=ok&&section.classList.contains('active')?'block':'none';
    if(!ok&&section?.classList.contains('active'))document.querySelector('[data-view="mission"]')?.click();
  }
@@ -2705,7 +2715,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   const P=window.ARES_PROGRAM||null;
   const pInfo=()=>P?P.info(load()):null;
   const inProg=()=>!!(S&&S.prog);
-  const variant=()=>S&&S.sit?S.sitPlan:S&&S.prog&&S.prog.plan.situation?S.prog.plan:null;
+  const variant=()=>S&&S.sit?S.sitPlan:S&&S.les?(S.step==='free'?S.les.plan:null):S&&S.prog&&S.prog.plan.situation?S.prog.plan:null;
   // v93: karşıdaki kişinin huyu. Karışık: %35 anlayışlı, %40 bahaneci/aceleci, %25 inatçı; arka arkaya aynısı gelmez.
   // Tartışma çıkabilecek konularda inatçı, bilgi alınan konularda (yol sorma, eczane…) yanlış anlayan biri gelir.
   const CONFLICT=['neighbour','flat','repair','hotel','restaurant','cafe','shopping','supermarket','airport','train'];
@@ -2728,7 +2738,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     tSet({last:k}); return k==='easy'||CONFLICT.includes(id)||SCENES[id].fam===''?k:k+(SCENES[id].fam||(FIRM.includes(id)?'Firm':'Info'));
   }
   // Adım adım çalışmanın serbest adımı: programda karakter sakin kalır, serbest çalışmada huyu değişir
-  function setTemper(){ if(!inProg()&&!S.temper&&(scene().mood||tGet().mode==='hard')) S.temper=pickTemper(S.sceneId); }
+  function setTemper(){ if(!inProg()&&!S.temper&&(S.les||scene().mood||tGet().mode==='hard')) S.temper=pickTemper(S.sceneId); }
   const temperAi=()=>S&&S.temper?'\nYour character TODAY (most important, stay consistent): '+TEMPER[S.temper].ai:'';
   const VOICES=['Kore','Aoede','Leda','Zephyr','Puck','Charon','Orus','Fenrir'];
   const sTitle=()=>{ const v=variant(); return v?v.title+' · '+scene().title:scene().title; };
@@ -3058,7 +3068,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
 
   // ---------- durum
   let S=null;
-  const scene=()=>S&&S.sit?S.sitScene:SCENES[(S&&S.sceneId)||HOME_ID||SCENE_ORDER[0]];
+  const scene=()=>S&&S.sit?S.sitScene:S&&S.les?S.les.scene:SCENES[(S&&S.sceneId)||HOME_ID||SCENE_ORDER[0]];
   const cur=()=>{ if(!S) return null; if(S.step==='guided') return scene().guided[S.i]; if(S.step==='free'&&!S.ai) return scene().free[S.i]; if(S.step==='free'&&S.ai) return S.aiTurn||null; return null; };
   function stepBar(){
     if(S.sit) return '';
@@ -3084,7 +3094,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     for(const id of SCENE_ORDER){ const d=lb[id]||''; if(!d) return id; if(best===null||d<lb[best]) best=id; }
     return best||SCENE_ORDER[0];
   }
-  function saveNext(){ const st=load(), id=todayScene(), sc=SCENES[id]; const pi=pInfo(); st.next={id,title:pi&&!pi.finished?pi.today.title:sc.title,icon:sc.icon}; if(JSON.stringify(load().next)!==JSON.stringify(st.next)) store(st); }
+  function saveNext(){ const st=load(), id=todayScene(), sc=SCENES[id]; const pi=pInfo(); st.next={id,title:pi&&!pi.finished?pi.today.title:sc.title,icon:sc.icon}; if(JSON.stringify(load().next)!==JSON.stringify(st.next)) jset(SKEY,st); }  // açılışta kendiliğinden çalışır, eşitlemeye işaretlemez
   // ---------- günlük ders (v79): 5 kelime + 1 gramer konusu · içerik assets/dersler.js
   const LS=window.ARES_LESSONS||null;
   function gErr(ids){ if(!P||!LS) return; ids=ids.filter(id=>LS.G[id]); if(ids.length) pSave(p=>{ p.gerr=p.gerr||{}; ids.forEach(id=>{ p.gerr[id]=(p.gerr[id]||0)+1; }); }); }
@@ -3230,6 +3240,93 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
       step:'',i:0,t0:Date.now(),warm:[],wi:0,fails:[],turns:0,usedHint:0,usedTr:0,ai:false,live:false,aiMsgs:[],aiTurn:null,aiCount:0,first:'free'};
     HOME_ID=id; go('free'); return true;
   };
+  // ---------- v95: her başlıkta bitmeyen yeni konu
+  // Ares (Gemini) seçilen durum için aynı biçimde yeni bir ders yazar; hazır durumlar azalınca yeni durumlar da üretir.
+  // ares_ders_v1: {cache:[son 10 ders], seen:{konu:[çalışılan durumlar]}, sits:{konu:[üretilen durumlar]}}
+  const LKEY='ares_ders_v1', LAT=/^[\x20-\x7E\u00A0-\u024F\u2010-\u2026€£]+$/;
+  const lLoad=()=>{ const o=jget(LKEY,{})||{}; o.cache=Array.isArray(o.cache)?o.cache:[]; o.seen=o.seen||{}; o.sits=o.sits||{}; return o; };
+  const lSave=o=>{ jset(LKEY,o); try{ localStorage.setItem('ares_sync_dirty_at_v1',String(Date.now())); }catch(e){} };
+  const baseSits=window.ARES_SITS; let sitArgs=window.__aresLists||[[],[]], fillBusy=false, newTok=0;
+  window.ARES_SITS=function(id,r,a){ return baseSits(id,r,a).concat(lLoad().sits[id]||[]); };
+  const pj=t=>JSON.parse((String(t).match(/[\[{][\s\S]*[\]}]/)||['null'])[0]);
+  const txt=(x,n)=>{ const t=String(x==null?'':x).replace(/\s+/g,' ').trim(); return t.length<=n?t:''; };
+  async function makeSits(id){
+    const b=SCENES[id], have=window.ARES_SITS(id,sitArgs[0],sitArgs[1]), grup=!!b.ep, names=grup?[...new Set(have.map(x=>x.who).concat(b.who))]:[];
+    const raw=await quickText('You write very short role-play situations for an adult Turkish learner of English (A2). Everyday, realistic, varied and safe: nothing sexual, violent or political, and no medicine names. Return only JSON.',
+      [{text:`Topic: "${b.title}" (${b.flow}).${grup?' It is about a group of friends; the other person must be one of: '+names.join(', ')+'.':''}
+Existing situations (do NOT repeat them or anything similar):
+${have.slice(-30).map(x=>'- '+x.p).join('\n')}
+- ${b.flow}
+Write 6 NEW situations on the same topic, each about a clearly different problem or event. "p" is written to the learner ("You…", "Your neighbour…"), max 18 simple words. "role" is the other person (${grup?'one of the names':'lower case, e.g. "neighbour"'}). "starter" is the other person's first sentence, max 12 words; it must not solve the problem.
+JSON: [{"place":"…","role":"…","p":"…","starter":"…"}]`}],3000,40000,true);
+    const st=lLoad(), old=new Set(have.map(x=>norm(x.p))), out=[];
+    (pj(raw)||[]).forEach(x=>{ let role=txt(x&&x.role,40); const place=txt(x&&x.place,40)||'here', p=txt(x&&x.p,160), starter=txt(x&&x.starter,120); if(!role||!p||!starter||!LAT.test(p+starter+role+place)||old.has(norm(p))) return;
+      const o={cat:have[0]?have[0].cat:b.title,scene:id,place,role,p,starter};
+      if(grup){ const src=have.find(h=>h.who&&norm(role).includes(norm(h.who))); if(!src) return; Object.assign(o,{who:src.who,voice:src.voice,roleAi:src.roleAi,role:src.role}); }
+      old.add(norm(p)); out.push(o); });
+    if(out.length){ st.sits[id]=(st.sits[id]||[]).concat(out).slice(-24); lSave(st); }
+    return out;
+  }
+  // Konu sayfası açılınca: denenmemiş durum azaldıysa arka planda yenilerini hazırla
+  window.v95Fill=function(id,r,a,stats){
+    sitArgs=[r,a]; if(!hasKey()||fillBusy||Date.now()<(window.v95Off||0)) return;
+    const pool=window.ARES_SITS(id,r,a), left=pool.filter(x=>!((stats[[x.cat,x.place,x.p].join('|')]||{}).plays)); if(left.length>1) return;
+    fillBusy=true; makeSits(id).catch(()=>{ window.v95Off=Date.now()+5*60000; }).finally(()=>{ fillBusy=false; });
+  };
+  function cleanLesson(j,id,sit){
+    if(!j||typeof j!=='object') return null; const b=SCENES[id], who=sit.who||sit.role.charAt(0).toUpperCase()+sit.role.slice(1);
+    const dlg=(Array.isArray(j.dialogue)?j.dialogue:[]).map(l=>Array.isArray(l)?l:[l&&l.who,l&&l.en,l&&l.tr]).map(l=>[/^you$/i.test(txt(l[0],20))?'You':who,txt(l[1],160),txt(l[2],200)]).filter(l=>l[1]&&l[2]&&LAT.test(l[1]));
+    const ph=(Array.isArray(j.phrases)?j.phrases:[]).map(p=>({en:txt(p&&p.en,90),tr:txt(p&&p.tr,120),note:txt(p&&p.note,160)})).filter(p=>p.en&&p.tr&&LAT.test(p.en)).slice(0,5);
+    const turns=(Array.isArray(j.turns)?j.turns:[]).map(t=>{ const o={ai:txt(t&&t.ai,160),aitr:txt(t&&t.aitr,200),task:txt(t&&t.task,160),start:txt(t&&t.start,60),target:txt(t&&t.target,120),alts:(Array.isArray(t&&t.alts)?t.alts:[]).map(x=>txt(x,120)).filter(Boolean).slice(0,3)};
+      if(!o.ai||!o.aitr||!o.task||!o.target||!LAT.test(o.ai+o.target)) return null;
+      o.start=o.start||o.target.split(' ').slice(0,2).join(' ')+'…';
+      o.keys=(Array.isArray(t.keys)?t.keys:[]).map(String).filter(k=>norm(k).length>2&&grade({target:'',keys:[k]},o.target).keysOk).slice(0,2);  // yalnızca doğru cevapta geçen anahtarlar
+      if(!o.keys.length) o.keys=words(o.target).slice().sort((x,y)=>y.length-x.length).slice(0,2);
+      return o; }).filter(Boolean).slice(0,5);
+    if(dlg.length<6||!dlg.some(l=>l[0]==='You')||ph.length<4||turns.length<4) return null;
+    return {title:txt(j.title,60)||b.title,intro:txt(j.intro,220),dialogue:dlg.slice(0,10),phrases:ph,turns};
+  }
+  async function makeLesson(id,sit){
+    const b=SCENES[id];
+    const sys='You write short spoken-English lessons for Erhan, an adult Turkish man (level A2, moving to B1). Natural everyday British-style English, short sentences, correct grammar, correct and natural Turkish translations. Nothing sexual, violent or political; no medicine names or doses. Return only JSON.';
+    const ask=`Topic: "${b.title}". Situation, written to the learner: "${sit.p}" Place: ${sit.place}. The other person: ${sit.roleAi||sit.role}. The other person's first words: "${sit.starter}"
+Write a lesson as JSON:
+{"title":"short Turkish title of THIS situation (max 5 words)","intro":"one Turkish sentence telling the learner (sen) what happened and what he will do",
+"dialogue":[["Other","English","Turkish"],["You","English","Turkish"], … 8 to 10 lines, alternating, starting with the other person's first words; the other person does not agree at once],
+"phrases":[{"en":"useful phrase from the dialogue","tr":"Turkish","note":"very short Turkish tip about use, meaning or a typical mistake"} ×5],
+"turns":[{"ai":"what the other person says","aitr":"Turkish","task":"Turkish instruction telling the learner exactly what to say, without giving the English","start":"first 2-3 English words…","target":"the best answer (max 12 words)","alts":["another correct answer","another correct answer"],"keys":["1 or 2 essential words that appear in every correct answer"]} ×5]}
+The 5 turns are ONE new conversation about the same situation: each "ai" line must follow naturally from the previous target, and must not copy the dialogue word for word.`;
+    for(let n=0;n<2;n++){ let j=null; try{ j=pj(await quickText(sys,[{text:ask}],7000,45000,true)); }catch(e){ if(n) throw e; } const l=cleanLesson(j,id,sit); if(l) return l; }
+    throw Error('ders eksik geldi');
+  }
+  function startLesson(rec){
+    const b=SCENES[rec.id], s=rec.sit, l=rec.l; if(!b) return; const who=s.who||s.role.charAt(0).toUpperCase()+s.role.slice(1);
+    const sc=Object.assign({},b,{title:l.title,intro:l.intro,who,voice:rec.voice,role:(s.roleAi||'a '+s.role)+' (place: '+s.place+')',mood:'',dialogue:l.dialogue,phrases:l.phrases,guided:l.turns,free:l.turns});
+    stopAll(); pfQueue=[]; HOME_ID=rec.id;
+    S={sceneId:rec.id,les:{sit:s,scene:sc,plan:{title:'Yeni konu',goal:l.intro,phrases:[],situation:'This is described from the LEARNER\'s side ("you" and "your" mean Erhan, not you): "'+s.p+'" You play the other person ('+s.role+'). Do not mention or solve his problem before he does, unless your first words already do. Your first words are: "'+s.starter+'"'}},
+      step:'',i:0,t0:Date.now(),warm:dueReview(),wi:0,fails:[],turns:0,usedHint:0,usedTr:0,ai:false,live:false,aiMsgs:[],aiTurn:null,aiCount:0,first:'listen'};
+    if(S.warm.length) goWarm(); else go('listen');
+  }
+  const toSahne=()=>{ document.querySelector('#nav button[data-view="sahne"]').click(); $('sahne').scrollIntoView({block:'start'}); };
+  window.v95New=async function(id){
+    unlockAudio(); const tok=++newTok; if(S&&S.step!=='end') stopAll(); S=null; toSahne();
+    const b=SCENES[id], ok=()=>tok===newTok&&!S&&$('sahne').classList.contains('active')&&$('v95Wait');
+    body(`<div class="card" id="v95Wait"><div class="v74-scene"><div class="v74-ico" aria-hidden="true">${b.icon}</div><div><div class="tiny">${esc(b.title.toLocaleUpperCase('tr-TR'))}</div><div class="v74-big">Yeni konun hazırlanıyor…</div><div class="sub">Diyalog, kalıplar ve sorular yazılıyor. 10–30 saniye sürebilir.</div></div></div></div>`);
+    try{
+      let st=lLoad(), pool=window.ARES_SITS(id,sitArgs[0],sitArgs[1]), seen=st.seen[id]||[], left=pool.filter(x=>!seen.includes(x.p));
+      if(!left.length){ left=await makeSits(id).catch(()=>[]); if(!ok()) return; }
+      if(!left.length) left=pool.slice().sort((x,y)=>seen.indexOf(x.p)-seen.indexOf(y.p)).slice(0,1);  // üretilemezse en eskisi
+      const sit=left[Math.floor(Math.random()*left.length)]; if(!sit) throw Error('durum bulunamadı');
+      const l=await makeLesson(id,sit);
+      const rec={id,sit,l,d:today(),voice:sit.voice||(/\b(her|she)\b/i.test(sit.p)?VOICES[Math.floor(Math.random()*4)]:VOICES[Math.floor(Math.random()*8)])};
+      st=lLoad(); st.cache=[rec].concat(st.cache.filter(x=>x.sit.p!==sit.p)).slice(0,10); st.seen[id]=(st.seen[id]||[]).filter(p=>p!==sit.p).concat(sit.p).slice(-60); lSave(st);
+      if(ok()) startLesson(rec);
+    }catch(e){
+      if(ok()) body(`<div class="card"><div class="v74-big">Yeni konu hazırlanamadı</div><p class="sub">${/quota|429|RESOURCE/i.test(e.message)?'Gemini’nin günlük ücretsiz sınırı dolmuş olabilir.':'Bağlantı yavaş ya da kesik olabilir.'} (${esc(String(e.message).slice(0,120))})</p><div class="v74-actions"><button class="pill primary" type="button" onclick="v95New('${id}')">Tekrar dene</button><button class="pill" type="button" onclick="v92Open('','${id}')">← Konuya dön</button></div></div>`);
+    }
+  };
+  window.v95Olds=id=>lLoad().cache.map((x,i)=>({i,id:x.id,title:x.l.title,d:x.d})).filter(x=>x.id===id).slice(0,5);
+  window.v95Again=function(i){ const r=lLoad().cache[i]; if(!r) return; unlockAudio(); newTok++; S=null; toSahne(); startLesson(r); };
   window.v93Again=function(){ if(S&&S.sit) window.v93Sit(S.sceneId,S.sit); };
   window.v74Start=function(first,id){
     unlockAudio(); pfQueue=[];
@@ -3446,13 +3543,13 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     return new Uint8Array(buf);
   }
   const TEXT_MODELS=()=>{ const m=(window.__aresModels||['gemini-3.8-flash','gemini-3.5-flash-lite']).slice(); return m.reverse(); }; // hafif model önce: daha hızlı
-  async function quickText(system,parts,maxTok){
+  async function quickText(system,parts,maxTok,ms,json){
     const k=window.__aresKey(); let last='';
     for(const model of TEXT_MODELS()){
       try{
-        const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
+        const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),ms||15000);
         const r=await fetch(API+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},signal:ctl.signal,
-          body:JSON.stringify({systemInstruction:{parts:[{text:system+window.ARES_RULES}]},contents:Array.isArray(parts)&&parts[0]&&parts[0].role?parts:[{role:'user',parts}],generationConfig:{maxOutputTokens:maxTok||200,temperature:.6}})});
+          body:JSON.stringify({systemInstruction:{parts:[{text:system+window.ARES_RULES}]},contents:Array.isArray(parts)&&parts[0]&&parts[0].role?parts:[{role:'user',parts}],generationConfig:Object.assign({maxOutputTokens:maxTok||200,temperature:json?.9:.6},json?{responseMimeType:'application/json'}:{})})});
         clearTimeout(tm); const d=await r.json().catch(()=>({}));
         const t=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
         if(r.ok&&t) return t; last=(d.error&&d.error.message)||('HTTP '+r.status);
@@ -3570,7 +3667,7 @@ When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11
     }catch(e){ lvStop(); lvStatus(micError(e),'err'); return; }
     LV.t0=Date.now(); LV.timer=setInterval(()=>{ if(Date.now()-LV.t0>lvMax()*60*1000){ lvDone(); window.v75LiveEnd(); } },2000);
     lvStatus(scene().who+' başlıyor…','on');
-    lvSend({realtimeInput:{text:S.sit?'(Start the role-play now. Say exactly this, in character: "'+S.sit.starter+'")':'(Start the role-play now: greet the other person in one short, natural sentence and ask your first question.)'}});
+    lvSend({realtimeInput:{text:S.sit||S.les?'(Start the role-play now. Say exactly this, in character: "'+(S.sit||S.les.sit).starter+'")':'(Start the role-play now: greet the other person in one short, natural sentence and ask your first question.)'}});
   }
   function lvFail(why){
     lvStop();
@@ -3655,7 +3752,7 @@ When the situation is finished and you have said goodbye (or after their 7th rep
       res.innerHTML=`<p>Bağlantı kurulamadı (${esc(e.message)}).</p><div class="v74-actions"><button class="pill" type="button" onclick="v74Check()">Tekrar dene</button><button class="pill" type="button" onclick="v74Offline()">İnternetsiz devam et</button></div>`;
     }
   }
-  window.v74Offline=function(){ S.sit=null; S.temper=''; S.ai=false; S.live=false; S.i=0; S.log=[]; renderTurn(); };
+  window.v74Offline=function(){ S.sit=null; if(S.les) S.les=Object.assign({},S.les,{plan:null}); S.temper=''; S.ai=false; S.live=false; S.i=0; S.log=[]; renderTurn(); };
   window.v74AiHint=async function(){
     const box=$('v74HintBox'); S.usedHint++; box.innerHTML='<p class="sub">Düşünüyorum…</p>';
     try{
@@ -3730,7 +3827,7 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
       <h3 style="margin:16px 0 4px">${fixes.length?'Bu cümleleri doğal haliyle bir kez söyle':'Düzeltmeler'}</h3>
       ${fixes.length?fixHtml(fixes):`<p class="${failed?'sub':'v74-good'}">${noFix(failed)}</p>`}
       ${fixes.length?'<p class="sub">Bir sonraki çalışmaya bu cümlelerle ısınarak başlayacağız. Tekrar listende de görünecekler.</p>':''}
-      <div class="v74-actions">${S.sit?`<button class="pill primary" type="button" onclick="pickRole('${S.sceneId}')">🎲 Başka durum</button><button class="pill" type="button" onclick="v93Again()">🔁 Aynı durum</button><button class="pill" type="button" onclick="v92Open('','${S.sceneId}')">← Konular</button>`:`<button class="pill primary" type="button" onclick="v74Home()">Bitti</button>`}${inProg()||S.sit?'':`<button class="pill" type="button" onclick="v74Start('guided','${S.sceneId}')">🔁 Sahneyi tekrar et</button>`}</div></div>`);
+      <div class="v74-actions">${S.sit?`<button class="pill primary" type="button" onclick="pickRole('${S.sceneId}')">🎲 Başka durum</button><button class="pill" type="button" onclick="v93Again()">🔁 Aynı durum</button><button class="pill" type="button" onclick="v92Open('','${S.sceneId}')">← Konular</button>`:S.les?`<button class="pill primary" type="button" onclick="v92Open('','${S.sceneId}')">Bitti</button><button class="pill" type="button" onclick="v95New('${S.sceneId}')">✨ Başka konu</button>`:`<button class="pill primary" type="button" onclick="v74Home()">Bitti</button>`}${inProg()||S.sit||S.les?'':`<button class="pill" type="button" onclick="v74Start('guided','${S.sceneId}')">🔁 Sahneyi tekrar et</button>`}</div></div>`);
     try{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&navigator.vibrate) navigator.vibrate(30); }catch(e){}
     top();
   }

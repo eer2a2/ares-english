@@ -1,3 +1,8 @@
+ARES ENGLISH v95 — BİTMEYEN KONULAR VE KAYBOLAN FOTOĞRAF (2026-12-28)
+- Çalışılmış konularda "Yeni konuyla çalış": Gemini aynı başlıkta yeni olay, diyalog, 5 kalıp ve 5 soru yazar (ares_ders_v1). Rastgele durumlar azalınca yenileri üretilir.
+- Konuşma sayfasındaki değişiklikler eşitlemeye işaretlenmiyordu, ana sayfa eski bulut kaydını üzerine yazabiliyordu: düzeltildi.
+- Arkadaş fotoğrafları ares_foto_v1 anahtarına taşındı, cihazlar arasında isim isim birleşir. Arkadaş Grubu sekmesine "Arkadaşlarımla Konuş" kapısı eklendi.
+
 ARES ENGLISH v94 — ARKADAŞ GRUBU (2026-12-27)
 - Senaryolar'a üçüncü başlık: özgün karakterlerle (Ben, Nora, Priya, Sam) 10 bölüm, 50 günlük kalıp, 30 kısa durum (assets/grup.js).
 - "Dizi izlerken": duyulan kalıbı işaretleme, duyulan cümleyi tekrar listesine ekleme. Durum: ares_izle_v1 (eşitlenir).
