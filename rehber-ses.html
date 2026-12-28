@@ -8,19 +8,22 @@ button:disabled{opacity:.5}.p{background:var(--t);border-color:var(--t);color:#f
 .e{color:#9A2C1C}
 </style></head><body><main>
 <a class="b" href="./index.html">← Ana sayfa</a><h1>🎙️ Rehber sesi</h1><p class="s">Rehber videosunun Türkçe anlatımını burada hazırlıyorsun.</p>
-<div class="c"><h2>1. Sesi seç</h2><p class="s">Dokun, aynı cümleyi o sesten dinle. En son dinlediğin seçili kalır.</p><div class="v" id="v"></div><p id="vs" class="s" aria-live="polite" style="margin:10px 0 0"></p></div>
+<div class="c"><h2>1. Sesi seç</h2><p class="s">Dokun, aynı cümleyi o sesten dinle. En son dinlediğin seçili kalır. Her sesin bölümleri ayrı saklanır, eskiler silinmez.</p><div class="v" id="v"></div><p id="vs" class="s" aria-live="polite" style="margin:10px 0 0"></p></div>
 <div class="c"><h2>2. Anlatımı hazırla</h2><p class="s">10 bölüm sırayla hazırlanır, birkaç dakika sürer. Bu sırada sayfayı kapatma.</p><button class="p" id="go">Hazırla</button><div class="bar"><i id="b"></i></div><p id="st" class="s" aria-live="polite"></p><div id="l"></div></div>
 <div class="c"><h2>3. Dosyayı indir</h2><p class="s">İnen <b>Ares-Rehber-Ses.wav</b> dosyasını Claude sohbetine ekle.</p><button class="p" id="dl" disabled>Dosyayı indir</button><p id="ds" class="s" aria-live="polite" style="margin:10px 0 0"></p></div>
 </main><script src="./assets/rehber-metin.js?v=97b"></script><script>
 (()=>{'use strict';
 const $=i=>document.getElementById(i),T=window.ARES_REHBER,R=24000,CN='ares-rehber-ses-v2';
-const V=[['Kore','Kadın 1'],['Charon','Erkek 1'],['Sulafat','Kadın 2'],['Iapetus','Erkek 2'],['Aoede','Kadın 3'],['Orus','Erkek 3']];
+// id, ad, Gemini sesi, okuyuş. 'Iapetus' eski kayıtlarla aynı kimliği taşır: hazır bölümler kaybolmaz.
+const V=[['Iapetus','Şimdiki ses (Erkek 2)','Iapetus','S'],['Iapetus-g','Aynı ses, daha genç okuyuş','Iapetus','G'],['Puck-g','Genç erkek 1','Puck','G'],['Achird-g','Genç erkek 2','Achird','G'],['Sadachbia-g','Genç erkek 3','Sadachbia','G'],['Leda-g','Genç kadın','Leda','G']];
 const MODELS=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
 const SAMPLE='Ares English’in amacı kelime ezberletmek değil, İngilizceyi konuşarak öğretmek.';
-const STYLE='Aşağıdaki Türkçe metni profesyonel bir seslendirme sanatçısı olarak oku. Kurumsal tanıtım filmi ve eğitim videosu üslubunda: kendinden emin, net, sakin ve sıcak bir ton. İstanbul Türkçesiyle, doğal vurgu ve akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Cümle aralarında kısa ve doğal duraklar ver. Metne hiçbir şey ekleme:\n\n';
+const STYLE={S:'Aşağıdaki Türkçe metni profesyonel bir seslendirme sanatçısı olarak oku. Kurumsal tanıtım filmi ve eğitim videosu üslubunda: kendinden emin, net, sakin ve sıcak bir ton. İstanbul Türkçesiyle, doğal vurgu ve akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Cümle aralarında kısa ve doğal duraklar ver. Metne hiçbir şey ekleme:\n\n',
+G:'Aşağıdaki Türkçe metni otuzlu yaşlarının başında, dinamik ve profesyonel bir sunucu olarak oku. Modern bir teknoloji uygulamasının tanıtım videosu üslubunda: genç, enerjik, net ve kendinden emin bir ton. Sesin hafif ve canlı olsun; ağır, tok ya da belgesel anlatıcısı gibi okuma. İstanbul Türkçesiyle, doğal vurguyla ve normalden biraz daha hızlı, akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Metne hiçbir şey ekleme:\n\n'};
 const key=()=>['ing_defter_api_key','ing_defter_api_key_local_backup','ing_defter_api_key_backup','gemini_api_key','api_key'].map(k=>{try{return (localStorage.getItem(k)||'').trim()}catch(e){return ''}}).find(k=>k)||'';
 let voice='',busy=false,ctx=null,src=null,parts=T.map(()=>null);
 try{voice=localStorage.getItem('ares_rehber_ses')||''}catch(e){}
+if(voice&&!V.some(x=>x[0]===voice))voice='';
 const ac=()=>{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx};
 const stop=()=>{if(src){try{src.onended=null;src.stop()}catch(e){}src=null}};
 function play(u,end){stop();const c=ac(),n=u.length>>1,d=new DataView(u.buffer,u.byteOffset,n*2),b=c.createBuffer(1,n,R),f=b.getChannelData(0);for(let i=0;i<n;i++)f[i]=d.getInt16(i*2,true)/32768;src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.onended=()=>{src=null;end&&end()};src.start()}
@@ -28,11 +31,12 @@ const url=(v,t)=>'https://rehber.invalid/'+v+'/'+encodeURIComponent(t.slice(0,60
 async function get(v,t){try{const r=await (await caches.open(CN)).match(url(v,t));return r?new Uint8Array(await r.arrayBuffer()):null}catch(e){return null}}
 async function put(v,t,u){try{await (await caches.open(CN)).put(url(v,t),new Response(u))}catch(e){}}
 async function tts(v,t,fresh){
+ const vo=V.find(x=>x[0]===v)||V[0];
  if(!fresh){const c=await get(v,t);if(c)return c}
  const k=key();if(!k)throw Error('ANAHTAR');let last='';
  for(const m of MODELS){for(let n=0;n<2;n++){
   const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),120000);
-  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',signal:ab.signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:STYLE+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:v}}}}})});
+  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',signal:ab.signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:STYLE[vo[3]]+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vo[2]}}}}})});
    const d=await r.json().catch(()=>({}));
    if(r.ok){const p=((((d.candidates||[])[0]||{}).content||{}).parts||[]).find(x=>x.inlineData&&x.inlineData.data);if(p){const s=atob(p.inlineData.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await put(v,t,u);return u}last='boş cevap'}
    else{last=(d.error&&d.error.message)||('HTTP '+r.status);if(r.status===429){last='KOTA';const w=/retry in ([\d.]+)s/i.exec((d.error&&d.error.message)||'');if(n===0&&w&&+w[1]<65){say('st','Google kısa bir ara istiyor, '+Math.ceil(+w[1])+' saniye bekliyorum…');await new Promise(z=>setTimeout(z,(+w[1]+1)*1000));continue}break}if(r.status<500)break}
