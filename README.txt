@@ -1,3 +1,6 @@
+ARES ENGLISH v97 — REHBER SESİ (2026-12-28)
+- rehber-ses.html: rehber videosunun Türkçe anlatımını kullanıcının kendi Gemini anahtarıyla hazırlar, tek WAV indirir (metin: assets/rehber-metin.js). Geçici sayfa; video bitince kaldırılacak.
+
 ARES ENGLISH v96 — PARÇA PARÇA KUR (2026-12-28)
 - Yardımlı adımda "Parça parça kur": cümle 2–5 parçaya bölünür (assets/parca.js), sıraya dizilir, sesli söylenir. 4 başarıda bir parçalar azalır (ares_parca_v1).
 - Ses adları sadeleşti, "fotoğraf yok" yazısı okunur oldu, Arkadaşlarımla Konuş açıklaması düzeldi.
