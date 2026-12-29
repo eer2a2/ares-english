@@ -1,3 +1,8 @@
+ARES ENGLISH v102 — CÜMLE BAĞLA (2026-12-29)
+- "Bağlaçla Cümle Kur" yenilendi, Konuşma sayfasına taşındı (assets/bagla.js). 15 bağlaç kolaydan zora: Gör → Kur → Tamamla → Söyle → Sen.
+- Zorlanılan bağlaç 1–30 gün arasında geri gelir (ares_bagla_v1). Hazır cümleler bitince yenilerini Gemini hazırlar.
+- sentence-builder.html yalnızca yeni bölüme yönlendirir. Ses kaydı ve dışa aktarma düğmeleri kaldırıldı.
+
 ARES ENGLISH v101 — KULLANIM REHBERİ (2026-12-29)
 - rehber.mp4: 3 dk 42 sn Türkçe anlatımlı, altyazılı rehber. Bugün ekranında "▶ Nasıl kullanılır?" düğmesi ve bir kez görünen kart. Video çevrimdışı saklanmaz.
 - Geçici rehber sesi sayfası kaldırıldı.

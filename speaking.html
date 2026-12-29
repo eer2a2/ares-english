@@ -26,10 +26,12 @@
 
 </style><script src="./assets/hub.js?v=85"></script></head><body>
 <div class="app"><aside class="side"><div class="brand"><h1>🐾 Ares Speaking</h1><p>Az ezber, çok konuşma</p></div><a class="home-return" href="./index.html">🏠 Ana sayfa</a><div class="nav" id="nav">
-<a class="navlink" href="./sentence-builder.html">🧩 Bağlaçla Cümle Kur</a><button class="active" data-view="sahne">🎬 Bugünkü Konuşma</button><button data-view="mission">🎯 Bugünkü Görev</button><button data-view="coach">🎤 Konuşma Koçu</button><button data-view="live">🎙️ Canlı Sohbet</button><button data-view="pron">🗣️ Telaffuz</button><button data-view="quick">⚡ Hızlı Cevap</button><button data-view="role">🎭 Senaryolar</button><button data-view="languagehub">📘 Language Hub Konuşma</button><button data-view="friends" id="friendsNavButton" style="display:none">👥 Arkadaşlarımla Konuş</button><button data-view="surprise">🎲 Sürpriz Soru</button><button data-view="mistakes">🧠 Hatalarım</button><button data-view="progress">📈 İlerleme</button></div></aside>
+<button class="active" data-view="sahne">🎬 Bugünkü Konuşma</button><button data-view="bagla">🧩 Cümle Bağla</button><button data-view="mission">🎯 Bugünkü Görev</button><button data-view="coach">🎤 Konuşma Koçu</button><button data-view="live">🎙️ Canlı Sohbet</button><button data-view="pron">🗣️ Telaffuz</button><button data-view="quick">⚡ Hızlı Cevap</button><button data-view="role">🎭 Senaryolar</button><button data-view="languagehub">📘 Language Hub Konuşma</button><button data-view="friends" id="friendsNavButton" style="display:none">👥 Arkadaşlarımla Konuş</button><button data-view="surprise">🎲 Sürpriz Soru</button><button data-view="mistakes">🧠 Hatalarım</button><button data-view="progress">📈 İlerleme</button></div></aside>
 <main class="main">
 
 <section class="view active" id="sahne"><div class="top"><div><h1>🎬 Bugünkü Konuşma</h1><div class="sub">Dinle → kalıpları al → yardımla konuş → tek başına konuş</div></div><button class="pill" onclick="setKey()">🔑 API</button></div><div id="v74Body"></div></section>
+
+<section class="view" id="bagla"><div class="top"><div><h1>🧩 Cümle Bağla</h1><div class="sub">Bir bağlaç, iki fikir, tek cümle.</div></div><button class="pill" onclick="setKey()">🔑 API</button></div><div id="v102Body"></div></section>
 
 <section class="view" id="mission"><div class="top"><div><h1>🎯 Bugünkü Görev</h1><div class="sub">15 dakikalık yoğun konuşma antrenmanı</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
 <div class="grid"><div class="card"><div class="tiny">BUGÜNÜN KALIBI</div><div class="prompt" id="dailyChunk">Let me think…</div><div class="sub" id="dailyFocusHint">Bu kalıbı bugün en az 3 farklı cevapta kullan.</div></div><div class="stat"><b id="todayTurns">0</b>Bugünkü konuşma turu</div><div class="stat"><b id="todayMinutes">0</b>Yaklaşık dakika</div></div>
@@ -85,13 +87,14 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v101</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v102</div>
 </main></div>
 <script src="./assets/ses.js?v=100"></script>
 <script src="./assets/sahneler.js?v=80"></script>
 <script src="./assets/hayat.js?v=94"></script>
 <script src="./assets/grup.js?v=94"></script>
 <script src="./assets/parca.js?v=96"></script>
+<script src="./assets/bagla.js?v=102"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
 let state={turns:0,minutes:0,mistakes:[],partner:'silhouette',emoji:'🙂',photo:'',mode:'guided',role:null,abroad:null,roleChat:[],abroadChat:[],dailyStats:{},scenarioStats:{role:{},abroad:{}},lastReports:{},lastEvalSignature:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -510,7 +513,7 @@ const SAMPLE_DIALOGUES={
  'Language school':{lines:[['Teacher','Hi. Tell me a little about yourself.'],['You','I’m Erhan. I’m from Türkiye and I work in Ankara.'],['Teacher','Why are you studying English?'],['You','I want to speak more naturally and confidently.'],['Teacher','What is the most difficult part for you?'],['You','Speaking. I understand quite well, but I can’t always answer quickly.'],['Teacher','What do you hope to improve here?'],['You','I’d like to become more confident in real conversations.']],chunks:['I want to speak more …','The most difficult part for me is …','I’d like to become more …']}
 };
 function sampleForScenario(s){const o=s.scene&&(window.ARES_SCENES||{})[s.scene];if(o)return {lines:o.dialogue,chunks:o.phrases.slice(0,3).map(x=>x.en)};return SAMPLE_DIALOGUES[s.cat]||SAMPLE_DIALOGUES.Socialising}
-window.__aresState=()=>state;window.__aresLists=[roles,abroad];window.__aresKey=key;window.__aresReport=aiReport;window.__aresModels=GEMINI_MODELS;window.__aresErr=hErr;window.__aresSample=sampleForScenario;
+window.__aresState=()=>state;window.__aresSave=()=>{touched=true;save();try{renderMistakes()}catch(e){}};window.__aresLists=[roles,abroad];window.__aresKey=key;window.__aresReport=aiReport;window.__aresModels=GEMINI_MODELS;window.__aresErr=hErr;window.__aresSample=sampleForScenario;
 window.showSampleDialogue=kind=>{
  const s=state[kind],box=$(kind+'Sample');if(!s||!box)return;
  const d=sampleForScenario(s);const lines=d.lines.map(x=>`<div class="msg ${x[0]==='You'?'me':'ai'}"><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join('');
@@ -2124,6 +2127,22 @@ $('emojiGrid').innerHTML=emojis.map(e=>`<button onclick="setEmoji('${e}')">${e}<
 #roleControlCard:not([style*="display: none"]):not([data-mode="chat"]) ~ #roleChatCard,#roleControlCard:not([data-mode="chat"]) #roleTools{display:none}
 .v92-h{margin:18px 0 8px;font-size:16px;color:#13233A}
 .v92-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.v92-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+/* v102 · Cümle Bağla */
+#bagla{max-width:760px}#bagla .v102-word{font-size:34px;font-weight:800;color:#13233A;line-height:1.15;margin-top:6px}#bagla .v102-mean{font-size:18px;color:#17605F;font-weight:700;margin-bottom:6px}
+#bagla .v102-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#bagla .v102-act[hidden],#bagla .v102-note[hidden]{display:none}#bagla .v102-act .pill{min-height:46px}#bagla .v102-main{flex:1 1 160px;font-size:16px;font-weight:700}
+#bagla .v102-bar{display:flex;gap:8px;align-items:center;margin:14px 0 0}#bagla .v102-x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #E3DED2;background:#fff;color:#13233A;font-size:16px}
+#bagla .v102-steps{display:flex;gap:4px;flex:1;min-width:0}#bagla .v102-steps span{flex:1 1 auto;text-align:center;font-size:12px;font-weight:700;padding:9px 3px;border-radius:10px;background:#fff;border:1px solid #E3DED2;color:#5B6472;white-space:nowrap}#bagla .v102-steps .on{background:#17605F;border-color:#17605F;color:#fff}#bagla .v102-steps .done{background:#E4F1EF;border-color:#cfe4e0;color:#17605F}
+#bagla .v102-line{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 8px;align-items:center;min-height:46px}#bagla .v102-line b,#bagla .v102-tray button{font-size:18px;font-weight:600;padding:10px 13px;border-radius:12px;line-height:1.25}
+#bagla .v102-line .a,#bagla .v102-key .a{background:#DDEFEC;color:#0F4746}#bagla .v102-line .c,#bagla .v102-key .c{background:#B4432B;color:#fff}#bagla .v102-line .b,#bagla .v102-key .b{background:#E3E8F3;color:#1F3358}
+#bagla .v102-line i{min-width:52px;text-align:center;padding:9px 12px;border-radius:12px;border:2px dashed #C9C2B2;color:#5B6472;font-style:normal;font-size:18px}
+#bagla .v102-key{display:flex;gap:6px;flex-wrap:wrap}#bagla .v102-key span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px}#bagla .v102-tr{font-size:16px}
+#bagla .v102-tray{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#bagla .v102-tray button{border:1px solid #BFB8A8;background:#FBF7EE;color:#13233A;min-height:48px;box-shadow:0 2px 0 #DDD5C3}
+#bagla .v102-start{font-size:22px;font-weight:700;color:#13233A;line-height:1.35;margin:8px 0}#bagla .v102-start i{color:#B4432B;font-style:normal}
+#bagla .v102-ideas{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}#bagla .v102-ideas button{border:1px solid #D8D1C1;background:#fff;border-radius:12px;padding:10px 13px;min-height:44px;font-size:15px;color:#13233A;text-align:left}#bagla .v102-ideas .on{border-color:#17605F;background:#EEF7F5}#bagla .v102-ideas b{display:block;font-size:17px;color:#17605F;margin-top:2px}
+#bagla .v102-note{margin:12px 0;padding:12px 14px;border-radius:12px;background:#F6F1E4;font-size:16px;color:#13233A;line-height:1.45}#bagla .v102-note .pill{padding:4px 10px}#bagla .v102-ok{color:#17605F;font-weight:800;font-size:17px;margin:12px 0 4px}#bagla .v74-miss{background:#FCE9A9;border-radius:4px;padding:0 3px}
+#bagla #v102Res{scroll-margin:20px 0 90px}#bagla .v102-count{font-size:15px;color:#5B6472}#bagla .v102-count b{color:#13233A}#bagla .v102-g{margin:18px 0 8px}#bagla .v102-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+#bagla .v102-grid button{position:relative;text-align:left;border:1px solid #E3DED2;background:#fff;border-radius:12px;padding:11px 12px;min-height:62px;color:#13233A}#bagla .v102-grid b{display:block;font-size:17px}#bagla .v102-grid small{display:block;font-size:13px;color:#5B6472;margin-top:2px}#bagla .v102-grid .done{background:#EEF7F5;border-color:#cfe4e0}#bagla .v102-grid em{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;font-weight:800;color:#17605F}
+#bagla .v102-b{max-width:88%;padding:10px 14px;border-radius:14px;margin:8px 0;font-size:17px;line-height:1.4}#bagla .v102-b.ai{background:#F1ECE0;color:#13233A}#bagla .v102-b.me{background:#17605F;color:#fff;margin-left:auto}#bagla .v102-b small{display:block;font-size:14px;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff55}
 .v94-w{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EEE9DE}.v94-w b{display:block;font-size:16px}.v94-w small{color:#5B6472;font-size:13px}.v94-w .pill{flex:none}
 .v92-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;border:1px solid #E3DED2;background:#fff;text-align:left;color:#13233A;min-height:104px}
 .v92-card span{font-size:26px}.v92-card b{font-size:15px;line-height:1.3}.v92-card small,.v92-top small,.v92-go small{color:#5B6472;font-size:13px}
@@ -2966,6 +2985,8 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     if((m=/^v74PS(\d+)$/.exec(outId))) return window.v74PCheck(+m[1]);
     if((m=/^v74FS(\d+)$/.exec(outId))) return window.v74FCheck(+m[1]);
     if(outId==='v79Ans') return window.v79Check();
+    if(outId==='v102Ans') return window.v102Check();
+    if(outId==='v102Tr') return window.v102Translate();
     if(outId==='v74WarmText') return window.v74WarmCheck();
     if(outId==='v74TrText') return window.v74Translate();
     if(outId==='v74Ans'&&S&&!S.ai) return window.v74Check();
@@ -3864,13 +3885,19 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
     r.innerHTML=passPct(f.better,p)?'<p class="v74-good">✓ Çok iyi!</p>':`<p class="sub">Sarı kelimeler duyulmadı (%${p}). Bir daha dene.</p>`;
   };
 
+  // Cümle Bağla (assets/bagla.js) aynı mikrofonu, sesi ve kontrolü kullanır
+  window.__aresKonus={hasKey,words,norm,overlap,passPct,marked,secondEar,misheard,micStop,say:(t,w)=>say(t,w||'me'),betterEar:useBetterEar,stop:stopAll,
+    ask:quickText,
+    mistake:(a,b)=>{ const m=window.__aresState&&window.__aresState(); if(!m||!a||!b||m.mistakes.some(x=>x.a===a&&x.b===b)) return; m.mistakes.push({a,b,created:new Date().toLocaleDateString('en-CA')}); if(m.mistakes.length>30) m.mistakes=m.mistakes.slice(-30); window.__aresSave&&window.__aresSave(); }};
+
   // ---------- başlat
   function init(){
     if(!$('sahne')) return;
     document.querySelectorAll('#nav button[data-view]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.view==='sahne'){ if(!S||S.step==='end') renderHome(); } else { stopAll(); endSession(); try{ lvStop(); }catch(e){} } }));
     renderHome(new URLSearchParams(location.search).get('scene')); syncWait();
     const v=new URLSearchParams(location.search).get('view');
-    if(v==='sahne'){ const b=document.querySelector('#nav button[data-view="sahne"]'); if(b) b.click(); }
+    document.querySelector('#nav button[data-view="bagla"]').addEventListener('click',()=>window.v102Open());
+    if(v==='sahne'||v==='bagla'){ const b=document.querySelector('#nav button[data-view="'+v+'"]'); if(b) b.click(); }
     window.addEventListener('pagehide',()=>{ stopAll(); endSession(); try{ lvStop(); }catch(e){} });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0)); else setTimeout(init,0);
