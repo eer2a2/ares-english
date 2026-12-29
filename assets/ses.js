@@ -1,4 +1,4 @@
-/* Ares English — ortak doğal ses isteği (v100). index.html, speaking.html ve rehber-ses.html kullanır.
+/* Ares English — ortak doğal ses isteği (v100). index.html ve speaking.html kullanır.
    Her modelin günlük hakkı ayrı: biri dolunca sıradakine geçilir. Dolan model, Google'ın yenileme saatine
    (Pasifik gece yarısı, Türkiye'de sabah 10–11) kadar yeniden denenmez.
    ARES_SES.al({key,text,voice,style,models,ms,wait}) → PCM16 24 kHz Uint8Array; olmazsa hata: day | busy | badkey | net | slow | fail */
