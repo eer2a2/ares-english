@@ -85,8 +85,9 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v99</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v100</div>
 </main></div>
+<script src="./assets/ses.js?v=100"></script>
 <script src="./assets/sahneler.js?v=80"></script>
 <script src="./assets/hayat.js?v=94"></script>
 <script src="./assets/grup.js?v=94"></script>
@@ -2812,9 +2813,8 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   // (ikinci seferde anında çalar). Anahtar yoksa, istek yavaşsa ya da kota dolduysa cihazın en iyi sesi kullanılır.
   let playToken=0, listToken=0;
   const API='https://generativelanguage.googleapis.com/v1beta/models/';
-  const TTS_MODELS=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
   const TTS_CACHE='ares-tts-v1';
-  const ttsMem=new Map(); let ttsOffUntil=0, ttsModelIdx=0;
+  const ttsMem=new Map();  // istek ve model sırası: assets/ses.js
   let AC=null, curSrc=null;
   const hasKey=()=>!!(window.__aresKey&&window.__aresKey());
   function actx(){
@@ -2836,26 +2836,13 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     const id=voice+'|'+text;
     if(ttsMem.has(id)) return ttsMem.get(id);
     try{ if('caches' in window){ const c=await caches.open(TTS_CACHE); const r=await c.match(ckey(voice,text)); if(r){ const u=new Uint8Array(await r.arrayBuffer()); ttsMem.set(id,u); return u; } } }catch(e){}
-    const k=window.__aresKey&&window.__aresKey(); if(!k||Date.now()<ttsOffUntil) return null;
+    const k=window.__aresKey&&window.__aresKey(); if(!k||!window.ARES_SES.hak()) return null;
     const p=(async()=>{
-      for(let i=ttsModelIdx;i<TTS_MODELS.length;i++){
-        try{
-          const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
-          const r=await fetch(API+TTS_MODELS[i]+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},signal:ctl.signal,
-            body:JSON.stringify({contents:[{parts:[{text:'Say this naturally and clearly, like a real person in a friendly everyday conversation: '+text}]}],
-              generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})});
-          clearTimeout(tm);
-          if(r.status===429){ ttsOffUntil=Date.now()+10*60*1000; return null; }
-          if(!r.ok){ if(r.status===404||r.status===400){ ttsModelIdx=i+1; continue; } return null; }
-          const d=await r.json().catch(()=>({}));
-          const part=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts||[]).find(x=>x.inlineData&&x.inlineData.data);
-          if(!part) return null;
-          const u=b64bytes(part.inlineData.data);
-          try{ if('caches' in window){ const c=await caches.open(TTS_CACHE); await c.put(ckey(voice,text),new Response(u)); } }catch(e){}
-          ttsMem.set(id,u); return u;
-        }catch(e){ return null; }
-      }
-      return null;
+      try{
+        const u=await window.ARES_SES.al({key:k,text,voice,ms:20000,style:'Natural and clear, like a real person in a friendly everyday conversation'});
+        try{ if('caches' in window){ const c=await caches.open(TTS_CACHE); await c.put(ckey(voice,text),new Response(u)); } }catch(e){}
+        ttsMem.set(id,u); return u;
+      }catch(e){ return null; }
     })();
     ttsMem.set(id,p);
     const u=await p; if(!u) ttsMem.delete(id);
@@ -2908,7 +2895,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     try{ micStop(); window.stopVoice&&window.stopVoice(); }catch(e){}
     text=String(text||'').replace(/…/g,'').trim(); if(!text) return;
     const voice=vo||(who==='ai'?staffVoice():youVoice());
-    if(hasKey()&&Date.now()>=ttsOffUntil){
+    if(hasKey()&&window.ARES_SES.hak()){
       const u=await Promise.race([ttsBytes(text,voice),new Promise(r=>setTimeout(()=>r('slow'),10000))]);
       if(tok!==playToken) return;
       if(u&&u!=='slow'){ const ok=await playBytes(u,tok); if(ok) return; }
@@ -2921,7 +2908,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
   // Arka planda önceden indir (yalnızca karşı tarafın replikleri; kota dostu)
   let pfQueue=[], pfBusy=false;
   function prefetch(lines){ if(!hasKey()) return; lines.forEach(t=>{ if(t) pfQueue.push(String(t).replace(/…/g,'').trim()); }); if(!pfBusy) pfRun(); }
-  async function pfRun(){ pfBusy=true; while(pfQueue.length&&Date.now()>=ttsOffUntil){ const t=pfQueue.shift(); try{ await ttsBytes(t,staffVoice()); }catch(e){} } pfQueue=[]; pfBusy=false; }
+  async function pfRun(){ pfBusy=true; while(pfQueue.length&&window.ARES_SES.hak()){ const t=pfQueue.shift(); try{ await ttsBytes(t,staffVoice()); }catch(e){} } pfQueue=[]; pfBusy=false; }
   function stopAll(){ playToken++; listToken++; try{speechSynthesis.cancel()}catch(e){} stopAudio(); try{ micStop(); window.stopVoice&&window.stopVoice(); }catch(e){} }
 
   // Mikrofon (v74.3): iPhone Safari'de bir ses tanıma oturumu bittikten sonra açılan yeni oturum başlıyor ama hiç
@@ -3626,7 +3613,7 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
   }
 
   // ---------- 4. adım: Gemini Live ile gerçek zamanlı, doğal sesli konuşma
-  const LIVE_MODELS=['gemini-3.1-flash-live-preview','gemini-2.5-flash-native-audio-preview-12-2025'];
+  const LIVE_MODELS=['gemini-3.8-live','gemini-3.1-flash-live-preview'];  // Canlı Sohbet ile aynı sıra
   const WS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=';
   const LV={ws:null,mic:null,ctx:null,playAt:0,srcs:[],setup:false,idx:0,cur:{user:null,ai:null},userTurns:0,closing:false,timer:null,t0:0,done:false,failT:null};
   function lvStatus(t,cls){ const e=$('v75StT'), w=$('v75St'); if(e) e.textContent=t; if(w) w.className='v75-st'+(cls?' '+cls:''); }
