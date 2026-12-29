@@ -626,6 +626,25 @@ function removeMistake(en){
   progress.mistakes = progress.mistakes.filter(m=>m.en!==en);
 }
 
+// ---------- v101: kullanım rehberi videosu (rehber.mp4) ----------
+const GUIDE_KEY='ares_rehber_v1';
+function guideSeen(){ try{ localStorage.setItem(GUIDE_KEY,'1'); }catch(e){} document.querySelectorAll('.v101-card').forEach(x=>x.remove()); }
+function aresGuideCard(){
+  let seen=''; try{ seen=localStorage.getItem(GUIDE_KEY); }catch(e){} if(seen) return '';
+  return `<div class="v101-card"><button type="button" onclick="aresGuide()"><i aria-hidden="true">▶</i><span><b>Uygulamayı 4 dakikada tanı</b><small>Menüler ve nasıl çalışacağın, sesli anlatım</small></span></button><button type="button" class="x" aria-label="Kapat" onclick="aresGuideSeen()">✕</button></div>`;
+}
+window.aresGuideSeen=guideSeen;
+window.aresGuide=function(){
+  if(document.getElementById('ares-guide')) return; try{ ARES_TTS.stop(); }catch(e){}
+  const back=document.activeElement, d=document.createElement('div'); d.id='ares-guide'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Kullanım rehberi');
+  d.innerHTML='<button type="button">✕ Kapat</button><video src="./rehber.mp4?v=101" controls playsinline preload="metadata"></video>';
+  const v=d.querySelector('video'), b=d.querySelector('button'), close=()=>{ v.pause(); v.removeAttribute('src'); v.load(); d.remove(); document.removeEventListener('keydown',esc_); if(back&&back.focus) back.focus(); }, esc_=e=>{ if(e.key==='Escape') close(); };
+  b.onclick=close; document.addEventListener('keydown',esc_);
+  v.addEventListener('playing',guideSeen,{once:true}); v.addEventListener('ended',close);
+  v.addEventListener('error',()=>{ if(!v.getAttribute('src')||d.querySelector('p')) return; const p=document.createElement('p'); p.textContent='Video açılamadı. İnternet bağlantını kontrol edip tekrar dene.'; v.replaceWith(p); });
+  document.body.appendChild(d); b.focus(); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
+};
+
 // ---------- dates / streak ----------
 function todayStr(){
   const d = new Date();
@@ -4478,7 +4497,7 @@ function viewStudyHome(){
   const pt=progress.placementTest;
   const lvChip = pt && pt.cefr ? `<button type="button" class="v66-streak v69-level" onclick="navigate('placementtest')">🎯 Seviyen: ${esc(pt.cefr)}</button>` : '';
   const heroCls = showProgress ? 'study-hero v78-extra' : 'study-hero';
-  return `${v74TalkCard()}${window.aresReminderCard?window.aresReminderCard():''}${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="${heroCls}">
+  return `${v74TalkCard()}${aresGuideCard()}${window.aresReminderCard?window.aresReminderCard():''}${(streak>0||lvChip)?`<div class="v69-chiprow">${streak>0?`<div class="v66-streak">🔥 ${streak} gündür çalışıyorsun</div>`:''}${lvChip}</div>`:''}<section class="${heroCls}">
     <p class="study-kicker">${showProgress?'İsteğe bağlı · Ders çalışması':'Bugünkü çalışma'}</p>
     <p class="v66-hero-kicker">${esc(kicker)}</p>
     <h2>${esc(title)}</h2><p>${esc(detail)}</p>
@@ -9696,6 +9715,7 @@ function updateTopActionButton(){
   const back = document.getElementById('app-back-btn');
   if(back) back.hidden = appBackStack.length === 0;
   const home=document.getElementById('ares-home-btn'); if(home) home.hidden = currentView==='dashboard';
+  const guide=document.getElementById('ares-guide-btn'); if(guide) guide.hidden = currentView!=='dashboard';
   const btn=document.getElementById('close-app-btn');
   if(!btn) return;
   const isHome=(currentView==='dashboard');
