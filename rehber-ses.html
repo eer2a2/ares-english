@@ -9,19 +9,20 @@ button:disabled{opacity:.5}.p{background:var(--t);border-color:var(--t);color:#f
 </style></head><body><main>
 <a class="b" href="./index.html">← Ana sayfa</a><h1>🎙️ Rehber sesi</h1><p class="s">Rehber videosunun Türkçe anlatımını burada hazırlıyorsun.</p>
 <div class="c"><h2>1. Sesi seç</h2><p class="s">Dokun, aynı cümleyi o sesten dinle. En son dinlediğin seçili kalır. Her sesin bölümleri ayrı saklanır, eskiler silinmez.</p><div class="v" id="v"></div><p id="vs" class="s" aria-live="polite" style="margin:10px 0 0"></p></div>
-<div class="c"><h2>2. Anlatımı hazırla</h2><p class="s">10 bölüm sırayla hazırlanır, birkaç dakika sürer. Bu sırada sayfayı kapatma.</p><button class="p" id="go">Hazırla</button><div class="bar"><i id="b"></i></div><p id="st" class="s" aria-live="polite"></p><div id="l"></div></div>
+<div class="c"><h2>2. Anlatımı hazırla</h2><p class="s">Bölümler sırayla hazırlanır, birkaç dakika sürer. Bu sırada sayfayı kapatma.</p><button class="p" id="go">Hazırla</button><div class="bar"><i id="b"></i></div><p id="st" class="s" aria-live="polite"></p><div id="l"></div></div>
 <div class="c"><h2>3. Dosyayı indir</h2><p class="s">İnen <b>Ares-Rehber-Ses.wav</b> dosyasını Claude sohbetine ekle.</p><button class="p" id="dl" disabled>Dosyayı indir</button><p id="ds" class="s" aria-live="polite" style="margin:10px 0 0"></p></div>
-</main><script src="./assets/rehber-metin.js?v=97b"></script><script>
+</main><script src="./assets/ses.js?v=100"></script><script src="./assets/rehber-metin.js?v=97b"></script><script>
 (()=>{'use strict';
-const $=i=>document.getElementById(i),T=window.ARES_REHBER,R=24000,CN='ares-rehber-ses-v2';
+const $=i=>document.getElementById(i),TEN=window.ARES_REHBER,R=24000,CN='ares-rehber-ses-v2';
 // id, ad, Gemini sesi, okuyuş. 'Iapetus' eski kayıtlarla aynı kimliği taşır: hazır bölümler kaybolmaz.
-const V=[['Iapetus','Şimdiki ses (Erkek 2)','Iapetus','S'],['Iapetus-g','Aynı ses, daha genç okuyuş','Iapetus','G'],['Puck-g','Genç erkek 1','Puck','G'],['Achird-g','Genç erkek 2','Achird','G'],['Sadachbia-g','Genç erkek 3','Sadachbia','G'],['Leda-g','Genç kadın','Leda','G']];
-const MODELS=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
+const V=[['Iapetus','Şimdiki ses (Erkek 2)','Iapetus','S'],['Iapetus-y','Aynı ses, daha genç okuyuş','Iapetus','G'],['Puck-y','Genç erkek 1','Puck','G'],['Achird-y','Genç erkek 2','Achird','G'],['Sadachbia-y','Genç erkek 3','Sadachbia','G'],['Leda-y','Genç kadın','Leda','G']];
 const SAMPLE='Ares English’in amacı kelime ezberletmek değil, İngilizceyi konuşarak öğretmek.';
-const STYLE={S:'Aşağıdaki Türkçe metni profesyonel bir seslendirme sanatçısı olarak oku. Kurumsal tanıtım filmi ve eğitim videosu üslubunda: kendinden emin, net, sakin ve sıcak bir ton. İstanbul Türkçesiyle, doğal vurgu ve akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Cümle aralarında kısa ve doğal duraklar ver. Metne hiçbir şey ekleme:\n\n',
-G:'Aşağıdaki Türkçe metni otuzlu yaşlarının başında, dinamik ve profesyonel bir sunucu olarak oku. Modern bir teknoloji uygulamasının tanıtım videosu üslubunda: genç, enerjik, net ve kendinden emin bir ton. Sesin hafif ve canlı olsun; ağır, tok ya da belgesel anlatıcısı gibi okuma. İstanbul Türkçesiyle, doğal vurguyla ve normalden biraz daha hızlı, akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Metne hiçbir şey ekleme:\n\n'};
+const STYLE={S:'Aşağıdaki Türkçe metni profesyonel bir seslendirme sanatçısı olarak oku. Kurumsal tanıtım filmi ve eğitim videosu üslubunda: kendinden emin, net, sakin ve sıcak bir ton. İstanbul Türkçesiyle, doğal vurgu ve akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Cümle aralarında kısa ve doğal duraklar ver. Metne hiçbir şey ekleme.',
+G:'Aşağıdaki Türkçe metni otuzlu yaşlarının başında, dinamik ve profesyonel bir sunucu olarak oku. Modern bir teknoloji uygulamasının tanıtım videosu üslubunda: genç, enerjik, net ve kendinden emin bir ton. Sesin hafif ve canlı olsun; ağır, tok ya da belgesel anlatıcısı gibi okuma. İstanbul Türkçesiyle, doğal vurguyla ve normalden biraz daha hızlı, akıcı bir tempoyla oku; heceleme, abartma, laubali olma. Metne hiçbir şey ekleme.'};
 const key=()=>['ing_defter_api_key','ing_defter_api_key_local_backup','ing_defter_api_key_backup','gemini_api_key','api_key'].map(k=>{try{return (localStorage.getItem(k)||'').trim()}catch(e){return ''}}).find(k=>k)||'';
-let voice='',busy=false,ctx=null,src=null,parts=T.map(()=>null);
+// Yeni modelde 10 bölüm 4 istekte alınır: günlük hak yetsin, ton da bölümler arasında değişmesin
+const FOUR=[[0,3,'Açılış, Bugün, Dersler'],[3,6,'Pratik, Senaryolar, İlerleme'],[6,8,'Günlük düzen, Bir sahne'],[8,10,'Cümle kurma ve kapanış']].map(x=>[x[2],TEN.slice(x[0],x[1]).map(y=>y[1]).join(' <long pause> ')]);
+let T=TEN,voice='',busy=false,ctx=null,src=null,parts=T.map(()=>null);
 try{voice=localStorage.getItem('ares_rehber_ses')||''}catch(e){}
 if(voice&&!V.some(x=>x[0]===voice))voice='';
 const ac=()=>{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx};
@@ -30,24 +31,17 @@ function play(u,end){stop();const c=ac(),n=u.length>>1,d=new DataView(u.buffer,u
 const url=(v,t)=>'https://rehber.invalid/'+v+'/'+encodeURIComponent(t.slice(0,60))+t.length;
 async function get(v,t){try{const r=await (await caches.open(CN)).match(url(v,t));return r?new Uint8Array(await r.arrayBuffer()):null}catch(e){return null}}
 async function put(v,t,u){try{await (await caches.open(CN)).put(url(v,t),new Response(u))}catch(e){}}
+const OLD=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'],NEW=['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts'];
 async function tts(v,t,fresh){
- const vo=V.find(x=>x[0]===v)||V[0];
- if(!fresh){const c=await get(v,t);if(c)return c}
- const k=key();if(!k)throw Error('ANAHTAR');let last='';
- for(const m of MODELS){for(let n=0;n<2;n++){
-  const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),120000);
-  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',signal:ab.signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:STYLE[vo[3]]+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vo[2]}}}}})});
-   const d=await r.json().catch(()=>({}));
-   if(r.ok){const p=((((d.candidates||[])[0]||{}).content||{}).parts||[]).find(x=>x.inlineData&&x.inlineData.data);if(p){const s=atob(p.inlineData.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await put(v,t,u);return u}last='boş cevap'}
-   else{last=(d.error&&d.error.message)||('HTTP '+r.status);if(r.status===429){last='KOTA';const w=/retry in ([\d.]+)s/i.exec((d.error&&d.error.message)||'');if(n===0&&w&&+w[1]<65){say('st','Google kısa bir ara istiyor, '+Math.ceil(+w[1])+' saniye bekliyorum…');await new Promise(z=>setTimeout(z,(+w[1]+1)*1000));continue}break}if(r.status<500)break}
-  }catch(e){last=e.name==='AbortError'?'cevap çok gecikti':'bağlantı hatası'}finally{clearTimeout(tm)}
- }}
- throw Error(last)}
+ const vo=V.find(x=>x[0]===v)||V[0],g=vo[3]==='G';if(!fresh){const c=await get(v,t);if(c)return c}
+ const k=key();if(!k)throw Error('ANAHTAR');
+ try{const u=await window.ARES_SES.al({key:k,text:t,voice:vo[2],style:STYLE[vo[3]],models:g?NEW:OLD,ms:300000,wait:true,onWait:s=>say('st','Google dakikada birkaç istek kabul ediyor, '+s+' saniye bekliyorum…')});await put(v,t,u);return u}
+ catch(e){throw Error({day:'KOTA',busy:'Google şu an yoğun',badkey:'API anahtarı kabul edilmedi',net:'bağlantı hatası',slow:'cevap çok gecikti'}[e.message]||'ses oluşturulamadı')}}
 const say=(i,t,err)=>{$(i).textContent=t;$(i).className='s'+(err?' e':'')};
-const why=e=>e.message==='ANAHTAR'?'Bu cihazda API anahtarı bulunamadı. Canlı Sohbet’in çalıştığı cihazdan aç.':e.message==='KOTA'?'Google’ın günlük ücretsiz ses sınırı doldu. Hazır olan bölümler kayıtlı, yarın Hazırla’ya basınca kaldığı yerden sürer.':'Olmadı: '+e.message+'. Tekrar dene.';
+const why=e=>e.message==='ANAHTAR'?'Bu cihazda API anahtarı bulunamadı. Canlı Sohbet’in çalıştığı cihazdan aç.':e.message==='KOTA'?'Google’ın günlük ücretsiz ses sınırı doldu. Hazır olan bölümler kayıtlı, sabah 11’den sonra Hazırla’ya basınca kaldığı yerden sürer.':'Olmadı: '+e.message+'. Tekrar dene.';
 function voices(){$('v').innerHTML=V.map(x=>`<button aria-pressed="${x[0]===voice}" data-v="${x[0]}">▶ ${x[1]}</button>`).join('')}
 $('v').onclick=async e=>{const b=e.target.closest('button');if(!b||busy)return;ac();voice=b.dataset.v;try{localStorage.setItem('ares_rehber_ses',voice)}catch(_){ }voices();await load();busy=true;say('vs','Hazırlanıyor…');try{const u=await tts(voice,SAMPLE);play(u);say('vs',V.find(x=>x[0]===voice)[1]+' seçildi.')}catch(x){say('vs',why(x),1)}busy=false};
-async function load(){for(let i=0;i<T.length;i++)parts[i]=voice?await get(voice,T[i][1]):null;list()}
+async function load(){const vo=V.find(x=>x[0]===voice);T=vo&&vo[3]==='G'?FOUR:TEN;parts=T.map(()=>null);for(let i=0;i<T.length;i++)parts[i]=voice?await get(voice,T[i][1]):null;list()}
 function list(){const n=parts.filter(Boolean).length;$('b').style.width=n*100/T.length+'%';$('dl').disabled=n<T.length;$('go').textContent=n===T.length?'Hepsi hazır ✓':n?'Devam et ('+n+'/'+T.length+')':'Hazırla';$('go').disabled=busy||n===T.length;
  $('l').innerHTML=T.map((x,i)=>`<div class="r"><b>${i+1}. ${x[0]}</b>${parts[i]?`<button data-p="${i}" aria-label="${x[0]} dinle">▶</button><button data-n="${i}" aria-label="${x[0]} yeniden hazırla">↻</button>`:'<span class="s">bekliyor</span>'}</div>`).join('')}
 $('go').onclick=async()=>{if(busy)return;if(!voice){say('st','Önce yukarıdan bir ses seç.',1);return}ac();busy=true;let lock=null;try{lock=await navigator.wakeLock.request('screen')}catch(e){}

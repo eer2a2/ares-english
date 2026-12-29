@@ -1913,40 +1913,25 @@ function escJs(s){
 }
 // Ders cümleleri: doğal Gemini sesi (önbellekli, Ares Speaking ile ortak); yoksa cihazın en iyi İngilizce sesi
 const ARES_TTS=(function(){
-  const API='https://generativelanguage.googleapis.com/v1beta/models/';
-  const MODELS=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
+  // İstek ve model sırası: assets/ses.js
   const CACHE='ares-tts-v1', VOICE='Kore';
-  const mem=new Map(); let offUntil=0, mIdx=0, AC=null, cur=null, tok=0, why='';
+  const mem=new Map(); let AC=null, cur=null, tok=0, why='';
   // Uzun dinleme metinleri daha geç hazırlanır
   const limit=t=>Math.min(45000,10000+t.length*60);
   const ckey=(v,t)=>'https://ares-tts.invalid/'+v+'/'+encodeURIComponent(t);
   function key(){ try{ return restoreApiKeyPersistent()||''; }catch(e){ return ''; } }
   function actx(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; try{ AC=new C({sampleRate:24000}); }catch(e){ AC=new C(); } } if(AC.state==='suspended') AC.resume().catch(()=>{}); }catch(e){} return AC; }
-  function b64(b){ const s=atob(b),u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
   async function bytes(text,slow){
     const v=slow?VOICE+'-slow':VOICE, id=v+'|'+text;
     if(mem.has(id)) return mem.get(id);
     try{ if('caches' in window){ const c=await caches.open(CACHE); const r=await c.match(ckey(v,text)); if(r){ const u=new Uint8Array(await r.arrayBuffer()); mem.set(id,u); return u; } } }catch(e){}
-    const k=key(); if(!k){ why='key'; return null; } if(Date.now()<offUntil){ why='quota'; return null; } if(!navigator.onLine){ why='net'; return null; }
+    const k=key(); if(!k){ why='key'; return null; } if(!window.ARES_SES.hak()){ why='quota'; return null; } if(!navigator.onLine){ why='net'; return null; }
     const p=(async()=>{
-      for(let i=mIdx;i<MODELS.length;i++){
-        try{
-          const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),limit(text)+5000);
-          const how=slow?'Say this slowly and very clearly, like a patient English teacher, with small pauses between words: ':'Say this naturally and clearly, like a friendly English teacher: ';
-          const r=await fetch(API+MODELS[i]+':generateContent',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},
-            body:JSON.stringify({contents:[{parts:[{text:how+text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}}})});
-          clearTimeout(tm);
-          if(r.status===429){ offUntil=Date.now()+10*60*1000; why='quota'; return null; }
-          if(!r.ok){ why=r.status===401||r.status===403?'badkey':'fail'; if(r.status===404||r.status===400){ mIdx=i+1; continue; } return null; }
-          const d=await r.json().catch(()=>({}));
-          const part=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts||[]).find(x=>x.inlineData&&x.inlineData.data);
-          if(!part) return null;
-          const u=b64(part.inlineData.data);
-          try{ if('caches' in window){ const c=await caches.open(CACHE); await c.put(ckey(v,text),new Response(u)); } }catch(e){}
-          mem.set(id,u); return u;
-        }catch(e){ why='slow'; return null; }
-      }
-      return null;
+      try{
+        const u=await window.ARES_SES.al({key:k,text,voice:VOICE,ms:limit(text)+5000,style:slow?'Slow and very clear, like a patient English teacher, with small pauses between words':'Natural and clear, like a friendly English teacher'});
+        try{ if('caches' in window){ const c=await caches.open(CACHE); await c.put(ckey(v,text),new Response(u)); } }catch(e){}
+        mem.set(id,u); return u;
+      }catch(e){ why={day:'quota',busy:'quota',badkey:'badkey',net:'net',slow:'slow'}[e.message]||'fail'; return null; }
     })();
     mem.set(id,p); const u=await p; if(!u) mem.delete(id); return u;
   }
@@ -1982,7 +1967,7 @@ const ARES_TTS=(function(){
     if(ms) chipT=setTimeout(()=>{ chip.hidden=true; },ms);
   }
   // Robot sese geçince nedeni bir kez söylenir
-  const WHY={key:'Bu cihazda API anahtarı yok, o yüzden cihazın robot sesi okuyor.',badkey:'API anahtarı kabul edilmedi, cihazın robot sesi okuyor.',quota:'Doğal sesin kullanım hakkı şimdilik doldu, cihazın sesi okuyor.',net:'İnternet yok, cihazın sesi okuyor.',slow:'Doğal ses geç geldi. Aynı cümleye tekrar basarsan gelir.',fail:'Doğal ses şu an açılamadı, cihazın sesi okuyor.'};
+  const WHY={key:'Bu cihazda API anahtarı yok, o yüzden cihazın robot sesi okuyor.',badkey:'API anahtarı kabul edilmedi, cihazın robot sesi okuyor.',quota:'Doğal sesin bugünkü ücretsiz hakkı doldu, cihazın sesi okuyor. Sabah 11 gibi yenilenir.',net:'İnternet yok, cihazın sesi okuyor.',slow:'Doğal ses geç geldi. Aynı cümleye tekrar basarsan gelir.',fail:'Doğal ses şu an açılamadı, cihazın sesi okuyor.'};
   function tell(){ const w=WHY[why]?why:'fail'; if(w!=='slow'&&told.has(w)){ note('',0); return; } told.add(w); note(WHY[w],w==='key'||w==='badkey'?12000:6000,w==='key'||w==='badkey'); }
   function device(text,rate){
     try{ if(!('speechSynthesis' in window)) return; const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
@@ -1992,7 +1977,7 @@ const ARES_TTS=(function(){
     text=String(text||'').replace(/…/g,'').trim(); if(!text) return;
     stop(); const t=tok; actx();
     const slow=(rate||1)<0.9;
-    if(key()&&Date.now()>=offUntil){
+    if(key()&&window.ARES_SES.hak()){
       const w=setTimeout(()=>{ if(t===tok) note('Doğal ses hazırlanıyor…',0); },600);
       const u=await Promise.race([bytes(text,slow),new Promise(r=>setTimeout(()=>r('slow'),limit(text)))]);
       clearTimeout(w); if(t!==tok) return;

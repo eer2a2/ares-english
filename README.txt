@@ -1,3 +1,7 @@
+ARES ENGLISH v100 — YENİ DOĞAL SES MODELLERİ (2026-12-29)
+- assets/ses.js: bütün okuma sesleri tek yerden. Gemini 3.8 Flash-Lite TTS → 3.8 Flash TTS → 3.1 → 2.5. Bir modelin günlük hakkı dolunca sıradakine geçer (önceden robot sese düşüyordu).
+- Senaryolardaki canlı konuşma da önce gemini-3.8-live kullanır. Rehber sesi yeni modelle 4 istekte hazırlanır.
+
 ARES ENGLISH v99 — GENÇ REHBER SESİ (2026-12-29)
 - rehber-ses.html: genç ve dinamik okuyuş, yeni sesler. Önceki sesin hazır bölümleri korunur.
 
