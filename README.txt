@@ -1,3 +1,9 @@
+ARES ENGLISH v104 — KELİME HAFIZASI (2026-12-31)
+- Konuşma sayfasında yeni bölüm (assets/kelime.js, 124 elle yazılmış kart: assets/kelimeler.js). Duy → bağla → biraz sonra hatırla → cümlede söyle; sonra 1, 3, 7, 14, 30 gün arayla tekrar (ares_hafiza_v1).
+- Ses çağrışımı yalnızca sesi gerçekten benzeyen kelimede; ötekilerde kısa bir sahne. "Başka öner" ve "Kendim yazayım" var. Kendi kelimeni ekleyince kartını Gemini hazırlar.
+- "Anlamadım" denilen cümlelerdeki kelimeler öne geçer (ares_takildi_v1, cihazda kalır). Ares öğrenilen kelimeleri konuşmada kullanır.
+- Ders kelimelerindeki iki yanlış düzeltildi (elevator, quiet).
+
 ARES ENGLISH v103 — SEVİYE VE "ANLAMADIM" (2026-12-31)
 - Kolay / Orta / Zor: bütün konuşma bölümlerinde ortak ayar (assets/seviye.js, ares_seviye_v1). Cümle uzunluğu, kelimeler ve hız buna göre. Konuşma sırasında da değişir.
 - 🤔 Anlamadım: yavaş tekrar → daha kolay kelimeler → Türkçesi. Ses, tonu bozulmadan uygulama içinde yavaşlatılır; yavaş tekrar yeni ses hakkı harcamaz.
