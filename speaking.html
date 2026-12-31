@@ -97,7 +97,7 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v105</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v106</div>
 </main></div>
 <script src="./assets/ses.js?v=100"></script>
 <script src="./assets/okuyucu.js?v=105"></script>
@@ -107,8 +107,8 @@
 <script src="./assets/grup.js?v=94"></script>
 <script src="./assets/parca.js?v=96"></script>
 <script src="./assets/bagla.js?v=103"></script>
-<script src="./assets/kelimeler.js?v=104"></script>
-<script src="./assets/kelime.js?v=105"></script>
+<script src="./assets/kelimeler.js?v=106"></script>
+<script src="./assets/kelime.js?v=106"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
 let state={turns:0,minutes:0,mistakes:[],partner:'silhouette',emoji:'🙂',photo:'',mode:'guided',role:null,abroad:null,roleChat:[],abroadChat:[],dailyStats:{},scenarioStats:{role:{},abroad:{}},lastReports:{},lastEvalSignature:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -3626,9 +3626,9 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
     for(let i=0;i<n;i++){ const a=Math.floor(i*ratio), b=Math.min(f32.length,Math.floor((i+1)*ratio)); let s=0,c=0; for(let j=a;j<b;j++){ s+=f32[j]; c++; } const v=Math.max(-1,Math.min(1,c?s/c:0)); out[i]=v<0?v*0x8000:v*0x7FFF; }
     return out;
   }
-  async function openMic(onPcm,onLevel){
+  async function openMic(onPcm,onLevel,raw){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw Error('NO_MIC_API');
-    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!raw,noiseSuppression:!raw,autoGainControl:true,channelCount:1}});
     const C=window.AudioContext||window.webkitAudioContext; const ctx=new C();
     if(ctx.state==='suspended') await ctx.resume();
     const src=ctx.createMediaStreamSource(stream), proc=ctx.createScriptProcessor(4096,1,1), mute=ctx.createGain(); mute.gain.value=0;
@@ -3651,9 +3651,9 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
     return new Uint8Array(buf);
   }
   const TEXT_MODELS=()=>{ const m=(window.__aresModels||['gemini-3.8-flash','gemini-3.5-flash-lite']).slice(); return m.reverse(); }; // hafif model önce: daha hızlı
-  async function quickText(system,parts,maxTok,ms,json){
+  async function quickText(system,parts,maxTok,ms,json,strong){
     const k=window.__aresKey(); let last='';
-    for(const model of TEXT_MODELS()){
+    for(const model of strong?TEXT_MODELS().reverse():TEXT_MODELS()){
       try{
         const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),ms||15000);
         const r=await fetch(API+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},signal:ctl.signal,
@@ -3677,22 +3677,23 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
     RM.on=true; RM.btnId=btnId; out.value='';
     const ui=(live,msg)=>{ b.classList.toggle('mic-live',!!live); b.textContent=live?'⏹ Bitir':b.dataset.label; if(st&&msg!=null) st.textContent=msg; };
     const word=/^v104/.test(outId); ui(true,'Mikrofon açılıyor…');
-    let mic=null, iv=null, chunks=[], heard=false, lastLoud=0, finished=false, t0=Date.now();
+    let mic=null, iv=null, chunks=[], heard=false, lastLoud=0, finished=false, t0=Date.now(), live=false;
     const done=async send=>{
       if(finished) return; finished=true; clearInterval(iv); try{ mic&&mic.stop(); }catch(e){} RM.on=false; RM.stop=null; RM.btnId='';
       if(!send||!heard){ ui(false,heard||send===null?'':'Seni duyamadım. Tekrar dokunup konuş.'); return; }
       ui(false,'Yazıya döküyorum…');
       try{
-        const wav=wavFromPcm(chunks);
-        const text=(await quickText(STT(lang)+(word&&window.ARES_KELIME?window.ARES_KELIME.ear():''),[{inlineData:{mimeType:'audio/wav',data:bytesB64(wav)}},{text:'Transcribe this audio.'}],120)).split('\n')[0].replace(/^["“]|["”]$/g,'').trim();
+        const pad=new Int16Array(6400), wav=wavFromPcm(word?[pad].concat(chunks,[pad]):chunks);  // kısa kelimenin başı sonu yutulmasın
+        const text=(await quickText(STT(lang)+(word&&window.ARES_KELIME?window.ARES_KELIME.ear():''),[{inlineData:{mimeType:'audio/wav',data:bytesB64(wav)}},{text:'Transcribe this audio.'}],120,15000,false,word)).split('\n')[0].replace(/^["“]|["”]$/g,'').trim();
         const ok=text&&text!=='-'; out.value=ok?text:''; ui(false,ok?'':'Anlaşılamadı. Tekrar dene ya da yaz.');
         if(ok) autoCheck(outId);
       }catch(e){ ui(false,'Yazıya dökülemedi. Tekrar dene ya da yaz.'); }
     };
     RM.stop=done;
-    try{ mic=await openMic(p=>{ if(!finished) chunks.push(p); },lv=>{ if(lv>(word?0.035:0.06)){ heard=true; lastLoud=Date.now(); } }); }
+    try{ mic=await openMic(p=>{ if(!finished) chunks.push(p); },lv=>{ if(lv>(word?0.035:0.06)){ if(!word||live){ heard=true; lastLoud=Date.now(); } } },word); }
     catch(e){ finished=true; RM.on=false; RM.stop=null; ui(false,micError(e)); return; }
     if(finished){ try{ mic.stop(); }catch(e){} return; }
+    if(word){ await new Promise(r=>setTimeout(r,400)); if(finished) return; } live=true;  // mikrofon açılır açılmaz ilk sesi zayıf alıyor
     ui(true,word?'Şimdi söyle…':'Dinliyorum… susunca kendiliğinden durur.'); t0=Date.now();
     iv=setInterval(()=>{ const now=Date.now(); if(heard&&now-lastLoud>(word?1000:1300)) done(true); else if(!heard&&now-t0>8000) done(false); else if(now-t0>15000) done(true); },200);
   }

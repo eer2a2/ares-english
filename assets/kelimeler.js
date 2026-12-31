@@ -2,7 +2,7 @@
    İngilizce | Türkçe | yaklaşık okunuş (BÜYÜK hece vurgulu) | resim | ses çağrışımı (sesi benzemiyorsa -) | sahne | örnek | örneğin Türkçesi
    Çağrışım yalnızca sesi gerçekten benzeyen kelimede var; ötekilerde akılda kalan bir sahne. */
 window.ARES_KELIMELER=`
-busy|meşgul|BI-zi|🗂️|bizi|Müdür o kadar meşgul ki kapıda bekleyen bizi görmüyor.|I am busy today.|Bugün meşgulüm.
+busy|meşgul|Bİ-zi|🗂️|bizi|Müdür o kadar meşgul ki kapıda bekleyen bizi görmüyor.|I am busy today.|Bugün meşgulüm.
 almost|neredeyse|OL-moust|🍲|olmuş|Tencereye bakıyorsun: olmuş sayılır, neredeyse hazır.|Dinner is almost ready.|Akşam yemeği neredeyse hazır.
 enough|yeterli, yeter|i-NAF|✋|insaf|Tabağını doldurup duruyorlar. “İnsaf, yeter!” diyorsun.|We have enough time.|Yeterli zamanımız var.
 neighbour|komşu|NEY-bır|🎶|ney|Komşun gece yarısı ney çalıyor, uyuyamıyorsun.|My neighbour is very kind.|Komşum çok nazik.
@@ -58,10 +58,10 @@ wet|ıslak|wet|🌧️|-|Şemsiyen ters döndü, çorabına kadar su girdi.|My c
 dry|kuru; kurutmak|dray|🌵|-|Çamaşırlar güneşte sallanıyor, gömleğe dokunuyorsun: tamam.|Is this chair dry?|Bu sandalye kuru mu?
 heavy|ağır|HE-vi|🏋️|-|Valizi kaldırmaya çalışıyorsun, sen eğiliyorsun, o yerinden kıpırdamıyor.|This bag is very heavy.|Bu çanta çok ağır.
 sharp|keskin|şaarp|🔪|şarp|Bıçak o kadar keskin ki ekmeği “şarp” diye ikiye ayırdı.|This knife is sharp.|Bu bıçak keskin.
-bitter|acı (kahve gibi)|BI-tır|🍫|bitter|Bitter çikolatayı ısırdın, dilinde acı bir tat kaldı.|This coffee is bitter.|Bu kahve acı.
+bitter|acı (kahve gibi)|Bİ-tır|🍫|bitter|Bitter çikolatayı ısırdın, dilinde acı bir tat kaldı.|This coffee is bitter.|Bu kahve acı.
 spicy|acı, baharatlı|SPAY-si|🌶️|-|Bir lokma aldın, gözlerin yaşardı, suya uzandın.|I don’t like spicy food.|Acı yemek sevmem.
 sour|ekşi|SAU-ır|🍋|-|Limonu ısırdın, yüzün buruştu, bir gözün kapandı.|This lemon is very sour.|Bu limon çok ekşi.
-pillow|yastık|PI-lou|🍚|pilav|Yastığını kabartıyorsun, içinden pilav dökülüyor.|I need another pillow.|Bir yastığa daha ihtiyacım var.
+pillow|yastık|Pİ-lou|🍚|pilav|Yastığını kabartıyorsun, içinden pilav dökülüyor.|I need another pillow.|Bir yastığa daha ihtiyacım var.
 blanket|battaniye|BLENG-kit|🛏️|-|Gece ayağın açıkta kaldı, buz gibi. Çekiyorsun, bu sefer omzun açılıyor.|Can I have a blanket?|Bir battaniye alabilir miyim?
 towel|havlu|TAU-ıl|🛁|-|Duştan çıktın, havlu öteki odada kalmış. Parmak ucunda koşuyorsun.|I need a clean towel.|Temiz bir havluya ihtiyacım var.
 curtain|perde|KÖR-tın|🪟|kör|Perdeleri çektin, oda kör karanlık oldu.|Please close the curtains.|Lütfen perdeleri kapat.
@@ -71,7 +71,7 @@ stairs|merdiven|steırz|🪜|-|Asansör bozuk, sekizinci kata nefes nefese çık
 fridge|buzdolabı|fric|🧊|-|Kapağını üçüncü kez açıyorsun, içinde yine yeni bir şey yok.|The milk is in the fridge.|Süt buzdolabında.
 lock|kilitlemek|lok|🔒|lokum|Misafirler gelmeden lokumları dolaba kilitledin.|Don’t forget to lock the door.|Kapıyı kilitlemeyi unutma.
 broken|bozuk, kırık|BROU-kın|🚫|bırakın|Usta bağırıyor: “Dokunmayın, bırakın, o bozuk!”|The lift is broken.|Asansör bozuk.
-repair|tamir etmek|ri-PEIR|🔧|-|Saati söktün, geri taktın, elinde iki vida kaldı.|Can you repair my phone?|Telefonumu tamir edebilir misiniz?
+repair|tamir etmek|ri-PEİR|🔧|-|Saati söktün, geri taktın, elinde iki vida kaldı.|Can you repair my phone?|Telefonumu tamir edebilir misiniz?
 pain|ağrı|peyn|🧀|peynir|Bir kalıp peyniri bitirdin, karnına bir ağrı girdi.|I have a pain in my back.|Sırtımda bir ağrı var.
 hurt|acımak; incitmek|hört|🩹|-|Serçe parmağını sehpanın köşesine çarptın.|My foot hurts.|Ayağım acıyor.
 cough|öksürmek|kof|😷|kof kof|Sinemada en sessiz yerde: “Kof kof kof!” Herkes sana bakıyor.|I coughed all night.|Bütün gece öksürdüm.
@@ -111,7 +111,7 @@ advice|tavsiye|ıd-VAYS|👵|-|Babaannen elini omzuna koyuyor: “Bak evladım, 
 mistake|hata|mis-TEYK|✏️|-|Mesajı yanlış kişiye gönderdin, hemen silmeye çalışıyorsun.|I made a mistake.|Bir hata yaptım.
 reason|sebep|Rİİ-zın|❓|-|Küçük çocuk durmadan soruyor: “Neden? Neden? Neden?”|What is the reason?|Sebebi ne?
 result|sonuç|ri-ZALT|📊|-|Ekranı yeniliyorsun, notlar birazdan açıklanacak.|When will I get the results?|Sonuçları ne zaman alacağım?
-opinion|fikir, görüş|ı-PIN-yın|💬|-|Yeni gömleğinle dönüp soruyorsun: “Nasıl olmuş?”|What is your opinion?|Senin görüşün ne?
+opinion|fikir, görüş|ı-PİN-yın|💬|-|Yeni gömleğinle dönüp soruyorsun: “Nasıl olmuş?”|What is your opinion?|Senin görüşün ne?
 habit|alışkanlık|HE-bit|☕|-|Her sabah gözün yarı kapalı, elin kendiliğinden çaydanlığa gidiyor.|It is a bad habit.|Bu kötü bir alışkanlık.
 suddenly|aniden|SA-dın-li|⚡|-|Film izlerken bütün ışıklar bir anda söndü.|It suddenly started to rain.|Aniden yağmur başladı.
 probably|muhtemelen|PRO-bıb-li|🌥️|-|Gökyüzü simsiyah. Şemsiyeyi alıyorsun, yüzde doksan yağacak.|I will probably be late.|Muhtemelen geç kalacağım.

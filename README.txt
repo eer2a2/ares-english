@@ -1,3 +1,8 @@
+ARES ENGLISH v106 — KELİMENİN İLK SESİ (2026-12-31)
+- Kelime Hafızası mikrofonu: gürültü süzgeci kapalı kayıt, açılışta kısa bekleme, başa ve sona boşluk; beklenen kelime dinleyen modele söylenir (busy → easy yanlışı).
+- Okunuşlarda büyük i düzeltildi (BI-zi → Bİ-zi).
+- "Doğru söyledim" denince mikrofonun yanlış duyması yüzünden açılan ipuçları sayılmaz.
+
 ARES ENGLISH v105 — TEK KELİMEYİ DUYMA (2026-12-31)
 - Kelime Hafızası'nda mikrofon artık kelimeyi kaydedip Gemini'ye yazdırır (tabletin ses tanıması tek kelimeyi kaçırıyordu). Anahtar yoksa eski yöntem kullanılır.
 - Kelimeler ve örnek cümleler Canlı Sohbet'teki doğal sesle okunur (assets/okuyucu.js), telefonda saklanır. Günlük okuma hakkı dolunca öteki bölümler de robot ses yerine bu sesi kullanır.

@@ -3,7 +3,7 @@
    ares_hafiza_v1: {w:{kelime:{b:kutu, due, last, n, own:kendi çağrışımı, card:hazırlanan kart, known:1}}, d:gün, nw:o gün öğrenilen yeni} */
 (function(){
 const KEY='ares_hafiza_v1', STUCK='ares_takildi_v1', GAP=[1,3,7,14,30,60], NEW=6, MAXREV=20;
-const ALIKE={weigh:['way','whey','wait'],queue:['q','cue','que','cute'],bill:['bil','bills'],pain:['pane'],miss:['ms','mis'],cough:['coff','kof','cop'],knock:['nock'],brave:['braver'],fall:['fault','full'],borrow:['barrow'],guess:['gas'],rent:['rents'],lend:['land'],shy:['shai'],dry:['try'],loud:['allowed'],push:['bush'],pull:['pool'],throw:['through','thrown'],earn:['urn'],tidy:['tidey'],spicy:['spice'],lock:['look','log'],sour:['sower','sauer'],wet:['what','vet']};
+const ALIKE={busy:['easy','bizi','bizzy','bizy','bisi','dizzy','beezy','bz','busy busy'],almost:['olmost','most','all most'],enough:['inaf','enuf','nough','a nuf'],weigh:['way','whey','wait'],queue:['q','cue','que','cute'],bill:['bil','bills'],pain:['pane'],miss:['ms','mis'],cough:['coff','kof','cop'],knock:['nock'],brave:['braver'],fall:['fault','full'],borrow:['barrow'],guess:['gas'],rent:['rents'],lend:['land'],shy:['shai'],dry:['try'],loud:['allowed'],push:['bush'],pull:['pool'],throw:['through','thrown'],earn:['urn'],tidy:['tidey'],spicy:['spice'],lock:['look','log'],sour:['sower','sauer'],wet:['what','vet']};
 const K=()=>window.__aresKonus, $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])), att=s=>esc(JSON.stringify(String(s)));
 const day=n=>{ const d=new Date(); d.setDate(d.getDate()+(n||0)); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
@@ -26,7 +26,7 @@ function fresh(o,n){
   const own=Object.keys(o.w).filter(k=>o.w[k].card&&open(k)), list=window.ARES_KELIMELER.map(c=>c.en).filter(open), hot=list.filter(en=>inText(en,txt));
   return [...new Set(own.concat(hot,list))].slice(0,n);
 }
-const RULES='"en": the word in lower case (base form). "tr": its most common meaning in Turkish, max 4 words. "say": approximate pronunciation in Turkish spelling, syllables with hyphens, stressed syllable in CAPITALS (bargain → BAR-gın, neighbour → NEY-bır). "em": one emoji that shows the scene. "key": a common Turkish word whose SOUND is really very close to the English pronunciation (bargain → dargın, laugh → laf, pillow → pilav); if there is no truly close one, use an empty string, never force it. "sc": one short, vivid, slightly funny scene in natural Turkish (max 16 words, speak to the learner as "sen") that makes the MEANING clear and, if key is not empty, contains that Turkish word. "ex": a simple everyday English sentence with the word, max 8 words. "extr": its natural Turkish translation. Nothing sexual, violent or political.';
+const RULES='"en": the word in lower case (base form). "tr": its most common meaning in Turkish, max 4 words. "say": approximate pronunciation in Turkish spelling, syllables with hyphens, stressed syllable in CAPITALS (bargain → BAR-gın, neighbour → NEY-bır, busy → Bİ-zi; follow Turkish letters: capital of i is İ, capital of ı is I). "em": one emoji that shows the scene. "key": a common Turkish word whose SOUND is really very close to the English pronunciation (bargain → dargın, laugh → laf, pillow → pilav); if there is no truly close one, use an empty string, never force it. "sc": one short, vivid, slightly funny scene in natural Turkish (max 16 words, speak to the learner as "sen") that makes the MEANING clear and, if key is not empty, contains that Turkish word. "ex": a simple everyday English sentence with the word, max 8 words. "extr": its natural Turkish translation. Nothing sexual, violent or political.';
 const okCard=c=>c&&['en','tr','say','sc','ex','extr'].every(k=>typeof c[k]==='string'&&c[k].trim())&&K().norm(c.ex).includes(K().norm(c.en).slice(0,Math.max(3,c.en.length-2)));
 const clean=c=>({en:c.en.trim().toLowerCase(),tr:c.tr.trim(),say:c.say.trim(),em:String(c.em||'💭').slice(0,8),key:String(c.key||'').trim(),sc:c.sc.trim(),ex:c.ex.trim(),extr:c.extr.trim()});
 async function make(ask){ const j=pj(await K().ask('You make memory cards of English words for a Turkish adult (A2). Return only a JSON array of cards: [{"en","tr","say","em","key","sc","ex","extr"}]. '+RULES,[{text:ask}],1600,30000,true)); return (Array.isArray(j)?j:[j]).filter(okCard).map(clean); }
@@ -97,13 +97,13 @@ function draw(){
   const use=t.t==='use'||(t.rev&&(load().w[t.en]||{}).b>=2); t.use=use;
   body(bar()+`<div class="card"><div class="tiny">${t.rev?'TEKRAR':use?'CÜMLEDE SÖYLE':'HATIRLIYOR MUSUN?'}</div>${use?`<div class="v102-start">${esc(c.extr)}</div><p class="v104-gap">${gap(c)}</p>`:`<div class="v102-start">${esc(c.tr)}</div><p class="sub">İngilizcesini söyle.</p>`}<div id="v104Hint" aria-live="polite"></div>
     <textarea class="answerbox v102-say" id="v104Ans" rows="1" autocapitalize="off" placeholder="${use?'Cümlenin tamamını söyle…':'Söyle ya da yaz…'}"></textarea><div class="speech-status" id="v104St"></div>
-    <div class="v102-act" id="v104Act"><button class="pill primary v102-main" type="button" id="v104Mic" onclick="v74Mic('v104Ans','v104Mic','v104St')">🎤 Söyle</button><button class="pill" type="button" onclick="v104Check()">✔ Kontrol et</button><button class="pill" type="button" id="v104HintBtn" onclick="v104Hint()">💡 İpucu</button></div><div id="v104Res" aria-live="polite"></div></div>`);
+    <div class="v102-act" id="v104Act"><button class="pill primary v102-main" type="button" id="v104Mic" onclick="v74Mic('v104Ans','v104Mic','v104St')">🎤 Söyle</button><button class="pill" type="button" onclick="v104Check()">✔ Kontrol et</button><button class="pill" type="button" id="v104HintBtn" onclick="v104Hint(1)">💡 İpucu</button></div><div id="v104Res" aria-live="polite"></div></div>`);
   K().wordPre(use?c.ex:c.en); pre();
 }
 // Örnek cümlede kelimenin yeri boş gösterilir (çekimli hâli dahil)
 function hit(c){ const w=c.en.split(' '), ws=c.ex.split(' '), n=x=>K().norm(x).replace(/ /g,''); for(let i=0;i<=ws.length-w.length;i++){ if(w.every((x,k)=>{ const a=n(ws[i+k]), b=n(x); return a===b||(a.startsWith(b.slice(0,Math.max(3,b.length-1)))&&a.length<=b.length+4)||(b==='run'&&a==='ran'); })) return [i,i+w.length]; } return null; }
 function gap(c){ const h=hit(c); if(!h) return esc(c.ex); return c.ex.split(' ').map((x,i)=>i>=h[0]&&i<h[1]?`<i>${'_'.repeat(5)}</i>${(x.match(/[.,!?]+$/)||[''])[0]}`:esc(x)).join(' '); }
-window.v104Hint=function(){ const t=T(), c=card(t.en); if(!t||t.done) return; t.h++;
+window.v104Hint=function(btn){ const t=T(), c=card(t.en); if(!t||t.done) return; t.h++; if(btn===1) t.own=(t.own||0)+1;
   $('v104Hint').innerHTML=t.h===1?assoc(c):assoc(c)+`<div class="v102-note">${t.h===2?'Şöyle başlıyor: <b>'+esc(c.en.slice(0,2))+'…</b>':`<b>${esc(t.use?c.ex:c.en)}</b> · ${esc(c.say)}`}</div>`;
   if(t.h===2&&t.use) $('v104Hint').innerHTML=assoc(c)+`<div class="v102-note">Kelime: <b>${esc(c.en)}</b></div>`;
   if(t.h>=3){ $('v104HintBtn').disabled=true; window.v104Play(t.use?c.ex:c.en); } };
@@ -133,7 +133,8 @@ window.v104Check=function(trust){
   const t=T(); if(!t||t.done||t.t==='learn') return; K().micStop(); const c=card(t.en), el=$('v104Ans'), r=$('v104Res'), said=(el.value||'').trim(); if(!said&&!trust){ r.innerHTML='<p class="sub">Önce söyle ya da yaz.</p>'; return; }
   const goal=t.use?c.ex:c.en, w=t.use?hit(c):null, form=w?c.ex.split(' ').slice(w[0],w[1]).join(' '):c.en;
   const good=x=>t.use?(right(form,x)||right(c.en,x)||(ALIKE[c.en]||[]).some(a=>(' '+K().norm(x)+' ').includes(' '+a+' ')))&&K().overlap(c.ex,x)>=60:right(c.en,x);
-  if(trust||good(said)){ t.done=true; $('v104Act').hidden=true; $('v104Hint').innerHTML=''; $('v104St').textContent=''; grade(t);
+  if(trust||good(said)){ if(trust) t.h=t.own||0; t.done=true;  // "doğru söyledim": yalnızca kendi açtığın ipucu sayılır
+    $('v104Act').hidden=true; $('v104Hint').innerHTML=''; $('v104St').textContent=''; grade(t);
     r.innerHTML=`<p class="v102-ok">✓ ${t.h>=3?'Doğru. Biraz sonra bir daha soracağım.':t.h?'Hatırladın.':'Harika, yardımsız!'}</p><div class="v102-note"><b>${esc(goal)}</b> <button class="pill" type="button" onclick="v104Play(${att(goal)})">🔊</button>${t.use?'':`<br><span class="sub">${esc(c.say)}</span>`}</div><div class="v102-act"><button class="pill primary v102-main" type="button" id="v104NextBtn" onclick="v104Next()">Devam →</button></div>`; r.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
   if(K().secondEar('v104Ans',x=>good(x)?200:0,()=>{ if(T()===t&&$('v104Ans')===el) window.v104Check(); },r)) return;
   t.miss++;
@@ -159,7 +160,7 @@ window.ARES_KELIME={
   ai(){ const o=load(), w=learned(o).filter(k=>o.w[k].b<4).sort((a,b)=>o.w[a].last<o.w[b].last?1:-1).slice(0,6); return w.length?'\nHe is learning these words now: '+w.join(', ')+'. Use one or two of them naturally only where they fit; never list or test them.':''; },
   stuck(t){ t=String(t||'').trim(); if(t.split(' ').length<3) return; const a=stuck().filter(x=>x!==t); a.unshift(t.slice(0,200)); setStuck(a); },
   // Kaydı yazıya döken modele ne beklendiği söylenir
-  ear(){ const t=T(); if(!t) return ''; return t.t==='learn'?' The speaker was asked to repeat the English word "'+t.en+'". If it sounds like an attempt at that word, also with a Turkish accent, write exactly that word. If it is clearly a different word, write what you hear.':t.use?' The speaker says one short sentence.':' The speaker says only one single English word or a very short phrase. Write just that.'; },
+  ear(){ const t=T(); if(!t) return ''; const c=card(t.en), x=t.use?c.ex:t.en; return ' The speaker is a Turkish beginner in a vocabulary exercise. The expected '+(t.use?'sentence':'word')+' is "'+x+'" (he may say it like Turkish "'+c.say.toLocaleLowerCase('tr')+'"). The recording is short and the first or last sound may be cut off or weak. '+(t.use?'Write what he says; when a word is unclear, prefer the word from the expected sentence. Do not add words that he clearly did not say.':'If the sounds are compatible with the expected word, also with a strong accent or a missing first consonant, write exactly "'+x+'". Only if it is clearly a completely different word, write that word instead.'); },
   load,day,card,hit,gap,right,okCard,cur:()=>D,T
 };
 })();
