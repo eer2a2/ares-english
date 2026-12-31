@@ -9775,7 +9775,7 @@ document.addEventListener('click', function(e){
   const RELOAD_GUARD='ares_sync_reloaded_v1';
   const SYNC_EXACT=new Set([
     'ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal',
-    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1','ares_izle_v1','ares_foto_v1','ares_ders_v1','ares_parca_v1','ares_bagla_v1'
+    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1','ares_izle_v1','ares_foto_v1','ares_ders_v1','ares_parca_v1','ares_bagla_v1','ares_seviye_v1'
   ]);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;

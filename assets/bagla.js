@@ -237,7 +237,7 @@ function drawChat(wait){
 }
 async function reply(){
   const me=D, last=D.turn>=3; busy=true; let j;
-  try{ j=json(await K().ask(`You are Ares, a warm friend talking with a Turkish A2 learner. React to his last message in one short simple sentence${last?' and say a friendly goodbye':', then ask ONE short simple question about the same topic'}. Also check his last message: only if it has an important grammar mistake, give the corrected version. Return only JSON: {"reply":"...","fix":"corrected last message, or empty"}`,[{text:D.log.map(x=>(x.me?'Learner: ':'Ares: ')+x.t).join('\n')}],260,15000,true)); }catch(e){} finally{ busy=false; }
+  try{ j=json(await K().ask(`You are Ares, a warm friend talking with a Turkish A2 learner. React to his last message in one short simple sentence${last?' and say a friendly goodbye':', then ask ONE short simple question about the same topic'}. Also check his last message: only if it has an important grammar mistake, give the corrected version. Return only JSON: {"reply":"...","fix":"corrected last message, or empty"}`+window.ARES_LV.rule(),[{text:D.log.map(x=>(x.me?'Learner: ':'Ares: ')+x.t).join('\n')}],260,15000,true)); }catch(e){} finally{ busy=false; }
   if(D!==me||D.step!=='chat') return;
   if(!j||!j.reply){ D.turn=4; D.log.push({t:'Sorry, I lost the connection. We can talk again later!'}); return drawChat(); }
   const m=D.log[D.log.length-1]; if(j.fix&&D.turn>0&&!same(j.fix,m.t)){ m.fix=String(j.fix); K().mistake(m.t,m.fix); }
