@@ -29,7 +29,7 @@
 <button class="active" data-view="sahne">🎬 Bugünkü Konuşma</button><button data-view="bagla">🧩 Cümle Bağla</button><button data-view="mission">🎯 Bugünkü Görev</button><button data-view="coach">🎤 Konuşma Koçu</button><button data-view="live">🎙️ Canlı Sohbet</button><button data-view="pron">🗣️ Telaffuz</button><button data-view="quick">⚡ Hızlı Cevap</button><button data-view="role">🎭 Senaryolar</button><button data-view="languagehub">📘 Language Hub Konuşma</button><button data-view="friends" id="friendsNavButton" style="display:none">👥 Arkadaşlarımla Konuş</button><button data-view="surprise">🎲 Sürpriz Soru</button><button data-view="mistakes">🧠 Hatalarım</button><button data-view="progress">📈 İlerleme</button></div></aside>
 <main class="main">
 
-<section class="view active" id="sahne"><div class="top"><div><h1>🎬 Bugünkü Konuşma</h1><div class="sub">Dinle → kalıpları al → yardımla konuş → tek başına konuş</div></div><button class="pill" onclick="setKey()">🔑 API</button></div><div id="v74Body"></div></section>
+<section class="view active" id="sahne"><div class="top"><div><h1>🎬 Bugünkü Konuşma</h1><div class="sub">Dinle → kalıpları al → yardımla konuş → tek başına konuş</div></div><button class="pill" onclick="setKey()">🔑 API</button></div><div class="v103-lv" data-lvbar="sahne"></div><div id="v74Body"></div></section>
 
 <section class="view" id="bagla"><div class="top"><div><h1>🧩 Cümle Bağla</h1><div class="sub">Bir bağlaç, iki fikir, tek cümle.</div></div><button class="pill" onclick="setKey()">🔑 API</button></div><div id="v102Body"></div></section>
 
@@ -38,17 +38,20 @@
 <div class="card"><div class="mission-step"><div class="stepno">1</div><div><b>Konuşma Koçu</b><div class="sub">3 kısa cevapla ısın.</div></div></div><div class="mission-step"><div class="stepno">2</div><div><b>Hızlı Cevap</b><div class="sub">Hızlı cevap verme pratiği.</div></div></div><div class="mission-step"><div class="stepno">3</div><div><b>Senaryo</b><div class="sub">Gerçek hayat diyaloğu.</div></div></div><div class="mission-step"><div class="stepno">4</div><div><b>Yurt dışı senaryosu</b><div class="sub">Yurtdışı senaryosu.</div></div></div></div></section>
 
 <section class="view" id="coach"><div class="top"><div><h1>🎤 Konuşma Koçu</h1><div class="sub">Akıcılık önce; önemli hata varsa tek düzeltme.</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
+<div class="v103-lv" data-lvbar="coach"></div>
 <div id="v72LessonBar"></div><div class="modebar"><button class="pill active" data-mode="guided">Rehberli</button><button class="pill" data-mode="real">Gerçek hayat</button><button class="pill" data-mode="pressure">Baskı altında</button></div>
-<div class="card"><div class="chat" id="coachChat"><div class="msg ai">Ares: Hi Erhan! How has your day been?</div></div><textarea class="answerbox" id="coachText" placeholder="İngilizce konuş veya yaz..."></textarea><div class="speechbar"><button class="pill" onclick="speak(document.getElementById('coachChat').querySelector('.msg.ai:last-child')?.textContent.replace(/^Ares:\\s*/,'') || '')">🔊 Sesli Dinle</button><button class="pill" id="coachMicBtn" onclick="startVoice('coachText','coachMicBtn','coachSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('coachMicBtn','coachSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="sendCoach()">Gönder</button><button class="pill good" onclick="evaluatePractice('coach')">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('coach')">💾 Konuşmayı Kaydet</button><button class="pill" onclick="newCoach()">🔀 Konu değiştir</button></div><div class="speech-status" id="coachSpeechStatus"></div><div id="coachFeedback" class="feedback" style="display:none"></div></div></section>
+<div class="card"><div class="chat" id="coachChat"><div class="msg ai">Ares: Hi Erhan! How has your day been?</div></div><textarea class="answerbox" id="coachText" placeholder="İngilizce konuş veya yaz..."></textarea><div id="coachHelp" aria-live="polite"></div><div class="speechbar"><button class="pill" type="button" onclick="v103Anla('coach')">🤔 Anlamadım</button><button class="pill" onclick="speak(document.getElementById('coachChat').querySelector('.msg.ai:last-child')?.textContent.replace(/^Ares:\\s*/,'') || '')">🔊 Sesli Dinle</button><button class="pill" id="coachMicBtn" onclick="startVoice('coachText','coachMicBtn','coachSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('coachMicBtn','coachSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="sendCoach()">Gönder</button><button class="pill good" onclick="evaluatePractice('coach')">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('coach')">💾 Konuşmayı Kaydet</button><button class="pill" onclick="newCoach()">🔀 Konu değiştir</button></div><div class="speech-status" id="coachSpeechStatus"></div><div id="coachFeedback" class="feedback" style="display:none"></div></div></section>
 
 <section class="view" id="live"><div class="top"><div><h1>🎙️ Canlı Sohbet</h1><div class="sub">Telefonla konuşur gibi: sen konuşursun, Ares sesli cevap verir. Sözünü kesebilirsin.</div></div><button class="pill" onclick="setKey()">🔑 API</button></div>
+<div class="v103-lv" data-lvbar="live"></div>
 <div id="v73LiveLesson"></div>
 <div class="card" id="v73LiveSetup"><div class="tiny">KONU</div><div class="v73-chips" id="v73Topics"></div>
-<div class="v73-opts"><label>Cevap verirken <select data-v78wait onchange="v78SetWait(this.value)"><option value="long">Sabırlı: düşünmemi beklesin</option><option value="normal">Normal</option></select></label><label>Konuşma hızı <select id="v73Speed"><option value="slow">Yavaş ve net</option><option value="normal">Normal</option></select></label><label>Ses <select id="v73Voice"><option value="Kore">Kadın 1</option><option value="Puck">Erkek 1</option><option value="Aoede">Kadın 2</option><option value="Charon">Erkek 2</option></select></label></div>
+<div class="v73-opts"><label>Cevap verirken <select data-v78wait onchange="v78SetWait(this.value)"><option value="long">Sabırlı: düşünmemi beklesin</option><option value="normal">Normal</option></select></label><label>Ses <select id="v73Voice"><option value="Kore">Kadın 1</option><option value="Puck">Erkek 1</option><option value="Aoede">Kadın 2</option><option value="Charon">Erkek 2</option></select></label></div>
 <p class="sub">🎧 Kulaklık takarsan Ares kendi sesini duymaz, sohbet daha akıcı olur. Bir oturum en fazla 14 dakika sürer.</p></div>
 <div class="card"><div class="v73-status" id="v73Status"><span class="v73-dot"></span><span id="v73StatusText">Hazır</span><span class="v73-timer" id="v73Timer"></span></div>
 <div class="v73-level" aria-hidden="true"><i id="v73Level"></i></div>
-<div class="row"><button class="pill primary" id="v73Start" type="button" onclick="v73LiveStart()">▶️ Sohbeti başlat</button><button class="pill" id="v73Mute" type="button" onclick="v73LiveMute()" disabled>🔇 Mikrofonu kapat</button><button class="pill" id="v73Stop" type="button" onclick="v73LiveStop()" disabled>⏹️ Bitir</button></div>
+<div class="row"><button class="pill primary" id="v73Start" type="button" onclick="v73LiveStart()">▶️ Sohbeti başlat</button><button class="pill" id="v73Anla" type="button" onclick="v103Live()" disabled>🤔 Anlamadım</button><button class="pill" id="v73Mute" type="button" onclick="v73LiveMute()" disabled>🔇 Mikrofonu kapat</button><button class="pill" id="v73Stop" type="button" onclick="v73LiveStop()" disabled>⏹️ Bitir</button></div>
+<div id="v73Help" aria-live="polite"></div>
 <div class="chat v73-chat" id="v73Chat" aria-live="polite"></div>
 <div class="row" id="v73After" hidden><button class="pill primary" type="button" onclick="v73LiveEvaluate()">📊 Değerlendir</button><button class="pill" type="button" onclick="v73LiveSave()">💾 Kaydet (.txt)</button><button class="pill" type="button" onclick="v73LiveClear()">🧹 Temizle</button></div>
 <div class="feedback" id="v73Feedback" style="display:none"></div></div>
@@ -64,10 +67,13 @@
 <div class="card" id="v73PronHistory"></div>
 </section>
 <section class="view" id="quick"><div class="top"><div><h1>⚡ Hızlı Cevap</h1><div class="sub">Uzun düşünmeden cevap ver.</div></div><div class="timer" id="quickTimer">10</div></div>
-<div class="card"><div class="prompt" id="quickQ">What did you do after work yesterday?</div><div class="row"><button class="pill" onclick="speak(document.getElementById('quickQ').textContent)">🔊 Dinle</button><button class="pill" onclick="newQuick()">🔀 Yeni soru</button><button class="pill" onclick="startTimer(5)">⏱️ 5 sn</button><button class="pill" onclick="startTimer(10)">10 sn</button><button class="pill" onclick="startTimer(20)">20 sn</button></div><textarea class="answerbox" id="quickText"></textarea><div class="speechbar"><button class="pill" id="quickMicBtn" onclick="startVoice('quickText','quickMicBtn','quickSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('quickMicBtn','quickSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="evalQuick()">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('quick')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="quickSpeechStatus"></div><div id="quickFeedback" class="feedback" style="display:none"></div></div></section>
+<div class="v103-lv" data-lvbar="quick"></div>
+<div class="card"><div class="prompt" id="quickQ">What did you do after work yesterday?</div><div class="row"><button class="pill" onclick="speak(document.getElementById('quickQ').textContent)">🔊 Dinle</button><button class="pill" onclick="newQuick()">🔀 Yeni soru</button><button class="pill" onclick="startTimer(5)">⏱️ 5 sn</button><button class="pill" onclick="startTimer(10)">10 sn</button><button class="pill" onclick="startTimer(20)">20 sn</button></div><textarea class="answerbox" id="quickText"></textarea><div id="quickHelp" aria-live="polite"></div><div class="speechbar"><button class="pill" type="button" onclick="v103Anla('quick')">🤔 Anlamadım</button><button class="pill" id="quickMicBtn" onclick="startVoice('quickText','quickMicBtn','quickSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('quickMicBtn','quickSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="evalQuick()">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('quick')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="quickSpeechStatus"></div><div id="quickFeedback" class="feedback" style="display:none"></div></div></section>
 
-<section class="view" id="friends" style="display:none"><div class="top"><div><h1>👥 Arkadaşlarımla Konuş</h1><div class="sub">Kayıtlı arkadaşlarından birini seç ve İngilizce doğal sohbet et. Bu, gerçek kişiye mesaj göndermez; Ares onun rolünü canlandırır.</div></div></div><div class="card"><b>Konuşma konusu</b><div class="row" style="margin-top:12px"><button class="pill" onclick="setFriendTopic('catchup')">☕ Günlük sohbet</button><button class="pill" onclick="setFriendTopic('malta')">🇲🇹 Malta anıları</button><button class="pill" onclick="setFriendTopic('travel')">✈️ Seyahat</button><button class="pill" onclick="setFriendTopic('plans')">📅 Hafta sonu planları</button></div><p class="sub" id="friendTopicStatus">Seçili: Günlük sohbet</p></div><div class="card"><b>Konuşma partnerini seç</b><div id="friendPersonGrid" class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))"></div></div></section>
+<section class="view" id="friends" style="display:none"><div class="top"><div><h1>👥 Arkadaşlarımla Konuş</h1><div class="sub">Kayıtlı arkadaşlarından birini seç ve İngilizce doğal sohbet et. Bu, gerçek kişiye mesaj göndermez; Ares onun rolünü canlandırır.</div></div></div>
+<div class="v103-lv" data-lvbar="friends"></div><div class="card"><b>Konuşma konusu</b><div class="row" style="margin-top:12px"><button class="pill" onclick="setFriendTopic('catchup')">☕ Günlük sohbet</button><button class="pill" onclick="setFriendTopic('malta')">🇲🇹 Malta anıları</button><button class="pill" onclick="setFriendTopic('travel')">✈️ Seyahat</button><button class="pill" onclick="setFriendTopic('plans')">📅 Hafta sonu planları</button></div><p class="sub" id="friendTopicStatus">Seçili: Günlük sohbet</p></div><div class="card"><b>Konuşma partnerini seç</b><div id="friendPersonGrid" class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))"></div></div></section>
 <section class="view" id="languagehub"><div class="top"><div><h1>📘 Language Hub Konuşma</h1><div class="sub">Language Hub B1 derslerini gerçek konuşmalarla çalış.</div></div></div>
+<div class="v103-lv" data-lvbar="languagehub"></div>
 <div class="card"><div class="tiny">UNIT 1 · RELATIONSHIPS</div><div class="prompt">Konuyu öğren → kendi hayatına uyarla → gerçek bir kişiyle konuş</div><p class="sub">Her ders, Language Hub hedefini Ares'in konuşma motoruyla çalıştırır. Konuşma partnerini gerçek arkadaş isimlerinden seçebilirsin.</p></div>
 <div class="grid">
 <div class="card"><b>1.1 · Breaking the Ice</b><p class="sub">Yeni biriyle tanış, doğal sorular sor ve sohbeti sürdür.</p><button class="pill primary" onclick="launchCoursebookLesson('1.1')">🎤 Başla</button> <button class="pill" onclick="launchTheresaCheck('1.1')">👩‍🏫 Theresa ile Kontrol</button></div>
@@ -78,23 +84,26 @@
 </div></section>
 
 <section class="view" id="role"><div class="top"><div><h1 id="rolePageTitle">🎭 Senaryolar</h1><div class="sub" id="rolePageSub">Konu seç, adım adım öğren ya da hemen konuş.</div></div></div>
+<div class="v103-lv" data-lvbar="role"></div>
 <div id="coursebookRoleBar"></div><div class="card" id="roleControlCard"><div id="roleTopics"></div><div class="row" id="roleTools" style="margin-top:12px"><button class="pill" onclick="newRole()">🎲 Başka durum</button><button class="pill" onclick="resetRole()">↺ Baştan</button><button class="pill" onclick="showSampleDialogue('role')">📖 Örnek sohbet</button><button class="pill good" onclick="v72StartRepeat('role')">🔁 Tekrar modu (API'siz)</button></div><div id="roleSample" style="display:none"></div><div id="roleRepeat" class="v72-repeat" hidden></div></div>
 <div class="card" id="roleChatCard"><div class="scenario"><div class="tiny" id="roleMeta"></div><div class="prompt" id="roleSituation"></div><div class="sub" id="roleRole"></div></div>
 <div class="partner-stage" style="margin-top:12px"><div class="caption" id="roleCaption"></div><div id="roleAvatar"></div><div class="goal" id="roleGoal"></div></div><div class="row" style="margin-top:10px"><button class="pill" onclick="setPartner('silhouette')">👤 Silüet</button><button class="pill" onclick="setPartner('emoji')">🙂 Emoji</button><button class="pill" onclick="document.getElementById('photoInput').click()">📷 Fotoğraf</button></div><div class="emoji-grid" id="emojiGrid"></div><input id="photoInput" type="file" accept="image/*" style="display:none" onchange="loadPhoto(this.files[0])">
-<div class="chat" id="roleChat" style="margin-top:12px"></div><textarea class="answerbox" id="roleText" placeholder="Cevabını söyle..."></textarea><div class="speechbar"><button class="pill" onclick="speak(document.getElementById('roleCaption').textContent)">🔊 Sesli Dinle</button><button class="pill" id="roleMicBtn" onclick="startVoice('roleText','roleMicBtn','roleSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('roleMicBtn','roleSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="sendScenario('role')">Gönder</button><button class="pill good" onclick="finishScenario('role')">📊 Değerlendir</button><button class="pill" onclick="saveScenarioRecord('role')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="roleSpeechStatus"></div><div id="roleFeedback" class="feedback" style="display:none"></div></div></section>
+<div class="chat" id="roleChat" style="margin-top:12px"></div><textarea class="answerbox" id="roleText" placeholder="Cevabını söyle..."></textarea><div id="roleHelp" aria-live="polite"></div><div class="speechbar"><button class="pill" type="button" onclick="v103Anla('role')">🤔 Anlamadım</button><button class="pill" onclick="speak(document.getElementById('roleCaption').textContent)">🔊 Sesli Dinle</button><button class="pill" id="roleMicBtn" onclick="startVoice('roleText','roleMicBtn','roleSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('roleMicBtn','roleSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="sendScenario('role')">Gönder</button><button class="pill good" onclick="finishScenario('role')">📊 Değerlendir</button><button class="pill" onclick="saveScenarioRecord('role')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="roleSpeechStatus"></div><div id="roleFeedback" class="feedback" style="display:none"></div></div></section>
 
-<section class="view" id="surprise"><div class="top"><div><h1>🎲 Sürpriz Soru</h1><div class="sub">Hazırlıksız konuşma refleksi.</div></div><button class="pill" onclick="newSurprise()">🎲 Yeni sürpriz</button></div><div class="card"><div class="prompt" id="surprisePrompt"></div><textarea class="answerbox" id="surpriseText"></textarea><div class="speechbar"><button class="pill" id="surpriseMicBtn" onclick="startVoice('surpriseText','surpriseMicBtn','surpriseSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('surpriseMicBtn','surpriseSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="evalSurprise()">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('surprise')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="surpriseSpeechStatus"></div><div id="surpriseFeedback" class="feedback" style="display:none"></div></div></section>
+<section class="view" id="surprise"><div class="top"><div><h1>🎲 Sürpriz Soru</h1><div class="sub">Hazırlıksız konuşma refleksi.</div></div><button class="pill" onclick="newSurprise()">🎲 Yeni sürpriz</button></div>
+<div class="v103-lv" data-lvbar="surprise"></div><div class="card"><div class="prompt" id="surprisePrompt"></div><textarea class="answerbox" id="surpriseText"></textarea><div id="surpriseHelp" aria-live="polite"></div><div class="speechbar"><button class="pill" type="button" onclick="v103Anla('surprise')">🤔 Anlamadım</button><button class="pill" id="surpriseMicBtn" onclick="startVoice('surpriseText','surpriseMicBtn','surpriseSpeechStatus')">🎤 Konuş</button><button class="pill" onclick="stopVoice('surpriseMicBtn','surpriseSpeechStatus')">⏹️ Durdur</button><button class="pill primary" onclick="evalSurprise()">📊 Değerlendir</button><button class="pill" onclick="savePracticeRecord('surprise')">💾 Konuşmayı Kaydet</button></div><div class="speech-status" id="surpriseSpeechStatus"></div><div id="surpriseFeedback" class="feedback" style="display:none"></div></div></section>
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v102</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v103</div>
 </main></div>
 <script src="./assets/ses.js?v=100"></script>
+<script src="./assets/seviye.js?v=103"></script>
 <script src="./assets/sahneler.js?v=80"></script>
 <script src="./assets/hayat.js?v=94"></script>
 <script src="./assets/grup.js?v=94"></script>
 <script src="./assets/parca.js?v=96"></script>
-<script src="./assets/bagla.js?v=102"></script>
+<script src="./assets/bagla.js?v=103"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
 let state={turns:0,minutes:0,mistakes:[],partner:'silhouette',emoji:'🙂',photo:'',mode:'guided',role:null,abroad:null,roleChat:[],abroadChat:[],dailyStats:{},scenarioStats:{role:{},abroad:{}},lastReports:{},lastEvalSignature:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -465,15 +474,15 @@ window.stopVoice=(btnId,statusId)=>{
 };
 
 function cleanSpeechText(t){return String(t??'').replace(/^Ares:\s*/i,'').replace(/[*_#`]/g,'').trim()}
-window.speak=t=>{
+window.speak=(t,rate)=>{
  stopVoice();
  const text=cleanSpeechText(t); if(!text)return false;
  // v93: doğal ses; gelmezse say() kendisi cihaz sesine döner
- if(window.__aresSay&&key()){const who=String((state.role&&$('role').classList.contains('active')&&state.role.role)||'');window.__aresSay(text,'ai',/^(Theresa|Tu[gğ]ba|Yuna|Clara|Sienna|Danielli|Larrisa|Gabrieli|Bianca)/i.test(who)?'Leda':'Puck');return true}
+ if(window.__aresSay&&key()){const who=String((state.role&&$('role').classList.contains('active')&&state.role.role)||'');window.__aresSay(text,'ai',/^(Theresa|Tu[gğ]ba|Yuna|Clara|Sienna|Danielli|Larrisa|Gabrieli|Bianca)/i.test(who)?'Leda':'Puck',rate);return true}
  try{
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return false;
   window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;u.pitch=1;u.volume=1;
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.95*(rate||window.ARES_LV.rate());u.pitch=1;u.volume=1;
   const voices=window.speechSynthesis.getVoices?.()||[];
   const en=voices.find(v=>/^en[-_]/i.test(v.lang)&&/US/i.test(v.lang))||voices.find(v=>/^en[-_]/i.test(v.lang));
   if(en)u.voice=en;
@@ -490,11 +499,13 @@ window.listenScenario=kind=>{
   const st=$(kind+'SpeechStatus'); if(st)st.textContent='Sesli okuma bu tarayıcıda başlatılamadı.';
  }
 };
+// v103: yazılı bölümlerde "Anlamadım"
+window.v103Anla=k=>{const last=()=>k==='coach'?([...$('coachChat').querySelectorAll('.msg.ai')].pop()?.textContent||'').replace(/^Ares:\s*/,''):k==='role'?((state.roleChat.slice().reverse().find(x=>x.r==='ai')||{}).t||state.role?.starter||''):$(k==='quick'?'quickQ':'surprisePrompt').textContent;const t=last();ARES_ANLA({box:k+'Help',key:k+'|'+t,text:()=>t,again:()=>speak(t,ARES_LV.SLOW),say:x=>speak(x)})};
 window.newCoach=()=>{stopVoice('coachMicBtn','coachSpeechStatus');$('coachChat').innerHTML='<div class="msg ai">Ares: '+['What do you usually do after work?','Tell me about your last trip.','What makes you feel relaxed?'][Math.floor(Math.random()*3)]+'</div>';$('coachText').value='';$('coachFeedback').style.display='none'}
-window.sendCoach=async()=>{stopVoice('coachMicBtn','coachSpeechStatus');const t=$('coachText').value.trim();if(!t)return;$('coachChat').innerHTML+=`<div class="msg me">${esc(t)}</div>`;$('coachFeedback').style.display='block';$('coachFeedback').textContent='Ares cevaplıyor…';try{const mode=state.mode==='pressure'?'Keep replies very short and encourage a quick direct answer.':state.mode==='real'?'Have a natural real-life conversation with minimal teaching interruptions.':'Be supportive and guided, but keep the conversation natural.';const msgs=[...$('coachChat').querySelectorAll('.msg')].slice(-10).map(x=>(x.classList.contains('me')?'ERHAN: ':'ARES: ')+x.textContent.replace(/^Ares:\s*/i,'')).join('\n');const a=await ai(`You are Ares, an A2-B1 speaking coach. Fluency and communication come first. ${mode}
+window.sendCoach=async()=>{stopVoice('coachMicBtn','coachSpeechStatus');const t=$('coachText').value.trim();if(!t)return;$('coachChat').innerHTML+=`<div class="msg me">${esc(t)}</div>`;$('coachFeedback').style.display='block';$('coachFeedback').textContent='Ares cevaplıyor…';try{const mode=state.mode==='pressure'?'Keep replies very short and encourage a quick direct answer.':state.mode==='real'?'Have a natural real-life conversation with minimal teaching interruptions.':'Be supportive and guided, but keep the conversation natural.';const msgs=[...$('coachChat').querySelectorAll('.msg')].slice(-10).map(x=>(x.classList.contains('me')?'ERHAN: ':'ARES: ')+x.textContent.replace(/^Ares:\s*/i,'')).join('\n');const a=await ai(`You are Ares, an English speaking coach. Fluency and communication come first. ${mode}
 Do NOT correct minor article (a/the), harmless preposition, punctuation, capitalization, singular/plural slips, or stylistic choices when the meaning is clear. Do not interrupt every turn with a correction. Correct at most ONE error only when it changes meaning, blocks understanding, or is an important/core structure. If the learner's sentence is already correct and natural, simply continue the conversation.
-If the learner says "I don't understand", "I didn't understand", "Could you repeat that?", or similar, DO NOT change the topic. Rephrase your previous question in simpler A2 English and continue from the same point.
-Never present an alternative expression as if the learner's correct sentence was wrong. Keep replies concise and ask at most one relevant follow-up question.${v72LessonPrompt()}`,msgs);$('coachChat').innerHTML+=`<div class="msg ai">${esc(a)}</div>`;$('coachText').value='';$('coachFeedback').style.display='none';addTurn();speak(a)}catch(e){$('coachFeedback').textContent=hErr(e)}}
+If the learner says "I don't understand", "I didn't understand", "Could you repeat that?", or similar, DO NOT change the topic. Rephrase your previous question in simpler English and continue from the same point.
+Never present an alternative expression as if the learner's correct sentence was wrong. Keep replies concise and ask at most one relevant follow-up question.${v72LessonPrompt()}${ARES_LV.rule()}`,msgs);$('coachChat').innerHTML+=`<div class="msg ai">${esc(a)}</div>`;$('coachText').value='';$('coachFeedback').style.display='none';addTurn();speak(a)}catch(e){$('coachFeedback').textContent=hErr(e)}}
 window.newQuick=()=>{$('quickQ').textContent=quickQs[Math.floor(Math.random()*quickQs.length)];$('quickText').value='';$('quickFeedback').style.display='none'}
 window.startTimer=(seconds=10)=>{clearInterval(timerId);let n=seconds;$('quickTimer').textContent=n;timerId=setInterval(()=>{$('quickTimer').textContent=--n;if(n<=0)clearInterval(timerId)},1000)}
 window.evalQuick=()=>evaluatePractice('quick')
@@ -543,7 +554,7 @@ function renderRoleTopics(){
  if(topicMode==='watch')return renderWatch(el,runs);
  const o=S[topicId],n=ARES_SITS(topicId,roles,abroad).length,fresh=!!(key()&&runs[topicId]&&window.v95New),olds=window.v95Olds?window.v95Olds(topicId):[];if(topicMode==='topic'&&window.v95Fill)window.v95Fill(topicId,roles,abroad,state.scenarioStats.role||{});
  const head=`<button class="pill" type="button" onclick="v92Tab()">← Konular</button><div class="v92-top"><span aria-hidden="true">${o.icon}</span><div><b>${esc(o.title)}</b><small>${o.level}${runs[topicId]?' · ✓ '+runs[topicId]+' kez yaptın':''}</small></div></div>`;
- el.innerHTML=topicMode==='chat'?head:head+`<p class="sub">${esc(o.intro)}</p>${fresh?`<button type="button" class="v92-go v92-first" onclick="v95New('${topicId}')"><span aria-hidden="true">✨</span><span><b>Yeni konuyla çalış</b><small>Aynı başlıkta yeni bir olay: yeni diyalog, yeni kalıplar · ~10 dk</small></span></button>`:''}<button type="button" class="v92-go ${fresh?'':'v92-first'}" onclick="v92Learn('${topicId}')"><span aria-hidden="true">🎧</span><span><b>${fresh?'İlk dersi tekrarla':'Adım adım öğren'}</b><small>${fresh?'Daha önce çalıştığın ders':'Dinle, kalıpları öğren, yardımla konuş, sonra serbest konuş · ~10 dk'}</small></span></button><button type="button" class="v92-go" onclick="pickRole('${topicId}')"><span aria-hidden="true">🎲</span><span><b>Rastgele durum</b><small>${n} kısa durumdan biri gelir, ${key()?'canlı ve doğal sesle konuşursun':'hemen konuşmaya başlarsın'} · 3–5 dk</small></span></button>`+(key()?`<p class="sub" style="margin:16px 0 8px">Karşındaki kişi nasıl olsun?</p><div class="row" role="group" aria-label="Karşındaki kişi">${[['mix','🎲 Karışık'],['easy','🙂 Kolay'],['hard','😤 Zor']].map(x=>`<button type="button" class="pill ${window.v93Huy()===x[0]?'good':''}" aria-pressed="${window.v93Huy()===x[0]}" onclick="v93Huy('${x[0]}');v92Topic(${'\''+topicId+'\''})">${x[1]}</button>`).join('')}</div>`:'')+(olds.length?`<h3 class="v92-h">Önceki konuların</h3>${olds.map(x=>`<div class="v94-w"><div><b>${esc(x.title)}</b><small>${esc(x.d)}</small></div><button type="button" class="pill" onclick="v95Again(${x.i})">🔁 Tekrar</button></div>`).join('')}`:'');
+ el.innerHTML=topicMode==='chat'?head:head+`<p class="sub">${esc(o.intro)}</p>${fresh?`<button type="button" class="v92-go v92-first" onclick="v95New('${topicId}')"><span aria-hidden="true">✨</span><span><b>Yeni konuyla çalış</b><small>Aynı başlıkta yeni bir olay: yeni diyalog, yeni kalıplar · ~10 dk</small></span></button>`:''}<button type="button" class="v92-go ${fresh?'':'v92-first'}" onclick="v92Learn('${topicId}')"><span aria-hidden="true">🎧</span><span><b>${fresh?'İlk dersi tekrarla':'Adım adım öğren'}</b><small>${fresh?'Daha önce çalıştığın ders':'Dinle, kalıpları öğren, yardımla konuş, sonra serbest konuş · ~10 dk'}</small></span></button><button type="button" class="v92-go" onclick="pickRole('${topicId}')"><span aria-hidden="true">🎲</span><span><b>Rastgele durum</b><small>${n} kısa durumdan biri gelir, ${key()?'canlı ve doğal sesle konuşursun':'hemen konuşmaya başlarsın'} · 3–5 dk</small></span></button>`+(key()?`<p class="sub" style="margin:16px 0 8px">Karşındaki kişi nasıl olsun?</p><div class="row" role="group" aria-label="Karşındaki kişi">${[['mix','🎲 Karışık'],['easy','🙂 Anlayışlı'],['hard','😤 İnatçı']].map(x=>`<button type="button" class="pill ${window.v93Huy()===x[0]?'good':''}" aria-pressed="${window.v93Huy()===x[0]}" onclick="v93Huy('${x[0]}');v92Topic(${'\''+topicId+'\''})">${x[1]}</button>`).join('')}</div>`:'')+(olds.length?`<h3 class="v92-h">Önceki konuların</h3>${olds.map(x=>`<div class="v94-w"><div><b>${esc(x.title)}</b><small>${esc(x.d)}</small></div><button type="button" class="pill" onclick="v95Again(${x.i})">🔁 Tekrar</button></div>`).join('')}`:'');
 }
 // v94: dizi izlerken duyulan kalıpları işaretleme · çalışılan bölümlerin kalıpları gelir, hiç yoksa 1. bölümünkiler
 const WKEY='ares_izle_v1';
@@ -571,7 +582,7 @@ window.newRole=()=>pickRole(topicId)
 window.resetRole=()=>{stopVoice();state.roleChat=[];save();renderScenario('role')}
 
 function renderScenario(kind){const s=state[kind];$(kind+'Meta').textContent=s.cat+' · '+s.place+' · '+scenarioStatus(kind,s);$(kind+'Situation').textContent=s.p;$(kind+'Role').innerHTML=(s.theresa?'Theresa = <b>':'Ares = <b>')+esc(s.role)+'</b>';if($(kind+'Caption'))$(kind+'Caption').textContent=(state[kind+'Chat'].slice().reverse().find(x=>x.r==='ai')?.t)||s.starter;if($(kind+'Goal'))$(kind+'Goal').innerHTML='<b>Hedef:</b> '+esc(s.p);$(kind+'Chat').innerHTML=`<div class="msg ai">${esc(s.starter)}</div>`+state[kind+'Chat'].map(m=>`<div class="msg ${m.r==='user'?'me':'ai'}">${esc(m.t)}</div>`).join('');renderPartner()}
-window.sendScenario=async kind=>{stopVoice(kind+'MicBtn',kind+'SpeechStatus');const t=$(kind+'Text').value.trim();if(!t)return;const s=state[kind],arr=state[kind+'Chat'];arr.push({r:'user',t});$(kind+'Text').value='';renderScenario(kind);const fb=$(kind+'Feedback');fb.style.display='block';fb.textContent=s.theresa?'Theresa cevaplıyor…':'Ares cevaplıyor…';const av=$(kind+'Avatar');if(av)av.classList.add('speaking');try{const hist=arr.slice(-8).map(x=>(x.r==='user'?'Learner: ':'Other: ')+x.t).join('\n');const a=await ai(`${s.theresa?'You are Theresa, Erhan’s Maltese English teacher. Address the learner as Erhan. Run a warm but focused speaking check for the stated Language Hub lesson goal. Stay in teacher character. Ask one question at a time. Do not correct every sentence during the conversation; keep notes mentally and continue naturally. If Erhan makes a major communication error, you may briefly recast it once and continue.':'You are a '+s.role+' in '+s.place+'. Stay in character.'} Speak ONLY in English, regardless of the city or country. Never use French, Italian, Maltese, German, Spanish or any other non-English word or expression. Never use markdown, asterisks, translations, stage directions, labels, or meta-commentary. Use short, natural A2-B1 English. Do not teach or correct during the role-play. Reply as the real person would and ask at most one realistic follow-up question. If the interaction is naturally finished, close it politely instead of inventing another unnecessary question.`,hist);arr.push({r:'ai',t:a});save();renderScenario(kind);fb.style.display='none';addTurn();speak(a)}catch(e){fb.textContent=hErr(e)}finally{if(av)av.classList.remove('speaking')}}
+window.sendScenario=async kind=>{stopVoice(kind+'MicBtn',kind+'SpeechStatus');const t=$(kind+'Text').value.trim();if(!t)return;const s=state[kind],arr=state[kind+'Chat'];arr.push({r:'user',t});$(kind+'Text').value='';renderScenario(kind);const fb=$(kind+'Feedback');fb.style.display='block';fb.textContent=s.theresa?'Theresa cevaplıyor…':'Ares cevaplıyor…';const av=$(kind+'Avatar');if(av)av.classList.add('speaking');try{const hist=arr.slice(-8).map(x=>(x.r==='user'?'Learner: ':'Other: ')+x.t).join('\n');const a=await ai(`${s.theresa?'You are Theresa, Erhan’s Maltese English teacher. Address the learner as Erhan. Run a warm but focused speaking check for the stated Language Hub lesson goal. Stay in teacher character. Ask one question at a time. Do not correct every sentence during the conversation; keep notes mentally and continue naturally. If Erhan makes a major communication error, you may briefly recast it once and continue.':'You are a '+s.role+' in '+s.place+'. Stay in character.'} Speak ONLY in English, regardless of the city or country. Never use French, Italian, Maltese, German, Spanish or any other non-English word or expression. Never use markdown, asterisks, translations, stage directions, labels, or meta-commentary. Do not teach or correct during the role-play. Reply as the real person would and ask at most one realistic follow-up question. If the interaction is naturally finished, close it politely instead of inventing another unnecessary question.${ARES_LV.rule()}`,hist);arr.push({r:'ai',t:a});save();renderScenario(kind);fb.style.display='none';addTurn();speak(a)}catch(e){fb.textContent=hErr(e)}finally{if(av)av.classList.remove('speaking')}}
 window.clearScenarioChat=kind=>{
  stopVoice(kind+'MicBtn',kind+'SpeechStatus');
  state[kind+'Chat']=[];
@@ -2127,6 +2138,11 @@ $('emojiGrid').innerHTML=emojis.map(e=>`<button onclick="setEmoji('${e}')">${e}<
 #roleControlCard:not([style*="display: none"]):not([data-mode="chat"]) ~ #roleChatCard,#roleControlCard:not([data-mode="chat"]) #roleTools{display:none}
 .v92-h{margin:18px 0 8px;font-size:16px;color:#13233A}
 .v92-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.v92-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+/* v103 · seviye çubuğu ve Anlamadım */
+.v103-lv{margin:12px 0 14px;max-width:760px}.v103-row{display:flex;align-items:center;gap:6px}.v103-row span{font-size:14px;font-weight:700;color:#13233A;margin-right:4px}.v103-row button{flex:1 1 0;min-height:44px;padding:6px 8px;border-radius:12px;border:1px solid #D8D1C1;background:#fff;color:#13233A;font-size:15px;font-weight:600;white-space:nowrap}.v103-row button.on{background:#17605F;border-color:#17605F;color:#fff}.v103-lv small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#5B6472}
+.v103-help{margin:12px 0;padding:12px 14px;border-radius:12px;background:#EEF7F5;color:#13233A;font-size:16px;line-height:1.45}.v103-help span{display:block;font-size:13px;color:#4F5A68;margin-top:4px}.v103-help b{font-size:17px}
+.v103-ask{margin:12px 0;padding:12px 14px;border-radius:12px;background:#FDF3D9;color:#13233A;font-size:15px;line-height:1.45}.v103-ask div{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.v103-ask .pill{min-height:44px}
+.v103-anla{margin-top:8px}.v103-anla .pill{min-height:44px;padding:6px 14px}
 /* v102 · Cümle Bağla */
 #bagla{max-width:760px}#bagla .v102-word{font-size:34px;font-weight:800;color:#13233A;line-height:1.15;margin-top:6px}#bagla .v102-mean{font-size:18px;color:#17605F;font-weight:700;margin-bottom:6px}
 #bagla .v102-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#bagla .v102-act[hidden],#bagla .v102-note[hidden]{display:none}#bagla .v102-act .pill{min-height:46px}#bagla .v102-main{flex:1 1 160px;font-size:16px;font-weight:700}
@@ -2349,7 +2365,6 @@ body.dark .v73-score div,body.dark .v73-wordtips li{background:#1d2633}
     return 'Mikrofon açılamadı: '+m;
   }
   function lessonInfo(){ return window.v72Lesson||null; }
-  function progressLevel(){ try{ const p=JSON.parse(localStorage.getItem('ing_defter_progress')||'{}'); return p.placement&&p.placement.cefr||p.level||''; }catch(e){ return ''; } }
 
   // ---------- 2) Canlı sohbet ----------
   const TOPICS=[
@@ -2377,10 +2392,8 @@ body.dark .v73-score div,body.dark .v73-wordtips li{background:#1d2633}
   }
   function systemText(){
     const lesson=lessonInfo(); const t=TOPICS.find(x=>x.id===L.topic);
-    const slow=($('v73Speed')||{}).value!=='normal';
-    const lvl=progressLevel();
-    let s=`You are Ares, a warm English speaking partner for Erhan, a Turkish adult learning English${lvl?' (level '+lvl+')':' (A2-B1 level)'}. This is a live voice conversation.
-RULES: Speak only English. ${slow?'Speak slowly and clearly, with simple words.':'Speak at a natural but clear pace.'} Keep each turn short: 1-3 sentences, then ask ONE question. Let him do most of the talking.
+    let s=`You are Ares, a warm English speaking partner for Erhan, a Turkish adult learning English. This is a live voice conversation.
+RULES: Speak only English. Keep each turn short, then ask ONE question. Let him do most of the talking.
 If he makes an important mistake, do not lecture: naturally repeat his idea correctly in your reply (recast) and continue. At most one correction every few turns.
 If he is stuck, silent or speaks Turkish, help with a short simple English example he can copy. Never switch fully to Turkish.
 Be encouraging but natural; do not praise every sentence.`;
@@ -2399,8 +2412,13 @@ Be encouraging but natural; do not praise every sentence.`;
   function finish(k){ const c=L.cur[k]; if(!c) return; const t=c.text.replace(/\s+/g,' ').trim(); c.el.classList.remove('live'); if(t) L.turns.push({who:k,text:t}); else c.el.remove(); L.cur[k]=null; }
   function playPcm(b64){
     if(!L.playCtx) return;
-    const u8=bytesFromB64(b64), n=u8.length>>1, dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength), f=new Float32Array(n);
-    for(let i=0;i<n;i++) f[i]=dv.getInt16(i*2,true)/32768;
+    const f=window.ARES_LV.f32(bytesFromB64(b64));
+    if(L.rawEnd){ L.raw=[]; L.rawEnd=false; L.st=null; } L.raw.push(f);
+    if(!L.st) L.st=window.ARES_LV.stretcher(window.ARES_LV.rate());
+    playF(L.st.push(f));
+  }
+  function playF(f){
+    const n=f.length; if(!L.playCtx||!n) return;
     const buf=L.playCtx.createBuffer(1,n,24000); buf.copyToChannel?buf.copyToChannel(f,0):buf.getChannelData(0).set(f);
     const src=L.playCtx.createBufferSource(); src.buffer=buf; src.connect(L.playCtx.destination);
     const now=L.playCtx.currentTime; if(L.playAt<now+0.03) L.playAt=now+0.05;
@@ -2410,7 +2428,7 @@ Be encouraging but natural; do not praise every sentence.`;
   function stopPlayback(){ L.sources.forEach(s=>{ try{s.stop();}catch(e){} }); L.sources=[]; if(L.playCtx) L.playAt=L.playCtx.currentTime; }
   function send(obj){ if(L.ws&&L.ws.readyState===1) L.ws.send(JSON.stringify(obj)); }
   function tick(){ const s=Math.floor((Date.now()-L.t0)/1000); $('v73Timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); if(s>=MAX_SEC){ v73LiveStop('⏱️ 14 dakika doldu, oturum kapatıldı.'); } }
-  function setButtons(running){ $('v73Start').disabled=running; $('v73Mute').disabled=!running; $('v73Stop').disabled=!running; document.querySelectorAll('#v73Topics button,#v73Speed,#v73Voice').forEach(b=>b.disabled=running); }
+  function setButtons(running){ $('v73Start').disabled=running; $('v73Mute').disabled=!running; $('v73Anla').disabled=!running; if(running) $('v73Help').innerHTML=''; $('v73Stop').disabled=!running; document.querySelectorAll('#v73Topics button,#v73Voice').forEach(b=>b.disabled=running); }
   function connect(){
     const model=LIVE_MODELS[L.modelIdx]; L.setup=false;
     setStatus('Bağlanıyor…','');
@@ -2418,7 +2436,7 @@ Be encouraging but natural; do not praise every sentence.`;
     ws.onopen=()=>{ ws.send(JSON.stringify({setup:{
       model:'models/'+model,
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:($('v73Voice')||{}).value||'Kore'}}}},
-      systemInstruction:{parts:[{text:systemText()+window.ARES_RULES}]}, ...(L.noVad?{}:window.__aresVad()),
+      systemInstruction:{parts:[{text:systemText()+window.ARES_LV.rule()+window.ARES_RULES}]}, ...(L.noVad?{}:window.__aresVad()),
       inputAudioTranscription:{}, outputAudioTranscription:{}
     }})); };
     ws.onmessage=ev=>{
@@ -2426,12 +2444,12 @@ Be encouraging but natural; do not praise every sentence.`;
       if(msg.setupComplete){ L.setup=true; onReady(); return; }
       if(msg.goAway){ setStatus('Sunucu oturumu birazdan kapatacak…','talk'); }
       const sc=msg.serverContent; if(!sc) return;
-      if(sc.interrupted){ stopPlayback(); finish('ai'); }
+      if(sc.interrupted){ stopPlayback(); L.rawEnd=true; L.st=null; finish('ai'); }
       if(sc.inputTranscription&&sc.inputTranscription.text) appendTx('user',window.aresTx(sc.inputTranscription.text));
       if(sc.outputTranscription&&sc.outputTranscription.text) appendTx('ai',window.aresTx(sc.outputTranscription.text));
       const parts=(sc.modelTurn&&sc.modelTurn.parts)||[];
       for(const p of parts){ if(p.inlineData&&p.inlineData.data&&/audio/.test(p.inlineData.mimeType||'audio')) playPcm(p.inlineData.data); }
-      if(sc.turnComplete){ finish('user'); finish('ai'); }
+      if(sc.turnComplete){ if(L.st){ playF(L.st.flush()); L.st=null; } L.rawEnd=true; finish('user'); finish('ai'); }
     };
     ws.onerror=()=>{};
     ws.onclose=ev=>{
@@ -2461,10 +2479,17 @@ Be encouraging but natural; do not praise every sentence.`;
     const AC=window.AudioContext||window.webkitAudioContext;
     try{ L.playCtx=new AC({sampleRate:24000}); }catch(e){ L.playCtx=new AC(); }
     try{ await L.playCtx.resume(); }catch(e){}
-    L.playAt=0; L.closing=false; L.muted=false; L.modelIdx=0; L.turns=[]; L.cur={user:null,ai:null};
+    L.playAt=0; L.raw=[]; L.rawEnd=false; L.st=null; L.closing=false; L.muted=false; L.modelIdx=0; L.turns=[]; L.cur={user:null,ai:null};
     $('v73Chat').innerHTML=''; $('v73After').hidden=true; $('v73Feedback').style.display='none'; $('v73Mute').textContent='🔇 Mikrofonu kapat';
     setButtons(true); connect();
   };
+  // 🤔 Anlamadım: son sözü yavaş çal → daha kolay söylet → Türkçesi
+  const lastAi=()=>(L.cur.ai&&L.cur.ai.text.replace(/\s+/g,' ').trim())||((L.turns.slice().reverse().find(t=>t.who==='ai')||{}).text||'');
+  const joined=a=>{ const r=new Float32Array(a.reduce((n,x)=>n+x.length,0)); let k=0; a.forEach(x=>{ r.set(x,k); k+=x.length; }); return r; };
+  window.v103Live=()=>{ if(!L.ws) return; window.ARES_ANLA({box:'v73Help',key:'L'+L.t0+'-'+L.turns.filter(t=>t.who==='user').length,text:lastAi,
+    again:()=>{ stopPlayback(); L.st=null; playF(window.ARES_LV.slow(joined(L.raw||[]),window.ARES_LV.SLOW)); },
+    easy:()=>{ stopPlayback(); send({realtimeInput:{text:window.__aresEasy}}); }}); };
+  document.addEventListener('ares-lv',()=>{ if(L.ws&&L.setup){ stopPlayback(); L.st=null; send({realtimeInput:{text:window.__aresNewLv()}}); } });
   window.v73LiveMute=function(){ L.muted=!L.muted; $('v73Mute').textContent=L.muted?'🎤 Mikrofonu aç':'🔇 Mikrofonu kapat'; setStatus(L.muted?'Mikrofon kapalı':'Dinliyorum… konuşabilirsin',L.muted?'':'on'); };
   window.v73LiveStop=function(msg,isErr){
     L.closing=true;
@@ -2475,7 +2500,7 @@ Be encouraging but natural; do not praise every sentence.`;
     const lv=$('v73Level'); if(lv) lv.style.width='0';
     setButtons(false);
     setStatus(typeof msg==='string'?msg:(L.turns.length?'Sohbet bitti. İstersen değerlendir.':'Hazır'),isErr?'err':'');
-    $('v73After').hidden=!L.turns.some(t=>t.who==='user');
+    $('v73After').hidden=!L.turns.some(t=>t.who==='user'); $('v73Help').innerHTML=window.ARES_LV.end(L.turns.filter(t=>t.who==='user').length);
   };
   function transcript(){ return L.turns.map(t=>(t.who==='user'?'ERHAN: ':'ARES: ')+t.text).join('\n'); }
   window.v73LiveEvaluate=async function(){
@@ -2868,12 +2893,11 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     return u;
   }
   function stopAudio(){ if(curSrc){ try{ curSrc.stop(); }catch(e){} curSrc=null; } }
-  function playBytes(u8,tok){
+  function playBytes(u8,tok,rate){
     return new Promise(res=>{
       const c=actx(); if(!c) return res(false);
       try{
-        const n=u8.length>>1, dv=new DataView(u8.buffer,u8.byteOffset,n*2), f=new Float32Array(n);
-        for(let i=0;i<n;i++) f[i]=dv.getInt16(i*2,true)/32768;
+        const f=window.ARES_LV.slow(window.ARES_LV.f32(u8),rate||1), n=f.length;
         const b=c.createBuffer(1,n,24000); b.getChannelData(0).set(f);
         if(tok!==playToken) return res(true);
         stopAudio();
@@ -2901,14 +2925,15 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
         const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate||.9;
         const vo=pickVoice(); if(vo){ u.voice=vo; u.lang=vo.lang; }
         let done=false; const fin=()=>{ if(!done){done=true;res();} };
-        u.onend=fin; u.onerror=fin; setTimeout(fin,1500+text.length*110);
+        u.onend=fin; u.onerror=fin; setTimeout(fin,1500+text.length*110/(rate||.9));
         if(tok!==playToken) return res();
         speechSynthesis.speak(u);
       }catch(e){ res(); }
     });
   }
   // who: 'ai' = karşı taraf, 'me' = öğrencinin söyleyeceği cümle
-  async function say(text,who,vo){
+  async function say(text,who,vo,rate){
+    rate=rate||window.ARES_LV.rate();
     const tok=++playToken;
     try{ speechSynthesis.cancel(); }catch(e){} stopAudio();
     try{ micStop(); window.stopVoice&&window.stopVoice(); }catch(e){}
@@ -2917,13 +2942,13 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     if(hasKey()&&window.ARES_SES.hak()){
       const u=await Promise.race([ttsBytes(text,voice),new Promise(r=>setTimeout(()=>r('slow'),10000))]);
       if(tok!==playToken) return;
-      if(u&&u!=='slow'){ const ok=await playBytes(u,tok); if(ok) return; }
+      if(u&&u!=='slow'){ const ok=await playBytes(u,tok,rate); if(ok) return; }
     }
     if(tok!==playToken) return;
-    await browserSay(text,who==='me'?.95:1,tok);
+    await browserSay(text,(who==='me'?.95:1)*rate,tok);
   }
-  window.__aresSay=(t,who,vo)=>{ unlockAudio(); listToken++; say(t,who,vo); };
-  window.v74Say=(t,who)=>{ unlockAudio(); listToken++; say(t,who||'me'); };
+  window.__aresSay=(t,who,vo,rate)=>{ unlockAudio(); listToken++; say(t,who,vo,rate); };
+  window.v74Say=(t,who,rate)=>{ unlockAudio(); listToken++; say(t,who||'me','',rate); };
   // Arka planda önceden indir (yalnızca karşı tarafın replikleri; kota dostu)
   let pfQueue=[], pfBusy=false;
   function prefetch(lines){ if(!hasKey()) return; lines.forEach(t=>{ if(t) pfQueue.push(String(t).replace(/…/g,'').trim()); }); if(!pfBusy) pfRun(); }
@@ -3300,13 +3325,13 @@ JSON: [{"place":"…","role":"…","p":"…","starter":"…"}]`}],3000,40000,tru
   }
   async function makeLesson(id,sit){
     const b=SCENES[id];
-    const sys='You write short spoken-English lessons for Erhan, an adult Turkish man (level A2, moving to B1). Natural everyday British-style English, short sentences, correct grammar, correct and natural Turkish translations. Nothing sexual, violent or political; no medicine names or doses. Return only JSON.';
+    const lv=window.ARES_LV.get(), sys='You write short spoken-English lessons for Erhan, an adult Turkish man (level '+['','A1–A2: very common words only, every English line max 8 words','A2: common words, every English line max 11 words','B1: natural everyday English, lines up to 15 words'][lv]+'). Natural everyday British-style English, short sentences, correct grammar, correct and natural Turkish translations. Nothing sexual, violent or political; no medicine names or doses. Return only JSON.';
     const ask=`Topic: "${b.title}". Situation, written to the learner: "${sit.p}" Place: ${sit.place}. The other person: ${sit.roleAi||sit.role}. The other person's first words: "${sit.starter}"
 Write a lesson as JSON:
 {"title":"short Turkish title of THIS situation (max 5 words)","intro":"one Turkish sentence telling the learner (sen) what happened and what he will do",
 "dialogue":[["Other","English","Turkish"],["You","English","Turkish"], … 8 to 10 lines, alternating, starting with the other person's first words; the other person does not agree at once],
 "phrases":[{"en":"useful phrase from the dialogue","tr":"Turkish","note":"very short Turkish tip about use, meaning or a typical mistake"} ×5],
-"turns":[{"ai":"what the other person says","aitr":"Turkish","task":"Turkish instruction telling the learner exactly what to say, without giving the English","start":"first 2-3 English words…","target":"the best answer (max 12 words)","alts":["another correct answer","another correct answer"],"keys":["1 or 2 essential words that appear in every correct answer"]} ×5]}
+"turns":[{"ai":"what the other person says","aitr":"Turkish","task":"Turkish instruction telling the learner exactly what to say, without giving the English","start":"first 2-3 English words…","target":"the best answer (max ${lv===1?8:12} words)","alts":["another correct answer","another correct answer"],"keys":["1 or 2 essential words that appear in every correct answer"]} ×5]}
 The 5 turns are ONE new conversation about the same situation: each "ai" line must follow naturally from the previous target, and must not copy the dialogue word for word.`;
     for(let n=0;n<2;n++){ let j=null; try{ j=pj(await quickText(sys,[{text:ask}],7000,45000,true)); }catch(e){ if(n) throw e; } const l=cleanLesson(j,id,sit); if(l) return l; }
     throw Error('ders eksik geldi');
@@ -3465,7 +3490,7 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
     return `<div class="card"><div class="tiny">${label}</div>
       ${free?'<p class="sub" style="margin:6px 0 0">Bu kez ipuçları kapalı. Takılırsan yine açabilirsin.'+(variant()&&!S.ai?' Bugünün yeni durumu için API anahtarı gerekiyor; şimdilik sahnenin kendisini konuşuyoruz.':'')+'</p>':''}
       <div id="v74Log">${transcript()}</div>
-      <div class="v74-bubble ai"><b>${esc(scene().who)}:</b> ${esc(turn.ai)} <button class="pill" type="button" style="padding:4px 10px" onclick="v74Say(${att(turn.ai)},'ai')" aria-label="Tekrar dinle">🔊</button>${turn.aitr&&!free?`<div class="sub">${esc(turn.aitr)}</div>`:''}</div>
+      <div class="v74-bubble ai"><b>${esc(scene().who)}:</b> ${esc(turn.ai)} <button class="pill" type="button" style="padding:4px 10px" onclick="v74Say(${att(turn.ai)},'ai')" aria-label="Tekrar dinle">🔊</button>${turn.aitr&&!free&&window.ARES_LV.get()===1?`<div class="sub">${esc(turn.aitr)}</div>`:''}<div class="v103-anla"><button class="pill" type="button" onclick="v103Sahne()">🤔 Anlamadım</button></div></div><div id="v103Box" aria-live="polite"></div>
       ${turn.task?`<div class="v74-task">Senin sıran: <b>${esc(turn.task)}</b><div id="v74HintBox"></div></div><div id="v96Box"></div>`:'<div class="v74-task">Senin sıran: cevap ver.<div id="v74HintBox"></div></div>'}
       <textarea class="answerbox v74-say" id="v74Ans" placeholder="İngilizce söyle ya da yaz…"></textarea>
       <div class="speech-status" id="v74AnsSt"></div>
@@ -3658,8 +3683,13 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
   function lvDone(){ if(LV.done) return; LV.done=true; const b=$('v75End'); if(b){ b.textContent='✓ Düzeltmeleri gör →'; b.classList.add('primary'); } lvStatus('Sahne bitti! İstersen biraz daha konuşabilirsin.','ok'); }
   function lvPlay(b64){
     if(!LV.ctx) return;
-    const u8=b64bytes(b64), n=u8.length>>1, dv=new DataView(u8.buffer,u8.byteOffset,n*2), f=new Float32Array(n);
-    for(let i=0;i<n;i++) f[i]=dv.getInt16(i*2,true)/32768;
+    const f=window.ARES_LV.f32(b64bytes(b64));
+    if(LV.rawEnd){ LV.raw=[]; LV.rawEnd=false; LV.st=null; } LV.raw.push(f);
+    if(!LV.st) LV.st=window.ARES_LV.stretcher(window.ARES_LV.rate());
+    lvPlayF(LV.st.push(f));
+  }
+  function lvPlayF(f){
+    const n=f.length; if(!LV.ctx||!n) return;
     const buf=LV.ctx.createBuffer(1,n,24000); buf.getChannelData(0).set(f);
     const src=LV.ctx.createBufferSource(); src.buffer=buf; src.connect(LV.ctx.destination);
     const now=LV.ctx.currentTime; if(LV.playAt<now+0.03) LV.playAt=now+0.05;
@@ -3671,8 +3701,8 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
   function lvSend(o){ if(LV.ws&&LV.ws.readyState===1) LV.ws.send(JSON.stringify(o)); }
   function lvSystem(){
     const sc=scene(), v=variant(), mem=window.__aresMemory(5,true);
-    return `You are ${sc.role}. This is a live spoken role-play with Erhan, a Turkish adult learning English (about A2 level). Stay in your role the whole time; never say that this is practice and never mention AI.
-Speak slowly and clearly, with simple everyday words and ${S.temper&&S.temper!=='easy'?'a realistic, natural tone that fits your character':'a warm, natural tone'}. Keep every turn SHORT: one or two short sentences, then let him answer.
+    return `You are ${sc.role}. This is a live spoken role-play with Erhan, a Turkish adult learning English (see LEARNER LEVEL below). Stay in your role the whole time; never say that this is practice and never mention AI.
+Speak with ${S.temper&&S.temper!=='easy'?'a realistic, natural tone that fits your character':'a warm, natural tone'}. Keep every turn SHORT, then let him answer.
 ${v?`TODAY'S SITUATION (this replaces your normal routine): ${v.situation}`:`The situation: ${sc.flow}.
 At a natural moment, add this small complication: ${S.twist}.${sc.mood?'\nYour attitude (keep it realistic): '+sc.mood:''}`}${S.pass===2?'\nHe has just done this conversation once. Do the SAME situation again with nearly the same questions, a little more briefly, so he can say it better this time.':''}${temperAi()}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
 Never correct his English and never explain grammar. If you don't understand him, politely ask him to say it again. If he is silent or stuck, ask a simple yes/no question. If he speaks Turkish, answer in simple English as if you did not understand Turkish.
@@ -3682,19 +3712,19 @@ When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11
     const model=LIVE_MODELS[LV.idx]; LV.setup=false;
     const ws=new WebSocket(WS+encodeURIComponent(window.__aresKey())); ws.binaryType='arraybuffer'; LV.ws=ws;
     clearTimeout(LV.failT); LV.failT=setTimeout(()=>{ if(LV.ws===ws&&!LV.setup){ try{ ws.close(); }catch(e){} lvFail('zaman aşımı'); } },9000);
-    ws.onopen=()=>{ ws.send(JSON.stringify({setup:{model:'models/'+model,
+    ws.onopen=()=>{ if(!S||LV.ws!==ws){ try{ ws.close(); }catch(e){} return; } ws.send(JSON.stringify({setup:{model:'models/'+model,
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:scene().voice||'Kore'}}}},
-      systemInstruction:{parts:[{text:lvSystem()+window.ARES_RULES}]},...(LV.noVad?{}:window.__aresVad()),inputAudioTranscription:{},outputAudioTranscription:{}}})); };
+      systemInstruction:{parts:[{text:lvSystem()+window.ARES_LV.rule()+window.ARES_RULES}]},...(LV.noVad?{}:window.__aresVad()),inputAudioTranscription:{},outputAudioTranscription:{}}})); };
     ws.onmessage=ev=>{
       let msg; try{ msg=JSON.parse(typeof ev.data==='string'?ev.data:new TextDecoder().decode(ev.data)); }catch(e){ return; }
       if(msg.setupComplete){ LV.setup=true; clearTimeout(LV.failT); lvReady(); return; }
       const sc=msg.serverContent; if(!sc) return;
-      if(sc.interrupted){ lvStopPlay(); lvFinish('ai'); }
+      if(sc.interrupted){ lvStopPlay(); LV.rawEnd=true; LV.st=null; lvFinish('ai'); }
       if(sc.inputTranscription&&sc.inputTranscription.text) lvAppend('user',window.aresTx(sc.inputTranscription.text));
       if(sc.outputTranscription&&sc.outputTranscription.text) lvAppend('ai',window.aresTx(sc.outputTranscription.text));
       const parts=(sc.modelTurn&&sc.modelTurn.parts)||[];
       for(const p of parts){ if(p.inlineData&&p.inlineData.data&&/audio/.test(p.inlineData.mimeType||'audio')) lvPlay(p.inlineData.data); }
-      if(sc.turnComplete){ lvFinish('user'); lvFinish('ai'); }
+      if(sc.turnComplete){ if(LV.st){ lvPlayF(LV.st.flush()); LV.st=null; } LV.rawEnd=true; lvFinish('user'); lvFinish('ai'); }
     };
     ws.onclose=ev=>{
       if(LV.closing||LV.ws!==ws) return;
@@ -3710,9 +3740,9 @@ When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11
       LV.mic=await openMic(pcm=>{ if(LV.setup) lvSend({realtimeInput:{audio:{data:bytesB64(new Uint8Array(pcm.buffer)),mimeType:'audio/pcm;rate=16000'}}}); },
         lv=>{ const el=$('v75Lv'); if(el) el.style.width=Math.min(100,Math.round(lv*160))+'%'; });
     }catch(e){ lvStop(); lvStatus(micError(e),'err'); return; }
-    LV.t0=Date.now(); LV.timer=setInterval(()=>{ if(Date.now()-LV.t0>lvMax()*60*1000){ lvDone(); window.v75LiveEnd(); } },2000);
+    LV.t0=Date.now(); LV.timer=setInterval(()=>{ if(S&&Date.now()-LV.t0>lvMax()*60*1000){ lvDone(); window.v75LiveEnd(); } },2000);
     lvStatus(scene().who+' başlıyor…','on');
-    lvSend({realtimeInput:{text:S.sit||S.les?'(Start the role-play now. Say exactly this, in character: "'+(S.sit||S.les.sit).starter+'")':'(Start the role-play now: greet the other person in one short, natural sentence and ask your first question.)'}});
+    lvSend({realtimeInput:{text:S.sit||S.les?'(Start the role-play now, in character. '+(window.ARES_LV.get()===1?'Say this in your own very easy words, following the LEARNER LEVEL rule: "':'Say exactly this: "')+(S.sit||S.les.sit).starter+'")':'(Start the role-play now: greet the other person in one short, natural sentence and ask your first question.)'}});
   }
   function lvFail(why){
     lvStop();
@@ -3727,12 +3757,26 @@ When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11
     if(S){ lvFinish('user'); lvFinish('ai'); }
     const el=$('v75Lv'); if(el) el.style.width='0';
   }
+  // 🤔 Anlamadım (canlı sahne ve sıra sıra konuşma)
+  window.__aresEasy='(Note, not from the learner: he did not understand your last message. Say the same thing again now, in character, with different and easier words: ONE sentence, max 7 words, very slowly. Do not mention this note.)';
+  window.__aresNewLv=()=>'(Note, not from the learner: from now on follow this rule instead of the earlier level rule. '+window.ARES_LV.rule().trim()+' Now say your last message again in this way, in character. Do not mention this note.)';
+  const lvLast=()=>(LV.cur.ai&&LV.cur.ai.text.replace(/\s+/g,' ').trim())||(S&&S.aiTurn&&S.aiTurn.ai)||'';
+  window.v103Sahne=function(){
+    if(!S) return;
+    if(S.live){ if(!LV.ws) return; const raw=LV.raw||[];
+      return window.ARES_ANLA({box:'v103Box',key:'S'+S.t0+'-'+LV.userTurns,text:lvLast,
+        again:()=>{ const all=new Float32Array(raw.reduce((n,x)=>n+x.length,0)); let k=0; raw.forEach(x=>{ all.set(x,k); k+=x.length; }); lvStopPlay(); LV.st=null; lvPlayF(window.ARES_LV.slow(all,window.ARES_LV.SLOW)); },
+        easy:()=>{ lvStopPlay(); lvSend({realtimeInput:{text:window.__aresEasy}}); }}); }
+    const t=cur(); if(!t) return;
+    window.ARES_ANLA({box:'v103Box',key:'T'+S.t0+S.step+t.ai,text:()=>t.ai,tr:t.aitr||'',again:()=>window.v74Say(t.ai,'ai',window.ARES_LV.SLOW),say:x=>window.v74Say(x,'ai')});
+  };
+  document.addEventListener('ares-lv',()=>{ if(S&&S.live&&LV.ws&&LV.setup){ lvStopPlay(); LV.st=null; lvSend({realtimeInput:{text:window.__aresNewLv()}}); } });
   window.v75LiveEnd=function(){ lvStop(); go('end'); };
   async function startLive(){
     setTemper(); const sc=scene();
     S.ai=true; S.live=true; S.aiMsgs=[]; S.log=[]; S.aiTurn={ai:''}; S.twist=sc.twists[Math.floor(Math.random()*sc.twists.length)];
     endSession(); SES.useRec=true;  // ses tanıma oturumu kapanır; bundan sonra mikrofon kayıtla çalışır
-    Object.assign(LV,{ws:null,mic:null,playAt:0,srcs:[],setup:false,idx:0,cur:{user:null,ai:null},userTurns:0,closing:false,done:false});
+    Object.assign(LV,{raw:[],rawEnd:false,st:null,ws:null,mic:null,playAt:0,srcs:[],setup:false,idx:0,cur:{user:null,ai:null},userTurns:0,closing:false,done:false});
     const C=window.AudioContext||window.webkitAudioContext;
     try{ LV.ctx=new C({sampleRate:24000}); }catch(e){ LV.ctx=new C(); }
     try{ await LV.ctx.resume(); }catch(e){}
@@ -3742,7 +3786,8 @@ When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11
       <div class="v75-level" aria-hidden="true"><i id="v75Lv"></i></div>
       <div class="v75-log" id="v75Log" aria-live="polite"></div>
       <div id="v74HintBox"></div>
-      <div class="v74-actions"><button class="pill" type="button" onclick="v74AiHint()">💡 Ne diyebilirim?</button><button class="pill" type="button" onclick="v74TrOpen()">🇹🇷 Türkçe yardım</button><button class="pill" type="button" id="v75End" onclick="v75LiveEnd()">⏹ Bitir</button></div>
+      <div id="v103Box" aria-live="polite"></div>
+      <div class="v74-actions"><button class="pill" type="button" onclick="v103Sahne()">🤔 Anlamadım</button><button class="pill" type="button" onclick="v74AiHint()">💡 Ne diyebilirim?</button><button class="pill" type="button" onclick="v74TrOpen()">🇹🇷 Türkçe yardım</button><button class="pill" type="button" id="v75End" onclick="v75LiveEnd()">⏹ Bitir</button></div>
       <div id="v74TrBox" hidden><div class="v74-tr"><div class="tiny">NE DEMEK İSTİYORSUN? TÜRKÇE YAZ</div><textarea class="answerbox" id="v74TrText" rows="2" placeholder="Örn: kartla ödeyebilir miyim"></textarea><div class="v74-actions"><button class="pill primary" type="button" onclick="v74Translate()">🇬🇧 İngilizcesi ne?</button></div><div id="v74TrResult" aria-live="polite"></div></div></div>
       <p class="sub" style="margin-top:10px">🎧 Kulaklıkla daha akıcı olur. En fazla ${lvMax()} dakika.</p></div>`);
     lvConnect();
@@ -3775,11 +3820,11 @@ When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11
   }
   async function aiChat(){
     const sc=scene(), v=variant(), mem=window.__aresMemory(5,true);
-    const system=`You are ${sc.role}. The other person is a Turkish beginner (A1–A2) practising spoken English in a role-play.
-Rules: reply in 1–2 SHORT, simple sentences (max 18 words). Speak naturally. Never correct their English and never explain grammar.
+    const system=`You are ${sc.role}. The other person is a Turkish beginner practising spoken English in a role-play.
+Rules: keep replies SHORT. Speak naturally. Never correct their English and never explain grammar.
 ${v?`Today's situation: ${v.situation}`:`The situation: ${sc.flow}. At a natural moment, add this small complication: ${S.twist}.${sc.mood?' Your attitude: '+sc.mood:''}`}${temperAi()}${mem?'\n'+mem:''}${lessonFocus()}${hubFocus()}
 If they seem lost, ask a simpler yes/no question.
-When the situation is finished and you have said goodbye (or after their 7th reply), end your message with the token [END].`;
+When the situation is finished and you have said goodbye (or after their 7th reply), end your message with the token [END].`+window.ARES_LV.rule();
     return quickText(system,S.aiMsgs.map(m=>({role:m.role,parts:[{text:m.text}]})),120);
   }
   async function aiSend(said){
@@ -3864,7 +3909,7 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
     }catch(e){}
 
     S.fixes=fixes;
-    body(`<div class="card"><div class="tiny">SONUÇ</div><div class="v74-big">🎉 ${inProg()?'Gün '+S.prog.n+' tamam!':S.sit?'Konuşma bitti':'Sahne tamamlandı'}</div>${S.temper&&S.turns?`<p class="sub">Karşındaki bugün: <b>${TEMPER[S.temper].tr}</b> biriydi.</p>`:''}
+    body(`<div class="card"><div class="tiny">SONUÇ</div><div class="v74-big">🎉 ${inProg()?'Gün '+S.prog.n+' tamam!':S.sit?'Konuşma bitti':'Sahne tamamlandı'}</div>${S.temper&&S.turns?`<p class="sub">Karşındaki bugün: <b>${TEMPER[S.temper].tr}</b> biriydi.</p>`:''}${S.ai?window.ARES_LV.end(S.turns):''}
       ${inProg()?`<div class="v78-bar"><i style="width:${pInfo().pct}%"></i></div><p class="sub">60 günün ${pInfo().done}. günü${pInfo().streak>1?' · 🔥 '+pInfo().streak+' gün üst üste':''}</p>`:''}
       <p class="sub">Bugün yaklaşık <b>${minutes} dakika</b> İngilizce konuştun · ${S.turns} cevap${S.usedHint?` · ${S.usedHint} ipucu`:''}${S.usedTr?` · ${S.usedTr} kez Türkçe yardım`:''}</p>
       ${inProg()&&S.words1!=null&&S.prog.mode==='full'?`<div class="v74-task">İlk turda <b>${S.words1}</b>, ikinci turda <b>${words2}</b> kelime konuştun.</div>`:''}

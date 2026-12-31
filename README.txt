@@ -1,3 +1,9 @@
+ARES ENGLISH v103 — SEVİYE VE "ANLAMADIM" (2026-12-31)
+- Kolay / Orta / Zor: bütün konuşma bölümlerinde ortak ayar (assets/seviye.js, ares_seviye_v1). Cümle uzunluğu, kelimeler ve hız buna göre. Konuşma sırasında da değişir.
+- 🤔 Anlamadım: yavaş tekrar → daha kolay kelimeler → Türkçesi. Ses, tonu bozulmadan uygulama içinde yavaşlatılır; yavaş tekrar yeni ses hakkı harcamaz.
+- Üst üste 3 rahat konuşmadan sonra üst seviye, 3 kez takılınca alt seviye önerilir; kendiliğinden değişmez.
+- Canlı Sohbet'teki hız seçimi kaldırıldı (seviye belirliyor). Karşıdaki kişi seçenekleri: Karışık / Anlayışlı / İnatçı.
+
 ARES ENGLISH v102 — CÜMLE BAĞLA (2026-12-29)
 - "Bağlaçla Cümle Kur" yenilendi, Konuşma sayfasına taşındı (assets/bagla.js). 15 bağlaç kolaydan zora: Gör → Kur → Tamamla → Söyle → Sen.
 - Zorlanılan bağlaç 1–30 gün arasında geri gelir (ares_bagla_v1). Hazır cümleler bitince yenilerini Gemini hazırlar.
