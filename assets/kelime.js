@@ -40,6 +40,9 @@ async function mine(){
 
 // ---------- ekran
 let D=null, tick=null;
+// Tek kelime olağan hızında, cümle seviyene göre okunur; yavaş düğmesi ikisini de ağırlaştırır
+window.v104Play=(t,slow)=>K().word(t,slow?.68:t.includes(' ')?Math.max(.88,window.ARES_LV.rate()):1,'v104St');
+const pre=()=>{ if(D) D.q.slice(D.i+1,D.i+4).forEach(x=>{ const c=card(x.en); if(c) K().wordPre(x.t==='use'?c.ex:c.en); }); };
 const body=h=>{ clearInterval(tick); $('v104Body').innerHTML=h; };
 const top=()=>{ const s=$('kelime'); if(s.getBoundingClientRect().top<-20) s.scrollIntoView({block:'start'}); };
 function home(){
@@ -50,11 +53,11 @@ function home(){
       :`<div class="v102-word">Bugünlük tamam ✓</div><p class="sub">Kelimeler sen uyurken yerleşir. Yarın devam edersin.</p>${fresh(o,1).length?`<div class="v102-act"><button class="pill" type="button" onclick="v104Start(3)">Yine de 3 kelime daha</button></div>`:''}`}</div>
     <div class="card"><b>Kendi kelimeni ekle</b><p class="sub">Dizide, işte ya da konuşurken karşına çıkan bir kelime.</p><div class="v104-add"><input id="v104New" type="text" autocapitalize="off" autocomplete="off" maxlength="40" placeholder="örn: appointment" aria-label="İngilizce kelime"><button class="pill primary" type="button" onclick="v104Add()">Ekle</button></div><div id="v104AddRes" aria-live="polite"></div></div>
     ${all.length?`<div class="card"><div class="v102-count"><b>${all.length}</b> kelime öğreniyorsun · <b>${firm}</b> tanesi yerleşti</div><div class="v104-list">${all.sort((a,b)=>o.w[b].b-o.w[a].b).map(k=>`<button type="button" onclick="v104Show(${att(k)})"><b>${esc(k)}</b><span aria-label="${Math.min(5,o.w[k].b)} / 5">${'●'.repeat(Math.min(5,o.w[k].b))}${'○'.repeat(Math.max(0,5-o.w[k].b))}</span></button>`).join('')}</div><div id="v104Peek" aria-live="polite"></div></div>`:''}`);
-  mine();
+  nw.slice(0,2).forEach(en=>K().wordPre(card(en).en)); mine();
 }
 window.v104Home=()=>{ home(); top(); };
 window.v104Open=()=>{ if(!D) home(); };
-window.v104Show=en=>{ const c=card(en), o=load().w[en]; $('v104Peek').innerHTML=`<div class="v102-note">${head(c)}${assoc(c)}<p class="sub">Sıradaki tekrar: ${o.due<=day()?'bugün':o.due.split('-').reverse().join('.')}</p></div>`; K().say(c.en); $('v104Peek').scrollIntoView({block:'nearest',behavior:'smooth'}); };
+window.v104Show=en=>{ const c=card(en), o=load().w[en]; $('v104Peek').innerHTML=`<div class="v102-note">${head(c)}${assoc(c)}<p class="sub">Sıradaki tekrar: ${o.due<=day()?'bugün':o.due.split('-').reverse().join('.')}</p></div>`; window.v104Play(c.en); $('v104Peek').scrollIntoView({block:'nearest',behavior:'smooth'}); };
 window.v104Add=async function(){
   const el=$('v104New'), r=$('v104AddRes'), w=(el.value||'').trim().toLowerCase().replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim(); if(!w){ r.innerHTML='<p class="sub">İngilizce bir kelime yaz.</p>'; return; }
   const o=load(); if(o.w[w]&&(o.w[w].due||o.w[w].card)){ r.innerHTML=`<p class="sub"><b>${esc(w)}</b> zaten listende.</p>`; return; }
@@ -82,17 +85,20 @@ const T=()=>D&&D.q[D.i];
 const bar=()=>`<div class="v102-bar"><button type="button" class="v102-x" onclick="v104Home()" aria-label="Dersi kapat">✕</button><div class="v104-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${D.q.length}" aria-valuenow="${D.i}"><i style="width:${Math.round(D.i/D.q.length*100)}%"></i></div></div>`;
 window.v104Next=function(){ if(!D) return; K().stop(); D.i++; if(D.i>=D.q.length) return finish(); draw(); top(); };
 function draw(){
+  // Tabletin ses tanıması tek kelimeyi kaçırıyor: anahtar varsa kelime kaydedilip Gemini'ye yazdırılır
+  K().wordEar();
   const t=T(), c=card(t.en); if(!c) return window.v104Next(); t.h=0; t.done=false; t.miss=0;
   if(t.t==='learn'){
-    body(bar()+`<div class="card"><div class="tiny">YENİ KELİME</div>${head(c)}<div class="v102-act"><button class="pill" type="button" onclick="v74Say(${att(c.en)})">🔊 Dinle</button><button class="pill" type="button" onclick="v74Say(${att(c.en)},'me',ARES_LV.SLOW)">🐢 Yavaş</button></div>
+    body(bar()+`<div class="card"><div class="tiny">YENİ KELİME</div>${head(c)}<div class="v102-act"><button class="pill" type="button" onclick="v104Play(${att(c.en)})">🔊 Dinle</button><button class="pill" type="button" onclick="v104Play(${att(c.en)},1)">🐢 Yavaş</button></div>
       <p class="sub">Önce dinle, sonra bir kez sesli söyle.</p><input id="v104Say" class="v104-hid" tabindex="-1" aria-hidden="true" readonly><div class="speech-status" id="v104St"></div>
       <div class="v102-act" id="v104Act"><button class="pill primary v102-main" type="button" id="v104Mic" onclick="v74Mic('v104Say','v104Mic','v104St')">🎤 Söyle</button><button class="pill" type="button" onclick="v104Link()">Söyledim →</button></div><div id="v104Res" aria-live="polite"></div>
       <div class="v102-act"><button class="v104-skip" type="button" onclick="v104Known()">Bunu zaten biliyorum</button></div></div>`);
-    K().say(c.en); return; }
+    window.v104Play(c.en); pre(); return; }
   const use=t.t==='use'||(t.rev&&(load().w[t.en]||{}).b>=2); t.use=use;
   body(bar()+`<div class="card"><div class="tiny">${t.rev?'TEKRAR':use?'CÜMLEDE SÖYLE':'HATIRLIYOR MUSUN?'}</div>${use?`<div class="v102-start">${esc(c.extr)}</div><p class="v104-gap">${gap(c)}</p>`:`<div class="v102-start">${esc(c.tr)}</div><p class="sub">İngilizcesini söyle.</p>`}<div id="v104Hint" aria-live="polite"></div>
     <textarea class="answerbox v102-say" id="v104Ans" rows="1" autocapitalize="off" placeholder="${use?'Cümlenin tamamını söyle…':'Söyle ya da yaz…'}"></textarea><div class="speech-status" id="v104St"></div>
     <div class="v102-act" id="v104Act"><button class="pill primary v102-main" type="button" id="v104Mic" onclick="v74Mic('v104Ans','v104Mic','v104St')">🎤 Söyle</button><button class="pill" type="button" onclick="v104Check()">✔ Kontrol et</button><button class="pill" type="button" id="v104HintBtn" onclick="v104Hint()">💡 İpucu</button></div><div id="v104Res" aria-live="polite"></div></div>`);
+  K().wordPre(use?c.ex:c.en); pre();
 }
 // Örnek cümlede kelimenin yeri boş gösterilir (çekimli hâli dahil)
 function hit(c){ const w=c.en.split(' '), ws=c.ex.split(' '), n=x=>K().norm(x).replace(/ /g,''); for(let i=0;i<=ws.length-w.length;i++){ if(w.every((x,k)=>{ const a=n(ws[i+k]), b=n(x); return a===b||(a.startsWith(b.slice(0,Math.max(3,b.length-1)))&&a.length<=b.length+4)||(b==='run'&&a==='ran'); })) return [i,i+w.length]; } return null; }
@@ -100,14 +106,14 @@ function gap(c){ const h=hit(c); if(!h) return esc(c.ex); return c.ex.split(' ')
 window.v104Hint=function(){ const t=T(), c=card(t.en); if(!t||t.done) return; t.h++;
   $('v104Hint').innerHTML=t.h===1?assoc(c):assoc(c)+`<div class="v102-note">${t.h===2?'Şöyle başlıyor: <b>'+esc(c.en.slice(0,2))+'…</b>':`<b>${esc(t.use?c.ex:c.en)}</b> · ${esc(c.say)}`}</div>`;
   if(t.h===2&&t.use) $('v104Hint').innerHTML=assoc(c)+`<div class="v102-note">Kelime: <b>${esc(c.en)}</b></div>`;
-  if(t.h>=3){ $('v104HintBtn').disabled=true; K().say(t.use?c.ex:c.en); } };
+  if(t.h>=3){ $('v104HintBtn').disabled=true; window.v104Play(t.use?c.ex:c.en); } };
 
 const near=(a,b)=>{ if(a===b) return true; if(a.length<5||Math.abs(a.length-b.length)>1) return false; let i=0,j=0,d=0; while(i<a.length&&j<b.length){ if(a[i]===b[j]){ i++; j++; } else{ if(++d>1) return false; if(a.length>b.length) i++; else if(b.length>a.length) j++; else{ i++; j++; } } } return d+(a.length-i)+(b.length-j)<=1; };
 function right(en,said){ const n=K().norm(said), w=K().norm(en); if(!n) return false; if((' '+n+' ').includes(' '+w+' ')) return true; if(base(n)) return false; return n.split(' ').length<=w.split(' ').length&&(near(w,n)||(ALIKE[en]||[]).includes(n)); }
 window.v104Said=function(){ const t=T(); if(!t||t.t!=='learn') return; const c=card(t.en), s=($('v104Say').value||'').trim(), r=$('v104Res'); if(!s||t.linked) return;
   if(right(c.en,s)){ r.innerHTML='<p class="v102-ok">✓ Güzel söyledin.</p>'; return window.v104Link(true); }
   t.miss++; if(t.miss===1&&K().secondEar('v104Say',x=>right(c.en,x)?200:0,()=>{ if(T()===t) window.v104Said(); },r)) return;
-  r.innerHTML=`<p class="sub">“${esc(s)}” gibi duydum. ${t.miss>1?'Tek kelimeyi bazen ben yanlış duyuyorum. Söyledim diyerek geçebilirsin.':'Bir daha dinleyip söyle.'}</p>`; K().say(c.en); };
+  r.innerHTML=`<p class="sub">“${esc(s)}” gibi duydum. ${t.miss>1?'Tek kelimeyi bazen ben yanlış duyuyorum. Söyledim diyerek geçebilirsin.':'Bir daha dinleyip söyle.'}</p>`; window.v104Play(c.en); };
 // Kelime söylendikten sonra çağrışım açılır, 5 saniye göz önüne getirilir
 window.v104Link=function(okd){ const t=T(); if(!t||t.t!=='learn'||t.linked) return; t.linked=true; K().micStop(); const c=card(t.en), ai=K().hasKey();
   $('v104Act').hidden=true; const sk=document.querySelector('.v104-skip'); if(sk) sk.parentNode.remove();
@@ -128,7 +134,7 @@ window.v104Check=function(trust){
   const goal=t.use?c.ex:c.en, w=t.use?hit(c):null, form=w?c.ex.split(' ').slice(w[0],w[1]).join(' '):c.en;
   const good=x=>t.use?(right(form,x)||right(c.en,x)||(ALIKE[c.en]||[]).some(a=>(' '+K().norm(x)+' ').includes(' '+a+' ')))&&K().overlap(c.ex,x)>=60:right(c.en,x);
   if(trust||good(said)){ t.done=true; $('v104Act').hidden=true; $('v104Hint').innerHTML=''; $('v104St').textContent=''; grade(t);
-    r.innerHTML=`<p class="v102-ok">✓ ${t.h>=3?'Doğru. Biraz sonra bir daha soracağım.':t.h?'Hatırladın.':'Harika, yardımsız!'}</p><div class="v102-note"><b>${esc(goal)}</b> <button class="pill" type="button" onclick="v74Say(${att(goal)})">🔊</button>${t.use?'':`<br><span class="sub">${esc(c.say)}</span>`}</div><div class="v102-act"><button class="pill primary v102-main" type="button" id="v104NextBtn" onclick="v104Next()">Devam →</button></div>`; r.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+    r.innerHTML=`<p class="v102-ok">✓ ${t.h>=3?'Doğru. Biraz sonra bir daha soracağım.':t.h?'Hatırladın.':'Harika, yardımsız!'}</p><div class="v102-note"><b>${esc(goal)}</b> <button class="pill" type="button" onclick="v104Play(${att(goal)})">🔊</button>${t.use?'':`<br><span class="sub">${esc(c.say)}</span>`}</div><div class="v102-act"><button class="pill primary v102-main" type="button" id="v104NextBtn" onclick="v104Next()">Devam →</button></div>`; r.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
   if(K().secondEar('v104Ans',x=>good(x)?200:0,()=>{ if(T()===t&&$('v104Ans')===el) window.v104Check(); },r)) return;
   t.miss++;
   if(t.miss>=2&&t.h<3){ t.h=2; window.v104Hint(); } else if(!t.h) window.v104Hint();
@@ -152,6 +158,8 @@ function finish(){
 window.ARES_KELIME={
   ai(){ const o=load(), w=learned(o).filter(k=>o.w[k].b<4).sort((a,b)=>o.w[a].last<o.w[b].last?1:-1).slice(0,6); return w.length?'\nHe is learning these words now: '+w.join(', ')+'. Use one or two of them naturally only where they fit; never list or test them.':''; },
   stuck(t){ t=String(t||'').trim(); if(t.split(' ').length<3) return; const a=stuck().filter(x=>x!==t); a.unshift(t.slice(0,200)); setStuck(a); },
+  // Kaydı yazıya döken modele ne beklendiği söylenir
+  ear(){ const t=T(); if(!t) return ''; return t.t==='learn'?' The speaker was asked to repeat the English word "'+t.en+'". If it sounds like an attempt at that word, also with a Turkish accent, write exactly that word. If it is clearly a different word, write what you hear.':t.use?' The speaker says one short sentence.':' The speaker says only one single English word or a very short phrase. Write just that.'; },
   load,day,card,hit,gap,right,okCard,cur:()=>D,T
 };
 })();

@@ -97,9 +97,10 @@
 
 <section class="view" id="mistakes"><div class="top"><div><h1>🧠 Hatalarım</h1><div class="sub">Sadece konuşmayı gerçekten etkileyen düzeltmeler.</div></div><button class="pill" onclick="clearMistakes()">🧹 Temizle</button></div><div class="card" id="mistakeList"></div></section>
 <section class="view" id="progress"><div class="top"><div><h1>📈 Konuşma İlerlemesi</h1><div class="sub">Düzenli İngilizce üretimini takip et.</div></div></div><div class="grid"><div class="stat"><b id="pTurns">0</b>Toplam tur</div><div class="stat"><b id="pMinutes">0</b>Yaklaşık dakika</div><div class="stat"><b id="pMistakes">0</b>Önemli düzeltme</div></div><div class="card"><h3>Haftalık hedef</h3><div class="progressbar"><span id="weekBar" style="width:0"></span></div><div class="tiny" id="weekText"></div></div><div class="card"><h3>📋 Bugünün Oturum Raporu</h3><div id="sessionReport"></div></div></section>
-<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v104</div>
+<div style="text-align:center;font-size:14px;font-weight:600;padding:24px 0 8px;color:#5B6472">Sürüm v105</div>
 </main></div>
 <script src="./assets/ses.js?v=100"></script>
+<script src="./assets/okuyucu.js?v=105"></script>
 <script src="./assets/seviye.js?v=104"></script>
 <script src="./assets/sahneler.js?v=80"></script>
 <script src="./assets/hayat.js?v=94"></script>
@@ -107,7 +108,7 @@
 <script src="./assets/parca.js?v=96"></script>
 <script src="./assets/bagla.js?v=103"></script>
 <script src="./assets/kelimeler.js?v=104"></script>
-<script src="./assets/kelime.js?v=104"></script>
+<script src="./assets/kelime.js?v=105"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ares_v36';let rec=null,listening=false,timerId=null,micSessionId=0,micRestartTimer=null;
 let state={turns:0,minutes:0,mistakes:[],partner:'silhouette',emoji:'🙂',photo:'',mode:'guided',role:null,abroad:null,roleChat:[],abroadChat:[],dailyStats:{},scenarioStats:{role:{},abroad:{}},lastReports:{},lastEvalSignature:{}};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -2487,7 +2488,7 @@ Be encouraging but natural; do not praise every sentence.`;
     send({realtimeInput:{text:'(Start the conversation now: greet Erhan in one short sentence and ask your first question.)'}});
   }
   window.v73LiveStart=async function(){
-    if(L.ws) return;
+    if(L.ws) return; window.ARES_OKU.kapat();
     if(!getKey()){ setStatus('Önce 🔑 API düğmesinden Gemini anahtarını gir.','err'); try{ window.setKey(); }catch(e){} return; }
     if(!('WebSocket' in window)){ setStatus('Bu tarayıcı canlı sohbeti desteklemiyor.','err'); return; }
     try{ if(typeof window.stopVoice==='function') window.stopVoice(); if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
@@ -2895,10 +2896,11 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     const id=voice+'|'+text;
     if(ttsMem.has(id)) return ttsMem.get(id);
     try{ if('caches' in window){ const c=await caches.open(TTS_CACHE); const r=await c.match(ckey(voice,text)); if(r){ const u=new Uint8Array(await r.arrayBuffer()); ttsMem.set(id,u); return u; } } }catch(e){}
-    const k=window.__aresKey&&window.__aresKey(); if(!k||!window.ARES_SES.hak()) return null;
+    const k=window.__aresKey&&window.__aresKey(); if(!k) return null;
     const p=(async()=>{
       try{
-        const u=await window.ARES_SES.al({key:k,text,voice,ms:20000,style:'Natural and clear, like a real person in a friendly everyday conversation'});
+        let u=null; if(!window.ARES_SES.hak()) u=await window.ARES_OKU.al({key:k,text,voice,once:true}); // günlük hak bittiyse canlı ses okur
+        else u=await window.ARES_SES.al({key:k,text,voice,ms:20000,style:'Natural and clear, like a real person in a friendly everyday conversation'});
         try{ if('caches' in window){ const c=await caches.open(TTS_CACHE); await c.put(ckey(voice,text),new Response(u)); } }catch(e){}
         ttsMem.set(id,u); return u;
       }catch(e){ return null; }
@@ -2954,7 +2956,7 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     try{ micStop(); window.stopVoice&&window.stopVoice(); }catch(e){}
     text=String(text||'').replace(/…/g,'').trim(); if(!text) return;
     const voice=vo||(who==='ai'?staffVoice():youVoice());
-    if(hasKey()&&window.ARES_SES.hak()){
+    if(hasKey()){
       const u=await Promise.race([ttsBytes(text,voice),new Promise(r=>setTimeout(()=>r('slow'),10000))]);
       if(tok!==playToken) return;
       if(u&&u!=='slow'){ const ok=await playBytes(u,tok,rate); if(ok) return; }
@@ -2963,6 +2965,25 @@ Return ONLY JSON: {"heard":"","words":[{"w":"","s":"ok","tip":""}],"clarity":0,"
     await browserSay(text,(who==='me'?.95:1)*rate,tok);
   }
   window.__aresSay=(t,who,vo,rate)=>{ unlockAudio(); listToken++; say(t,who,vo,rate); };
+  // Kelime Hafızası'nın sesi (v105): Canlı Sohbet'teki "Kadın 1" sesi. Önce telefondaki kayıt, sonra canlı ses, sonra okuma sesi, en son cihaz sesi.
+  const WV='Kore', wMem=new Map();
+  function wordBytes(text){
+    if(wMem.has(text)) return wMem.get(text);
+    const p=(async()=>{
+      const u0='https://ares-tts.invalid/kelime-1/'+encodeURIComponent(text.toLowerCase());
+      try{ const c=await caches.open(TTS_CACHE), r=await c.match(u0); if(r) return new Uint8Array(await r.arrayBuffer()); }catch(e){}
+      const k=window.__aresKey(); let u=null; try{ u=await window.ARES_OKU.al({key:k,text,voice:WV}); }catch(e){ if(e.message==='iptal') return null; }
+      if(!u&&window.ARES_SES.hak()) try{ u=await window.ARES_SES.al({key:k,text,voice:WV,ms:9000,style:'Clear, warm and natural, like a professional dictionary recording'}); }catch(e){}
+      if(u) try{ const c=await caches.open(TTS_CACHE); await c.put(u0,new Response(u)); }catch(e){}
+      return u; })();
+    wMem.set(text,p); p.then(u=>{ if(!u) wMem.delete(text); }); return p;
+  }
+  async function sayWord(text,rate,st){
+    unlockAudio(); listToken++; const tok=++playToken; try{ speechSynthesis.cancel(); }catch(e){} stopAudio(); micStop();
+    const info=m=>{ const e=st&&$(st); if(e&&tok===playToken&&(m||/hazırlanıyor/.test(e.textContent))) e.textContent=m; };
+    if(hasKey()){ const w=setTimeout(()=>info('Ses hazırlanıyor…'),600); const u=await Promise.race([wordBytes(text),new Promise(r=>setTimeout(()=>r(null),14000))]); clearTimeout(w); if(tok!==playToken) return; info(''); if(u&&await playBytes(u,tok,rate)) return; }
+    if(tok===playToken) await browserSay(text,.9*rate,tok);
+  }
   window.v74Say=(t,who,rate)=>{ unlockAudio(); listToken++; say(t,who||'me','',rate); };
   // Arka planda önceden indir (yalnızca karşı tarafın replikleri; kota dostu)
   let pfQueue=[], pfBusy=false;
@@ -3655,24 +3676,25 @@ The 5 turns are ONE new conversation about the same situation: each "ai" line mu
     try{ playToken++; speechSynthesis.cancel(); }catch(e){} stopAudio();
     RM.on=true; RM.btnId=btnId; out.value='';
     const ui=(live,msg)=>{ b.classList.toggle('mic-live',!!live); b.textContent=live?'⏹ Bitir':b.dataset.label; if(st&&msg!=null) st.textContent=msg; };
-    ui(true,'Dinliyorum… susunca kendiliğinden durur.');
-    let mic=null, iv=null, chunks=[], heard=false, lastLoud=0, finished=false; const t0=Date.now();
+    const word=/^v104/.test(outId); ui(true,'Mikrofon açılıyor…');
+    let mic=null, iv=null, chunks=[], heard=false, lastLoud=0, finished=false, t0=Date.now();
     const done=async send=>{
       if(finished) return; finished=true; clearInterval(iv); try{ mic&&mic.stop(); }catch(e){} RM.on=false; RM.stop=null; RM.btnId='';
       if(!send||!heard){ ui(false,heard||send===null?'':'Seni duyamadım. Tekrar dokunup konuş.'); return; }
       ui(false,'Yazıya döküyorum…');
       try{
         const wav=wavFromPcm(chunks);
-        const text=(await quickText(STT(lang),[{inlineData:{mimeType:'audio/wav',data:bytesB64(wav)}},{text:'Transcribe this audio.'}],120)).split('\n')[0].replace(/^["“]|["”]$/g,'').trim();
+        const text=(await quickText(STT(lang)+(word&&window.ARES_KELIME?window.ARES_KELIME.ear():''),[{inlineData:{mimeType:'audio/wav',data:bytesB64(wav)}},{text:'Transcribe this audio.'}],120)).split('\n')[0].replace(/^["“]|["”]$/g,'').trim();
         const ok=text&&text!=='-'; out.value=ok?text:''; ui(false,ok?'':'Anlaşılamadı. Tekrar dene ya da yaz.');
         if(ok) autoCheck(outId);
       }catch(e){ ui(false,'Yazıya dökülemedi. Tekrar dene ya da yaz.'); }
     };
     RM.stop=done;
-    try{ mic=await openMic(p=>{ if(!finished) chunks.push(p); },lv=>{ if(lv>0.06){ heard=true; lastLoud=Date.now(); } }); }
+    try{ mic=await openMic(p=>{ if(!finished) chunks.push(p); },lv=>{ if(lv>(word?0.035:0.06)){ heard=true; lastLoud=Date.now(); } }); }
     catch(e){ finished=true; RM.on=false; RM.stop=null; ui(false,micError(e)); return; }
     if(finished){ try{ mic.stop(); }catch(e){} return; }
-    iv=setInterval(()=>{ const now=Date.now(); if(heard&&now-lastLoud>1300) done(true); else if(!heard&&now-t0>8000) done(false); else if(now-t0>15000) done(true); },200);
+    ui(true,word?'Şimdi söyle…':'Dinliyorum… susunca kendiliğinden durur.'); t0=Date.now();
+    iv=setInterval(()=>{ const now=Date.now(); if(heard&&now-lastLoud>(word?1000:1300)) done(true); else if(!heard&&now-t0>8000) done(false); else if(now-t0>15000) done(true); },200);
   }
 
   // ---------- 4. adım: Gemini Live ile gerçek zamanlı, doğal sesli konuşma
@@ -3792,7 +3814,7 @@ When the situation is finished (after about ${/^hard/.test(S.temper||'')?'9–11
   async function startLive(){
     setTemper(); const sc=scene();
     S.ai=true; S.live=true; S.aiMsgs=[]; S.log=[]; S.aiTurn={ai:''}; S.twist=sc.twists[Math.floor(Math.random()*sc.twists.length)];
-    endSession(); SES.useRec=true;  // ses tanıma oturumu kapanır; bundan sonra mikrofon kayıtla çalışır
+    window.ARES_OKU.kapat(); endSession(); SES.useRec=true;  // ses tanıma oturumu kapanır; bundan sonra mikrofon kayıtla çalışır
     Object.assign(LV,{raw:[],rawEnd:false,st:null,ws:null,mic:null,playAt:0,srcs:[],setup:false,idx:0,cur:{user:null,ai:null},userTurns:0,closing:false,done:false});
     const C=window.AudioContext||window.webkitAudioContext;
     try{ LV.ctx=new C({sampleRate:24000}); }catch(e){ LV.ctx=new C(); }
@@ -3948,7 +3970,7 @@ Return ONLY JSON: {"praise":"...","fixes":[{"said":"...","better":"...","tr":"..
   };
 
   // Cümle Bağla (assets/bagla.js) aynı mikrofonu, sesi ve kontrolü kullanır
-  window.__aresKonus={hasKey,words,norm,overlap,passPct,marked,secondEar,misheard,micStop,say:(t,w)=>say(t,w||'me'),betterEar:useBetterEar,stop:stopAll,
+  window.__aresKonus={hasKey,words,norm,overlap,passPct,marked,secondEar,misheard,micStop,say:(t,w)=>say(t,w||'me'),betterEar:useBetterEar,word:sayWord,wordPre:t=>{ if(hasKey()) wordBytes(t); },wordEar:()=>{ if(hasKey()&&!SES.useRec&&navigator.mediaDevices){ endSession(); SES.useRec=true; } },stop:stopAll,
     ask:quickText,
     mistake:(a,b)=>{ const m=window.__aresState&&window.__aresState(); if(!m||!a||!b||m.mistakes.some(x=>x.a===a&&x.b===b)) return; m.mistakes.push({a,b,created:new Date().toLocaleDateString('en-CA')}); if(m.mistakes.length>30) m.mistakes=m.mistakes.slice(-30); window.__aresSave&&window.__aresSave(); }};
 
