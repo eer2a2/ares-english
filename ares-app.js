@@ -4310,7 +4310,8 @@ function viewStudyPractice(){
     ['🎙️','Canlı sohbet','Telefonla konuşur gibi, anında sesli cevap',"location.href='./speaking.html?view=live'",'v66-icon-teal'],
     ['🗣️','Telaffuz raporu','Cümleyi oku, kelime kelime geri bildirim al',"location.href='./speaking.html?view=pron'",'v66-icon-amber'],
     ['🎤','Konuşma pratiği','Koç, senaryolar, hızlı cevap',"location.href='./speaking.html'",'v66-icon-teal'],
-    ['🧠','Kelime çalış','Ders kelimeleri: kart, eşleştirme, yazma',"navigate('vocabhub')",'v66-icon-teal'],
+    ['🧠','Kelime Hafızası','Günde 6 kelime: çağrışımla öğren, zamanında hatırla',"location.href='./speaking.html?view=kelime'",'v66-icon-amber'],
+    ['🗂️','Ders kelimeleri','Kart, eşleştirme, yazma',"navigate('vocabhub')",'v66-icon-teal'],
     ['🧩','Cümle kur','Karışık kelimelerden doğru cümleyi kur',"navigate('builder')",'v66-icon-amber'],
     ['🎧','Dinle ve tekrar et','Cümleyi dinle, aynısını sesli söyle',"navigate('shadowing')",'v66-icon-teal'],
     ['✍️','Dikte','Duyduğunu yaz',"navigate('dictation')",'v66-icon-amber'],
@@ -9775,7 +9776,7 @@ document.addEventListener('click', function(e){
   const RELOAD_GUARD='ares_sync_reloaded_v1';
   const SYNC_EXACT=new Set([
     'ing_defter_progress','ares_v36','ares_speaking_metrics_v1','ares_lh_personal',
-    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1','ares_izle_v1','ares_foto_v1','ares_ders_v1','ares_parca_v1','ares_bagla_v1','ares_seviye_v1'
+    'ares_lh_stats','ares_lh_mistakes','ares_lh_mission','ares_lh_transfer_queue_v1','ares_sahne_v1','ares_lh_hub_v1','ares_gramer_v1','ares_fiil_v1','ares_izle_v1','ares_foto_v1','ares_ders_v1','ares_parca_v1','ares_bagla_v1','ares_seviye_v1','ares_hafiza_v1'
   ]);
   const SYNC_PREFIX=['ares_lh_speaking_u','ares_lh_theresa_u','ares_lt_history_'];
   const NEVER_SYNC=/api[_-]?key|gemini|claude|device-token|ares-main-auth|supabase|offline_mode/i;

@@ -73,6 +73,7 @@ window.ARES_ANLA=async function(o){
   const show=h=>{ if(!alive()) return; const lv=get(), down=conv.miss>=3&&lv>1&&!conv.asked;
     box.innerHTML=`<div class="v103-help">${h}</div>${down?`<div class="v103-ask"><b>Biraz zor geliyor galiba.</b> ${NAME[lv-1]} seviyeye inelim mi?<div><button type="button" class="pill primary" onclick="ARES_LV.set(${lv-1})">${ICON[lv-1]} Evet, kolaylaştır</button><button type="button" class="pill" onclick="ARES_LV.keep()">Böyle devam</button></div></div>`:''}`; };
   if(me.step===1){ o.again(); return show('🐢 Aynı cümle, daha yavaş. <span>Yine olmadıysa bir daha bas: '+(hasKey?'daha kolay söyler':'Türkçesi gelir')+'.</span>'); }
+  if(window.ARES_KELIME) window.ARES_KELIME.stuck(text);
   me.busy=true;
   try{
     if(me.step===2){
