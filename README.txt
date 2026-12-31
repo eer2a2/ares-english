@@ -1,3 +1,8 @@
+ARES ENGLISH v105 — TEK KELİMEYİ DUYMA (2026-12-31)
+- Kelime Hafızası'nda mikrofon artık kelimeyi kaydedip Gemini'ye yazdırır (tabletin ses tanıması tek kelimeyi kaçırıyordu). Anahtar yoksa eski yöntem kullanılır.
+- Kelimeler ve örnek cümleler Canlı Sohbet'teki doğal sesle okunur (assets/okuyucu.js), telefonda saklanır. Günlük okuma hakkı dolunca öteki bölümler de robot ses yerine bu sesi kullanır.
+- Kayıtla çalışan mikrofonda "Mikrofon açılıyor… / Şimdi söyle…" ayrımı: ilk hece kaybolmaz.
+
 ARES ENGLISH v104 — KELİME HAFIZASI (2026-12-31)
 - Konuşma sayfasında yeni bölüm (assets/kelime.js, 124 elle yazılmış kart: assets/kelimeler.js). Duy → bağla → biraz sonra hatırla → cümlede söyle; sonra 1, 3, 7, 14, 30 gün arayla tekrar (ares_hafiza_v1).
 - Ses çağrışımı yalnızca sesi gerçekten benzeyen kelimede; ötekilerde kısa bir sahne. "Başka öner" ve "Kendim yazayım" var. Kendi kelimeni ekleyince kartını Gemini hazırlar.
